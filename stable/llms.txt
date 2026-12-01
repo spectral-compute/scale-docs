@@ -1,0 +1,50 @@
+# SCALE Documentation
+
+> SCALE is a CUDA/HIP-compatible GPU programming toolkit from Spectral Compute that targets both NVIDIA and AMD GPUs. It provides a drop-in replacement for NVIDIA `nvcc` that compiles nvcc-dialect CUDA for AMD and NVIDIA GPUs, and, for AMD targets, implementations of the CUDA Runtime, Driver and Math APIs and of the "CUDA-X" libraries (cuBLAS and others). Existing CUDA codebases build for AMD GPUs with no code changes, inline PTX included.
+
+This is the manual for the current stable release, at https://docs.scale-lang.com/stable/. On NVIDIA targets SCALE replaces only the compiler, offering better diagnostics and sometimes better performance; the libraries used are still NVIDIA's. SCALE is free for non-commercial use, including research and academia; commercial use requires a licence. The product site, with pricing, benchmarks and blog posts, is https://scale-lang.com, and its own summary is https://scale-lang.com/llms.txt.
+
+## Start here
+
+- [Overview and supported GPUs](https://docs.scale-lang.com/stable/): What SCALE is, how it works, and the AMD (CDNA and RDNA) and NVIDIA GPU targets it supports
+- [What's New](https://docs.scale-lang.com/stable/manual/changelogs/whats-new/): Release notes for every release since 1.0.1
+- [FAQ](https://docs.scale-lang.com/stable/manual/faq/): Common questions, including licensing
+- [Comparison to other solutions](https://docs.scale-lang.com/stable/manual/comparison/): SCALE compared with HIP and ZLUDA
+
+## Get started
+
+- [Install SCALE](https://docs.scale-lang.com/stable/manual/tutorials/how-to-install/): Packages for Ubuntu 22.04 and 24.04 and Rocky Linux/RHEL, and a tarball for other distributions or installs without root
+- [Compile CUDA with SCALE](https://docs.scale-lang.com/stable/manual/tutorials/how-to-use/): SCALE's compiler is called as `nvcc`, takes the same arguments as NVIDIA's, and works with existing build systems such as CMake
+- [Compile HIP with SCALE](https://docs.scale-lang.com/stable/manual/tutorials/how-to-use-hip/): Building HIP programs with SCALE, using the same commands as with ROCm
+- [Use SCALE with Docker](https://docs.scale-lang.com/stable/manual/tutorials/how-to-use-with-docker/): Images on Docker Hub and Quay.io, for CI and as a base for applications
+- [Editor integration](https://docs.scale-lang.com/stable/manual/tutorials/editors/editors/): SCALE's `clangd` gives editors SCALE's diagnostics and correct handling of the nvcc dialect; setup for VS Code, Zed, Neovim, Emacs, Helix, Kate and Sublime Text
+- [Examples](https://docs.scale-lang.com/stable/examples/): Small CUDA programs: a vector sum, inline PTX, and cuBLAS
+
+## Compiler
+
+- [CUDA language support](https://docs.scale-lang.com/stable/manual/compiler/dialects/): The nvcc and clang CUDA dialects, and how SCALE handles both
+- [Inline PTX](https://docs.scale-lang.com/stable/manual/compiler/inline-ptx/): Inline PTX `asm` is parsed, diagnosed, and compiled for non-NVIDIA targets
+- [Language extensions](https://docs.scale-lang.com/stable/manual/compiler/language-extensions/): SCALE's opt-in extensions to CUDA
+- [Compiler warnings](https://docs.scale-lang.com/stable/manual/compiler/diagnostics/): SCALE's diagnostics, far more extensive than nvcc's, and the flags that control them
+- [Diagnostics reference](https://docs.scale-lang.com/stable/manual/compiler/diagnostic-reference/): What each SCALE-specific diagnostic means
+- [Optimisation flags](https://docs.scale-lang.com/stable/manual/compiler/optimisation-flags/): Optimisations left off by default to match nvcc's behaviour, and how to opt in
+
+## Runtime library
+
+- [Overview](https://docs.scale-lang.com/stable/manual/library/overview/): SCALE's implementation of the CUDA Runtime, Driver and Math APIs
+- [Performance tuning](https://docs.scale-lang.com/stable/manual/library/performance-tuning/): Getting the best performance, including managed memory and XNACK on AMD GPUs
+- [Profiling with scaleprof](https://docs.scale-lang.com/stable/manual/library/profiling/): SCALE's profiler: host and GPU traces, hardware counters, the generated GPU code, and Perfetto timelines
+- [Warp size options](https://docs.scale-lang.com/stable/manual/library/warpsize/): Running code that assumes 32-wide warps on 64-wide AMD hardware
+- [Environment variables](https://docs.scale-lang.com/stable/manual/library/environment-vars/): Runtime settings such as `SCALE_EXCEPTIONS`
+- [Maths function precision](https://docs.scale-lang.com/stable/manual/library/math-precision/): Measured ULP error of the device maths functions
+- [API extensions](https://docs.scale-lang.com/stable/manual/library/runtime-extensions/): APIs in SCALE that NVIDIA CUDA lacks
+- [Differences from NVIDIA CUDA](https://docs.scale-lang.com/stable/manual/library/differences/): Where SCALE's behaviour differs from NVIDIA's
+- [API coverage report](https://docs.scale-lang.com/stable/manual/library/apidiff/apis/): How much of each CUDA API SCALE implements, per CUDA version, with a per-function diff
+- [Troubleshooting](https://docs.scale-lang.com/stable/manual/library/troubleshooting/): Common problems with the SCALE runtime on AMD GPUs
+
+## Optional
+
+- [Validated open-source projects](https://github.com/spectral-compute/scale-validation): Open-source CUDA projects compiled and tested with SCALE, with their current status
+- [Report a bug](https://docs.scale-lang.com/stable/contact/report-a-bug/): How to report problems
+- [Discord](https://docs.scale-lang.com/stable/contact/join-our-discord/): Community and support
+- [Licensing](https://docs.scale-lang.com/stable/licensing/): The SCALE Free License, which covers non-commercial use
