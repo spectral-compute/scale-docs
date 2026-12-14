@@ -123,12 +123,8 @@ You may also need to restart for all changes to apply, especially if you have ju
 
 ## Run a first program
 
-To check that everything works, build and run one of the example programs. Steps 2–4 of the
-[Quickstart](./quickstart.md#2-find-your-gpu-target) take a few minutes. Then
-[compile your own project](./how-to-use.md).
-
-Installing SCALE at work, or on a cluster? [Contact us](https://scale-lang.com/solutions?utm_source=docs&utm_medium=internal#contact) and we can help you set it up and answer
-licensing questions.
+Steps 2–3 of the [Quickstart](./quickstart.md#2-find-your-gpu-target) build and run an example.
+Installing at work or on a cluster? [Contact us](https://scale-lang.com/solutions?utm_source=docs&utm_medium=internal#contact).
 
 ## Installation Troubleshooting
 

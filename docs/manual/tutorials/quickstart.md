@@ -1,20 +1,12 @@
 # Quickstart
 
-This page takes you from a machine with a GPU to a CUDA program built with SCALE and running on it. Once SCALE is
-installed, it takes a few minutes.
-
-You need:
-
-- an AMD or NVIDIA GPU from the [supported list](../../README.md#which-gpus-are-supported),
-- `git`, `cmake` and `make`.
+Build and run a CUDA example with SCALE. You need a [supported GPU](../../README.md#which-gpus-are-supported),
+`git`, `cmake` and `make`.
 
 ## 1. Install SCALE
 
-Follow [Install SCALE](./how-to-install.md) for your distribution, including the post-installation steps, then
-come back here.
-
-The commands below assume SCALE is in `/opt/scale`, where the packages install it. If you used the tarball,
-use the directory you extracted it to instead.
+Follow [Install SCALE](./how-to-install.md), including the post-installation steps. The commands below use
+`/opt/scale`, where the packages install; for the tarball, use the directory you extracted.
 
 ## 2. Find your GPU target
 
@@ -24,53 +16,32 @@ use the directory you extracted it to instead.
     /opt/scale/bin/scaleinfo
     ```
 
-    Look for the target ID, such as `gfx1100` or `gfx942`.
+    The target ID looks like `gfx1100`.
 
 === "NVIDIA"
 
     ```bash
-    nvidia-smi --query-gpu=name,compute_cap --format=csv
+    nvidia-smi --query-gpu=compute_cap --format=csv
     ```
 
-    A compute capability of 8.9 is the target `sm_89`, 9.0 is `sm_90`, and so on.
+    Compute capability 8.9 is the target `sm_89`.
 
-[Identifying GPU Target](./how-to-use.md#identifying-gpu-target) has more ways to find it.
+More options: [Identifying GPU Target](./how-to-use.md#identifying-gpu-target).
 
-## 3. Get the examples
-
-The example programs are in the repository that holds this manual:
+## 3. Build and run an example
 
 ```bash
 git clone --depth 1 https://github.com/spectral-compute/scale-docs.git
 cd scale-docs/examples
+./example.sh /opt/scale gfx1100 basic   # your target instead of gfx1100
 ```
 
-## 4. Build and run one
+The script builds the [vector-sum example](../../examples/basic.md) inside a
+[`scaleenv`](./how-to-use.md#the-easy-way-scaleenv) and runs it. It should end with `Example finished`. If not,
+see [Troubleshooting](../library/troubleshooting.md).
 
-Replace `gfx1100` with your target from step 2:
+## Next steps
 
-```bash
-./example.sh /opt/scale gfx1100 basic
-```
-
-The script activates SCALE's build environment ([`scaleenv`](./how-to-use.md#the-easy-way-scaleenv)) for your
-target, then builds the [vector-sum example](../../examples/basic.md) with CMake and runs it. The last line it prints
-should be:
-
-```
-Example finished
-```
-
-The example is unmodified CUDA code, compiled by SCALE for your GPU. If it printed
-`Incorrect sum` or `cuda error` instead, see [Troubleshooting](../library/troubleshooting.md), or ask on
-[Discord](../../contact/join-our-discord.md).
-
-## 5. Next steps
-
-- Run the other two examples: `./example.sh /opt/scale gfx1100 ptx` (inline PTX) and
-  `./example.sh /opt/scale gfx1100 blas` (cuBLAS). The [examples page](../../examples/README.md) explains each one.
-- Build your own project: [Compile CUDA with SCALE](./how-to-use.md) shows how to point your existing build at
-  SCALE with `scaleenv`. Most projects build with the commands they already use.
-- Using SCALE at work? [Contact us](https://scale-lang.com/solutions?utm_source=docs&utm_medium=internal#contact)
-  with the code you want to run and the GPUs you have. We can help you get it running and answer licensing
-  questions.
+- `ptx` and `blas` in place of `basic` run the [other examples](../../examples/README.md).
+- [Compile CUDA with SCALE](./how-to-use.md) covers building your own project.
+- Using SCALE at work? [Contact us](https://scale-lang.com/solutions?utm_source=docs&utm_medium=internal#contact).
