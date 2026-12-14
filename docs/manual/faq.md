@@ -14,14 +14,14 @@ SCALE is free for non-commercial use including research and academia.
 
 For commercial use, a license agreement is required.
 
-To learn more about licencing SCALE, we invite you to [read this](https://scale-lang.com/#licensing) or [contact us](../contact/report-a-bug.md).
+To learn more about licensing SCALE, see [pricing](https://scale-lang.com/pricing?utm_source=docs&utm_medium=internal) or [contact us](https://scale-lang.com/solutions?utm_source=docs&utm_medium=internal#contact).
 
 ## Does SCALE increase performance?
 In many cases, yes, it does.
 
 Seeking to 'reduce compute cost' and/or 'increase performance' are good reasons to explore SCALE. That said, these depend on the specific compute workload in question and benchmarks will be different from one CUDA project to the other.
 
-For the latest performance benchmarks, see [this section](https://scale-lang.com/#benchmarks) of our website.
+For the latest performance benchmarks, see [our benchmarks page](https://scale-lang.com/benchmarks?utm_source=docs&utm_medium=internal). If you want to measure SCALE on your own code, [contact us](https://scale-lang.com/solutions?utm_source=docs&utm_medium=internal#contact).
 
 ## When will `<some GPU>` be supported?
 
