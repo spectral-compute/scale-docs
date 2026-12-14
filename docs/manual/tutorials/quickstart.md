@@ -61,7 +61,7 @@ should be:
 Example finished
 ```
 
-The example is ordinary CUDA code: SCALE compiled it without changes, for your GPU. If it printed
+The example is unmodified CUDA code, compiled by SCALE for your GPU. If it printed
 `Incorrect sum` or `cuda error` instead, see [Troubleshooting](../library/troubleshooting.md), or ask on
 [Discord](../../contact/join-our-discord.md).
 

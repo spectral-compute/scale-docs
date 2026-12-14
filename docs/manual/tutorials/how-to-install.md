@@ -121,7 +121,7 @@ sudo usermod -a -G render,video $LOGNAME
 
 You may also need to restart for all changes to apply, especially if you have just installed or updated the AMDGPU kernel module.
 
-## Next: run a first program
+## Run a first program
 
 To check that everything works, build and run one of the example programs. Steps 2–4 of the
 [Quickstart](./quickstart.md#2-find-your-gpu-target) take a few minutes. Then
