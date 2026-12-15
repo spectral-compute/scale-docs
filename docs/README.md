@@ -37,7 +37,9 @@ For AMD targets, SCALE also provides the CUDA runtime,
 driver, and math libraries. SCALE's implementations are often faster than HIP,
 and match the behaviour of the NVIDIA CUDA APIs more precisely.
 
-![Compilation Trajectories](./manual/imgs/OneFileThreeDestines.svg){ width="100%" }
+<div class="compilation-paths">
+--8<-- "docs/manual/imgs/compilation-paths.svg"
+</div>
 
 ## What projects have been tested?
 
