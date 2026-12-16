@@ -14,7 +14,7 @@
         <link rel="prev" href="../how-to-install/">
       
       
-        <link rel="next" href="../how-to-use-hip/">
+        <link rel="next" href="../how-to-use-with-docker/">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>Compile CUDA with SCALE - SCALE Documentation</title>
+        <title>Compile with SCALE - SCALE Documentation</title>
       
     
     
@@ -69,6 +69,8 @@
 
     
      
+<!-- A Markdown index of this version of the manual, for LLMs (https://llmstxt.org). -->
+<link rel="alternate" type="text/markdown" title="llms.txt" href="../../../llms.txt" />
 <link
   href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lato:wght@700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
   rel="stylesheet"
@@ -150,7 +152,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#compile-cuda-with-scale" class="md-skip">
+        <a href="#compile-with-scale" class="md-skip">
           Skip to content
         </a>
       
@@ -189,7 +191,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Compile CUDA with SCALE
+              Compile with SCALE
             
           </span>
         </div>
@@ -703,8 +705,6 @@
       
         
       
-        
-      
     
     
     
@@ -770,7 +770,7 @@
   <span class="md-ellipsis">
     
   
-    Compile CUDA with SCALE
+    Compile with SCALE
   
 
     
@@ -788,7 +788,7 @@
   <span class="md-ellipsis">
     
   
-    Compile CUDA with SCALE
+    Compile with SCALE
   
 
     
@@ -814,21 +814,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#possible-compilations" class="md-nav__link">
+  <a href="#quickstart" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Possible Compilations
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-easy-way-scaleenv" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The easy way: scaleenv
+        Quickstart
       
     </span>
   </a>
@@ -847,10 +836,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-it-really-works" class="md-nav__link">
+  <a href="#possible-compilations" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How it really works
+        Possible Compilations
       
     </span>
   </a>
@@ -858,10 +847,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#finding-the-libraries-at-runtime" class="md-nav__link">
+  <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Finding the libraries at runtime
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#targeting-multiple-architectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Targeting multiple architectures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moving-beyond-scaleenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving beyond scaleenv
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Steps
       
     </span>
   </a>
@@ -872,34 +894,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../how-to-use-hip/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Compile HIP with SCALE
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -970,10 +964,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_2_4" id="__nav_2_2_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
             
   
   
@@ -991,8 +985,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2_4">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1499,6 +1493,8 @@
       
         
       
+        
+      
     
     
     
@@ -1584,6 +1580,34 @@
     
   
     Diagnostics Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compiler/optimisation-remarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimisation Remarks
   
 
     
@@ -2571,21 +2595,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#possible-compilations" class="md-nav__link">
+  <a href="#quickstart" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Possible Compilations
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-easy-way-scaleenv" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The easy way: scaleenv
+        Quickstart
       
     </span>
   </a>
@@ -2604,10 +2617,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-it-really-works" class="md-nav__link">
+  <a href="#possible-compilations" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How it really works
+        Possible Compilations
       
     </span>
   </a>
@@ -2615,10 +2628,43 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#finding-the-libraries-at-runtime" class="md-nav__link">
+  <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Finding the libraries at runtime
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#targeting-multiple-architectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Targeting multiple architectures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#moving-beyond-scaleenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving beyond scaleenv
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next Steps
       
     </span>
   </a>
@@ -2642,53 +2688,38 @@
 
 
 
-<h1 id="compile-cuda-with-scale">Compile CUDA with SCALE<a class="headerlink" href="#compile-cuda-with-scale" title="Permanent link">#</a></h1>
-<p>Compiling CUDA programs with SCALE can typically be done using the exact same
-commands that are used to compile using the NVIDIA CUDA Toolkit.</p>
-<p>SCALE's compiler can be called as <code>nvcc</code> and accepts the same commandline arguments
-as NVIDIA's one. This makes it trivial switch compilers (SCALE vs. NVIDIA), and to
-switch target GPU vendor (NVIDIA vs. AMD).</p>
-<h2 id="possible-compilations">Possible Compilations<a class="headerlink" href="#possible-compilations" title="Permanent link">#</a></h2>
-<p>There are three ways to compile CUDA files:</p>
-<p><img alt="Compilation Trajectories" src="../../imgs/OneFileThreeDestines.svg" /></p>
+<h1 id="compile-with-scale">Compile with SCALE<a class="headerlink" href="#compile-with-scale" title="Permanent link">#</a></h1>
+<p>SCALE can compile CUDA or HIP programs for AMD or NVIDIA GPUs.</p>
+<h2 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="Permanent link">#</a></h2>
 <ol>
-<li>Using NVIDIA nvcc to compile you GPU code, combined with NVIDIA's libraries.
-   AKA: not using SCALE at all.</li>
-<li>Using SCALE to compile your GPU kernels, combined with NVIDIA's runtime
-  libraries, to run on NVIDIA GPUs.</li>
-<li>Using SCALE's compiler and runtime libraries to build and run on AMD GPUs.</li>
-</ol>
-<h2 id="the-easy-way-scaleenv">The easy way: <code>scaleenv</code><a class="headerlink" href="#the-easy-way-scaleenv" title="Permanent link">#</a></h2>
-<p>SCALE offers a "<code>venv</code>-flavoured" environment management script to allow
-"magically" building CUDA projects. This sets <code>PATH</code> and other environment variables
-that affect buildsystems (eg. CMake), instructing them to use SCALE's compiler
-and/or libraries, as appropriate.</p>
-<p>The concept is simple:</p>
-<ol>
-<li>Activate the <code>scaleenv</code> for the GPU target you want to build for.</li>
-<li>Run the commands you normally use to build the project.</li>
-</ol>
-<p>To activate <code>scaleenv</code>:</p>
-<div class="highlight"><pre><span></span><code># AMD
-source /opt/scale/bin/scaleenv gfx1201
-
-# NVIDIA
-source /opt/scale/bin/scaleenv sm_89
-</code></pre></div>
-<p>You can exit a <code>scaleenv</code> by typing <code>scaleenv deactivate</code> or closing your terminal. Scaleenv is
-the build method we use for <a href="https://github.com/spectral-compute/scale-validation">scale-validation</a>, where we test various open-source CUDA projects.</p>
-<div class="admonition tip">
-<p class="admonition-title">Tip</p>
-<p>Check the output of <code>nvcc --version</code> to make sure the SCALE compiler is first in <code>PATH</code>.</p>
-<p>SCALE offers a compiler flag <code>--require-scale</code>, which does nothing. Adding this flag to the <code>NVCC_APPEND_FLAGS</code> environment variable will cause accidential use of NVIDIA nvcc to result in an error.</p>
-</div>
-<h2 id="identifying-gpu-target">Identifying GPU Target<a class="headerlink" href="#identifying-gpu-target" title="Permanent link">#</a></h2>
-<p>If you don't know what target ID to use for your GPUs, here's how:</p>
+<li>
+<p>Activate <code>scaleenv</code> for the GPU you want to build for. For example:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="amd" name="__tabbed_1" type="radio" /><input id="nvidia" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="amd">AMD</label><label for="nvidia">NVIDIA</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Commands for getting info about AMD GPUs:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Just print the target IDs</span>
+<div class="highlight"><pre><span></span><code># AMD example
+source /opt/scale/bin/scaleenv gfx1201
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code># NVIDIA example
+source /opt/scale/bin/scaleenv sm_89
+</code></pre></div>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Run the same build commands you run to build using ROCm or the NVIDIA CUDA Toolkit.</p>
+</li>
+<li>Run your program.</li>
+</ol>
+<h2 id="identifying-gpu-target">Identifying GPU Target<a class="headerlink" href="#identifying-gpu-target" title="Permanent link">#</a></h2>
+<p>If you don't know what target ID to use for your GPUs:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="amd_1" name="__tabbed_2" type="radio" /><input id="nvidia_1" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="amd_1">AMD</label><label for="nvidia_1">NVIDIA</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="c1"># Print the target IDs</span>
 amdgpu-arch
 
 <span class="c1"># Print more thorough info about the AMD GPUs present.</span>
@@ -2698,7 +2729,6 @@ scaleinfo
 that <code>&lt;SCALE install path&gt;/bin</code> is in <code>PATH</code>.</p>
 </div>
 <div class="tabbed-block">
-<p>Commands for getting info about NVIDIA GPUs:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Just print the target IDs</span>
 nvptx-arch
 
@@ -2708,54 +2738,162 @@ nvidia-smi
 </div>
 </div>
 </div>
-<h2 id="how-it-really-works">How it really works<a class="headerlink" href="#how-it-really-works" title="Permanent link">#</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="amd_1" name="__tabbed_2" type="radio" /><input id="nvidia_1" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="amd_1">AMD</label><label for="nvidia_1">NVIDIA</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<p>To allow compilation without build system changes, SCALE provides a series of
-directories that are recognised by build systems as being CUDA Toolkit
-installations. One such directory is provided for each supported AMD GPU
-target. These directories can be found at <code>&lt;SCALE install
-path&gt;/targets/gfxXXXX</code>, where <code>gfxXXXX</code> is the name of an AMD GPU target,
-such as <code>gfx1030</code>.</p>
-<p>To achieve the desired effect, we need the build system to use the "CUDA
-toolkit" corresponding to the desired AMD GPU target.</p>
-<p>For example: to build for <code>gfx1030</code> you would tell your build system that
-CUDA is installed at <code>&lt;SCALE install path&gt;/targets/gfx1030</code>.</p>
-<p>All <code>scaleenv</code> is actually doing is setting various environment variables up
-to make this happen. It's just a shell script: open it to see the variables
-it is manipulating.</p>
-<h2 id="finding-the-libraries-at-runtime">Finding the libraries at runtime<a class="headerlink" href="#finding-the-libraries-at-runtime" title="Permanent link">#</a></h2>
-<p>For maximum compatibility with projects that depend on NVIDIA's "compute
-capability" numbering scheme, SCALE provides one "cuda mimic directory" per
-supported GPU target that maps the new target to "sm_86" in NVIDIA's
-numbering scheme.</p>
-<p>This means that each of the <code>target</code> subdirectories contains
-identically-named libraries, so SCALE cannot meaningfully add them to the
-system's library search path when it is installed. The built executable/library
-therefore needs to be told how to find the libraries via another mechanism,
-such as:</p>
+<h2 id="possible-compilations">Possible Compilations<a class="headerlink" href="#possible-compilations" title="Permanent link">#</a></h2>
+<p>SCALE treats all input languages equally, matching vendor-toolchain semantics and API
+behviour and mapping them appropriately to the target device.</p>
+<p>When building for AMD targets, SCALE's <a href="../../library/overview/">runtime library</a> is used.</p>
+<p>When building for NVIDIA targets, NVIDIA's libraries (from the CUDA toolkit) are used,
+appropriately wrapped to match API behaviours from the source language.</p>
+<p>In all cases, SCALE's compiles your code, offering unique compiler optimisations and
+diagnostics.</p>
+<div class="compilation-paths">
+<svg xmlns="http://www.w3.org/2000/svg" class="cp" viewBox="0 286.5 778 271" role="img" aria-labelledby="cp-t cp-d">
+<title id="cp-t">Ways to compile CUDA and HIP source code with SCALE</title>
+<desc id="cp-d">CUDA source can be compiled by NVIDIA nvcc for NVIDIA GPUs, and HIP source by AMD ROCm hipcc for AMD GPUs. SCALE compiles either CUDA or HIP source: in NVIDIA mode it generates NVIDIA GPU code that uses the NVIDIA CUDA runtime; in AMD mode it generates AMD GPU code that uses the SCALE runtime.</desc>
+<defs>
+<style>
+.cp { width: 100%; height: auto; font-family: var(--md-text-font-family, Inter), Inter,
+      'Helvetica Neue', Arial, sans-serif;
+  --cp-fg: var(--md-default-fg-color, #18161f);
+  --cp-fg2: var(--md-default-fg-color--light, #45424d);
+  --cp-fg3: var(--md-default-fg-color--lighter, #6b6775);
+  --cp-edge: #a09da8;
+  --cp-box: #ffffff;
+  --cp-line: rgba(43, 29, 79, 0.18);
+  --cp-band: rgba(174, 132, 255, 0.07);
+  --cp-nv: #00916c; --cp-nv-tag: #00785a; --cp-nv-fill: rgba(0, 145, 108, 0.10);
+  --cp-amd: #b82636; --cp-amd-tag: #a3202f; --cp-amd-fill: rgba(184, 38, 54, 0.09);
+  --cp-sc: #8a5cf0; --cp-sc-tag: #6b3fd1; --cp-sc-fill: rgba(174, 132, 255, 0.18);
+}
+[data-md-color-scheme="slate"] .cp {
+  --cp-edge: #7a748a;
+  --cp-box: rgba(255, 255, 255, 0.05);
+  --cp-line: rgba(174, 132, 255, 0.25);
+  --cp-band: rgba(174, 132, 255, 0.07);
+  --cp-nv: #00916c; --cp-nv-tag: #3fcf9e; --cp-nv-fill: rgba(0, 145, 108, 0.18);
+  --cp-amd: #d0384a; --cp-amd-tag: #ff7a87; --cp-amd-fill: rgba(184, 38, 54, 0.20);
+  --cp-sc: #ae84ff; --cp-sc-tag: #c4a6ff; --cp-sc-fill: rgba(174, 132, 255, 0.20);
+}
+.cp text { fill: var(--cp-fg); }
+.cp .mono, .cp .exe { font-family: var(--md-code-font-family, 'JetBrains Mono'), 'JetBrains Mono',
+      'DejaVu Sans Mono', Menlo, monospace; }
+.cp .tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.cp .cap { font-size: 12px; fill: var(--cp-fg3); }
+.cp .exe { font-size: 12px; fill: var(--cp-fg2); }
+.cp .title { font-size: 14px; font-weight: 700; }
+.cp .box { fill: var(--cp-box); stroke: var(--cp-line); }
+.cp .band { fill: var(--cp-band); stroke: var(--cp-line); }
+.cp .group { fill: none; stroke: var(--cp-line); }
+.cp .section { font-size: 12px; font-weight: 700; letter-spacing: .08em; fill: var(--cp-fg2); }
+.cp .section.sc { fill: var(--cp-sc-tag); }
+.cp .e { fill: none; stroke: var(--cp-edge); stroke-width: 2; }
+.cp .e.sc { stroke: var(--cp-sc); }
+.cp .ah { fill: var(--cp-edge); }
+.cp .ah.sc { fill: var(--cp-sc); }
+.cp .nv .fill { fill: var(--cp-nv-fill); } .cp .nv .stripe { fill: var(--cp-nv); }
+.cp .nv .tag { fill: var(--cp-nv-tag); } .cp .nv.outline { stroke: var(--cp-nv); }
+.cp .amd .fill { fill: var(--cp-amd-fill); } .cp .amd .stripe { fill: var(--cp-amd); }
+.cp .amd .tag { fill: var(--cp-amd-tag); } .cp .amd.outline { stroke: var(--cp-amd); }
+.cp .sc .fill { fill: var(--cp-sc-fill); } .cp .sc .stripe { fill: var(--cp-sc); }
+.cp .sc .tag { fill: var(--cp-sc-tag); } .cp .sc.outline { stroke: var(--cp-sc); }
+.cp .outline { fill: none; stroke-opacity: .55; }
+</style>
+<marker id="cp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="cp-ah-sc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah sc" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="band" x="0.5" y="286.5" width="777" height="270.0" rx="8"/>
+<text class="section sc" x="16" y="308.5">SCALE</text>
+<rect class="box" x="16" y="370.5" width="140" height="56" rx="6"/>
+<text class="cap" x="86" y="392.5" text-anchor="middle">CUDA source</text>
+<text class="mono" x="86" y="411.5" font-size="14" text-anchor="middle">your_source.cu</text>
+<path class="e sc" d="M156,398.5 C178.8,398.5 171.2,432.5 194,432.5"/>
+<rect class="box" x="16" y="438.5" width="140" height="56" rx="6"/>
+<text class="cap" x="86" y="460.5" text-anchor="middle">HIP source</text>
+<text class="mono" x="86" y="479.5" font-size="14" text-anchor="middle">your_source.hip</text>
+<path class="e sc" d="M156,466.5 C178.8,466.5 171.2,432.5 194,432.5"/>
+<path class="e sc" d="M194,432.5 H224" marker-end="url(#cp-ah-sc)"/>
+<g class="sc">
+<clipPath id="cp-c7"><rect x="226" y="385.5" width="112" height="94" rx="6"/></clipPath>
+<g clip-path="url(#cp-c7)"><rect class="fill" x="226" y="385.5" width="112" height="94"/><rect class="stripe" x="226" y="385.5" width="4" height="94"/></g>
+<text class="tag" x="240" y="406.5">SCALE</text>
+<text class="mono" x="240" y="426.5" font-size="14">nvcc</text>
+<text class="mono" x="240" y="445.5" font-size="14">hipcc</text>
+<text class="mono" x="240" y="464.5" font-size="14">clang++</text>
+</g>
+<path class="e sc" d="M338,432.5 C388.4,432.5 371.6,372.5 422,372.5 H444" marker-end="url(#cp-ah-sc)"/>
+<rect class="sc outline" x="446" y="320.5" width="316" height="104" rx="6"/>
+<text class="title" x="458" y="342.5">SCALE NVIDIA mode</text>
+<text class="exe" x="750" y="342.5" text-anchor="end">your_executable</text>
+<g class="nv">
+<clipPath id="cp-c8"><rect x="458" y="356.5" width="140" height="56" rx="6"/></clipPath>
+<g clip-path="url(#cp-c8)"><rect class="fill" x="458" y="356.5" width="140" height="56"/><rect class="stripe" x="458" y="356.5" width="4" height="56"/></g>
+<text class="tag" x="472" y="377.5">NVIDIA</text>
+<text class="" x="472" y="397.5" font-size="14">CUDA runtime</text>
+</g>
+<g class="sc">
+<clipPath id="cp-c9"><rect x="610" y="356.5" width="140" height="56" rx="6"/></clipPath>
+<g clip-path="url(#cp-c9)"><rect class="fill" x="610" y="356.5" width="140" height="56"/><rect class="stripe" x="610" y="356.5" width="4" height="56"/></g>
+<text class="tag" x="624" y="377.5">SCALE</text>
+<text class="" x="624" y="397.5" font-size="14">NVIDIA binary</text>
+</g>
+<path class="e sc" d="M338,432.5 C388.4,432.5 371.6,492.5 422,492.5 H444" marker-end="url(#cp-ah-sc)"/>
+<rect class="sc outline" x="446" y="440.5" width="316" height="104" rx="6"/>
+<text class="title" x="458" y="462.5">SCALE AMD mode</text>
+<text class="exe" x="750" y="462.5" text-anchor="end">your_executable</text>
+<g class="sc">
+<clipPath id="cp-c10"><rect x="458" y="476.5" width="140" height="56" rx="6"/></clipPath>
+<g clip-path="url(#cp-c10)"><rect class="fill" x="458" y="476.5" width="140" height="56"/><rect class="stripe" x="458" y="476.5" width="4" height="56"/></g>
+<text class="tag" x="472" y="497.5">SCALE</text>
+<text class="" x="472" y="517.5" font-size="14">CUDA runtime</text>
+</g>
+<g class="sc">
+<clipPath id="cp-c11"><rect x="610" y="476.5" width="140" height="56" rx="6"/></clipPath>
+<g clip-path="url(#cp-c11)"><rect class="fill" x="610" y="476.5" width="140" height="56"/><rect class="stripe" x="610" y="476.5" width="4" height="56"/></g>
+<text class="tag" x="624" y="497.5">SCALE</text>
+<text class="" x="624" y="517.5" font-size="14">AMD binary</text>
+</g>
+</svg>
+
+</div>
+
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">#</a></h2>
+<p><code>scaleenv</code> sets environment variables (such as <code>PATH</code>) to make buildsystems find
+SCALE's compilers and libraries before the vendor ones. Since SCALE's tools provide
+the same interface as the vendor-provided tools, and are laid out in the same
+way in the filesystem, this "just works".</p>
+<p>Instead of providing a "new way" to program the GPU, SCALE aims to precisely replicate
+the behaviour of the vendor-provided toolchains, and feed them through our unified
+compiler/runtime pipeline.</p>
+<h2 id="targeting-multiple-architectures">Targeting multiple architectures<a class="headerlink" href="#targeting-multiple-architectures" title="Permanent link">#</a></h2>
+<p>The example at the start of this page builds your program for a single GPU architecture.
+This works with zero build script or code changes because it maps every CUDA/HIP
+architecture to the one provided to <code>scaleenv</code>.</p>
+<p>To do a multi-architecture build, you need to actually tell the compiler what you want.</p>
+<ol>
+<li>Activate <code>scaleenv</code> using the name of a GPU vendor (<code>amdgpu</code> or <code>nv</code>) instead of
+   a GPU architecture. This disables the architecture mapping behaviour, but still
+   manipulates the environment so the "CUDA/HIP installation" found by build scripts
+   is the one provided by SCALE.</li>
+<li>Add build flags specifying the architectures you want to build for. SCALE's compilers
+   (<code>nvcc</code>, <code>hipcc</code>, <code>clang++</code>) accept all combinations of GPU architecture and language
+   mode, so your existing scripts can be extended directly.</li>
+</ol>
+<h2 id="moving-beyond-scaleenv">Moving beyond <code>scaleenv</code><a class="headerlink" href="#moving-beyond-scaleenv" title="Permanent link">#</a></h2>
+<p>One you're specifying your target architectures directly (see previous section), you
+have the option to move away from <code>scaleenv</code> entirely. Your build system needs to
+be made to do the following things:</p>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Rpath">rpath</a>. With CMake, the simplest
-  thing that "usually just works" is to add
-  <code>-DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON</code> to your cmake incantation.</li>
-<li>Set <code>LD_LIBRARY_PATH</code> to include <code>${SCALE_DIR}/lib</code> at runtime. <code>scaleenv</code>
-  does this, so if you keep that enabled when running your programs things
-  will just work.</li>
+<li>Use SCALE's compilers (eg by setting <code>CMAKE_CUDA_COMPILER</code> to point to SCALE's <code>nvcc</code>,
+  if you're using <code>cmake</code>).</li>
+<li>Use SCALE's runtime library (when targeting AMD). This is achieved by telling your
+  build system that the "CUDA/ROCm installation" is at <code>/opt/scale/targets/amdgpu</code>.</li>
 </ul>
-<p>Support for multiple GPU architectures in a single binary ("Fat binaries")
-is in development.</p>
-</div>
-<div class="tabbed-block">
-<p>When building CUDA programs, buildsystems typically ask nvcc where to
-find the CUDA libraries (cudart and friends) by parsing the output
-of <code>nvcc -v</code>.</p>
-<p>By placing the SCALE compiler first in <code>PATH</code>, it is picked up and used
-instead of NVIDIA nvcc. Then, it reports the library locations appropriately
-to cause the build system to link the NVIDIA CUDA runtime.</p>
-</div>
-</div>
-</div>
+<h2 id="next-steps">Next Steps<a class="headerlink" href="#next-steps" title="Permanent link">#</a></h2>
+<p>Now you're up and running, you can explore ways SCALE can improve your software:</p>
+<ul>
+<li><a href="../../compiler/optimisation-remarks/">Use optimiser remarks to find performance problems</a></li>
+<li>[AMD] <a href="../../library/profiling/">Profile with <code>scaleprof</code></a>.</li>
+</ul>
 
 
 
@@ -2812,13 +2950,13 @@ to cause the build system to link the NVIDIA CUDA runtime.</p>
         
         
           
-          <a href="../how-to-use-hip/" class="md-footer__link md-footer__link--next" aria-label="Next: Compile HIP with SCALE">
+          <a href="../how-to-use-with-docker/" class="md-footer__link md-footer__link--next" aria-label="Next: Use SCALE with Docker">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Compile HIP with SCALE
+                Use SCALE with Docker
               </div>
             </div>
             <div class="md-footer__button md-icon">

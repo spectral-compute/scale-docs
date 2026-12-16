@@ -8,13 +8,13 @@
       
       
       
-        <link rel="canonical" href="https://docs.scale-lang.com/latest/manual/tutorials/how-to-use-hip/">
+        <link rel="canonical" href="https://docs.scale-lang.com/latest/manual/compiler/optimisation-remarks/">
       
       
-        <link rel="prev" href="../how-to-use/">
+        <link rel="prev" href="../diagnostic-reference/">
       
       
-        <link rel="next" href="../how-to-use-with-docker/">
+        <link rel="next" href="../optimisation-flags/">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>Compile HIP with SCALE - SCALE Documentation</title>
+        <title>Optimisation Remarks - SCALE Documentation</title>
       
     
     
@@ -69,6 +69,8 @@
 
     
      
+<!-- A Markdown index of this version of the manual, for LLMs (https://llmstxt.org). -->
+<link rel="alternate" type="text/markdown" title="llms.txt" href="../../../llms.txt" />
 <link
   href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lato:wght@700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
   rel="stylesheet"
@@ -150,7 +152,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#compile-hip-with-scale" class="md-skip">
+        <a href="#optimisation-remarks" class="md-skip">
           Skip to content
         </a>
       
@@ -189,7 +191,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Compile HIP with SCALE
+              Optimisation Remarks
             
           </span>
         </div>
@@ -602,10 +604,8 @@
       
   
   
-    
   
   
-  
     
     
       
@@ -622,11 +622,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
           <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
@@ -647,7 +647,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
@@ -665,7 +665,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../how-to-install/" class="md-nav__link">
+      <a href="../../tutorials/how-to-install/" class="md-nav__link">
         
   
   
@@ -690,10 +690,8 @@
                 
   
   
-    
   
   
-  
     
     
       
@@ -703,19 +701,17 @@
       
         
       
-        
-      
     
     
     
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
         
           
           <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
@@ -736,7 +732,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2_2">
             <span class="md-nav__icon md-icon"></span>
             
@@ -754,14 +750,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../how-to-use/" class="md-nav__link">
+      <a href="../../tutorials/how-to-use/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Compile CUDA with SCALE
+    Compile with SCALE
   
 
     
@@ -770,103 +766,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Compile HIP with SCALE
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Compile HIP with SCALE
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#the-easy-way-scaleenv" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The easy way: scaleenv
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#identifying-gpu-target" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Identifying GPU Target
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -879,7 +778,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../how-to-use-with-docker/" class="md-nav__link">
+      <a href="../../tutorials/how-to-use-with-docker/" class="md-nav__link">
         
   
   
@@ -937,10 +836,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_2_4" id="__nav_2_2_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
             
   
   
@@ -958,8 +857,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2_4">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -976,7 +875,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../editors/editors/" class="md-nav__link">
+      <a href="../../tutorials/editors/editors/" class="md-nav__link">
         
   
   
@@ -1004,7 +903,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../editors/vscode/" class="md-nav__link">
+      <a href="../../tutorials/editors/vscode/" class="md-nav__link">
         
   
   
@@ -1032,7 +931,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../editors/zed/" class="md-nav__link">
+      <a href="../../tutorials/editors/zed/" class="md-nav__link">
         
   
   
@@ -1060,7 +959,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../editors/neovim/" class="md-nav__link">
+      <a href="../../tutorials/editors/neovim/" class="md-nav__link">
         
   
   
@@ -1088,7 +987,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../editors/emacs/" class="md-nav__link">
+      <a href="../../tutorials/editors/emacs/" class="md-nav__link">
         
   
   
@@ -1116,7 +1015,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../editors/clion/" class="md-nav__link">
+      <a href="../../tutorials/editors/clion/" class="md-nav__link">
         
   
   
@@ -1144,7 +1043,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../editors/helix/" class="md-nav__link">
+      <a href="../../tutorials/editors/helix/" class="md-nav__link">
         
   
   
@@ -1172,7 +1071,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../editors/kate/" class="md-nav__link">
+      <a href="../../tutorials/editors/kate/" class="md-nav__link">
         
   
   
@@ -1200,7 +1099,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../editors/sublime-text/" class="md-nav__link">
+      <a href="../../tutorials/editors/sublime-text/" class="md-nav__link">
         
   
   
@@ -1248,8 +1147,10 @@
       
   
   
+    
   
   
+  
     
     
       
@@ -1266,11 +1167,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
           <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
@@ -1291,7 +1192,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
@@ -1366,7 +1267,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../compiler/dialects/" class="md-nav__link">
+      <a href="../dialects/" class="md-nav__link">
         
   
   
@@ -1394,7 +1295,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../compiler/inline-ptx/" class="md-nav__link">
+      <a href="../inline-ptx/" class="md-nav__link">
         
   
   
@@ -1422,7 +1323,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../compiler/language-extensions/" class="md-nav__link">
+      <a href="../language-extensions/" class="md-nav__link">
         
   
   
@@ -1455,8 +1356,10 @@
                 
   
   
+    
   
   
+  
     
     
       
@@ -1466,17 +1369,19 @@
       
         
       
+        
+      
     
     
     
       
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
         
           
           <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
@@ -1497,7 +1402,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_3_2">
             <span class="md-nav__icon md-icon"></span>
             
@@ -1515,7 +1420,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../compiler/diagnostics/" class="md-nav__link">
+      <a href="../diagnostics/" class="md-nav__link">
         
   
   
@@ -1543,7 +1448,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../compiler/diagnostic-reference/" class="md-nav__link">
+      <a href="../diagnostic-reference/" class="md-nav__link">
         
   
   
@@ -1568,10 +1473,212 @@
                 
   
   
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimisation Remarks
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimisation Remarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start-fcuda-remarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start: -fcuda-remarks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remark-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remark flags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remarks-provided-by-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remarks provided by SCALE
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Remarks provided by SCALE">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kernel-resource-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kernel-resource-usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prolog-epilog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prolog-epilog
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stack-frame-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stack-frame-layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#empty-kernels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        empty-kernels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#amdgpu-uniform-load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        amdgpu-uniform-load
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exchange-module-ir-extract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        exchange-module-ir-extract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wavefront-matrix-mulacc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wavefront-matrix-mulacc
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#useful-llvm-remarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Useful LLVM remarks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
   
   
     <li class="md-nav__item">
-      <a href="../../compiler/optimisation-flags/" class="md-nav__link">
+      <a href="../optimisation-flags/" class="md-nav__link">
         
   
   
@@ -2538,10 +2645,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-easy-way-scaleenv" class="md-nav__link">
+  <a href="#quick-start-fcuda-remarks" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The easy way: scaleenv
+        Quick start: -fcuda-remarks
       
     </span>
   </a>
@@ -2549,10 +2656,115 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#identifying-gpu-target" class="md-nav__link">
+  <a href="#remark-flags" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Identifying GPU Target
+        Remark flags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#remarks-provided-by-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remarks provided by SCALE
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Remarks provided by SCALE">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kernel-resource-usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        kernel-resource-usage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prolog-epilog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prolog-epilog
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stack-frame-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        stack-frame-layout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#empty-kernels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        empty-kernels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#amdgpu-uniform-load" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        amdgpu-uniform-load
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exchange-module-ir-extract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        exchange-module-ir-extract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wavefront-matrix-mulacc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wavefront-matrix-mulacc
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#useful-llvm-remarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Useful LLVM remarks
       
     </span>
   </a>
@@ -2576,42 +2788,259 @@
 
 
 
-<h1 id="compile-hip-with-scale">Compile HIP with SCALE<a class="headerlink" href="#compile-hip-with-scale" title="Permanent link">#</a></h1>
-<p>Compiling HIP programs with SCALE can usually be done using the same
-commands that you'd use with ROCM.</p>
-<p>Just like CUDA programs built with SCALE, HIP programs use the SCALE
-compiler, and run on the SCALE runtime library (AMD) or the NVIDIA
-CUDA Runtime (NVIDIA).</p>
-<p>To compile HIP, we use a tool called <code>shoulder</code>, to inject an appropriate
-API mapping header into the build.</p>
-<h2 id="the-easy-way-scaleenv">The easy way: <code>scaleenv</code><a class="headerlink" href="#the-easy-way-scaleenv" title="Permanent link">#</a></h2>
-<p><em>TL;DR - the steps are the same as <a href="../how-to-use/">building cuda with scale</a>:
-activating <code>scaleenv</code> sets up your environment for building both cuda and hip.</em></p>
-<p>Building either cuda or hip code shouldn't require a conflicting environment. As
-such, shoulder just uses the same <code>scaleenv</code> script as building cuda code does.</p>
-<p>Usage is simple:</p>
-<ol>
-<li>Activate the environment for the GPU target you want to build for.</li>
-<li>Run the commands you normally use to build the project.</li>
-</ol>
-<p>To activate it:</p>
-<div class="highlight"><pre><span></span><code># AMD
-source /opt/scale/bin/scaleenv /opt/scale gfx1201
+<h1 id="optimisation-remarks">Optimisation Remarks<a class="headerlink" href="#optimisation-remarks" title="Permanent link">#</a></h1>
+<p>Optimisation remarks are compiler messages that provide insight into optimiser
+behaviour. They can tell you why/how certain code constructs optimised in
+certain ways, and offer clues for how to improve them.</p>
+<p>SCALE adds a number of GPU-specific optimiser remarks that complement those
+offered by stock <code>clang</code>. All remarks (including those offered by upstream
+<code>clang</code>) are available in all compiler modes (<code>nvcc</code>, <code>clang++</code>, <code>hipcc</code>).</p>
+<h2 id="quick-start-fcuda-remarks">Quick start: <code>-fcuda-remarks</code><a class="headerlink" href="#quick-start-fcuda-remarks" title="Permanent link">#</a></h2>
+<p><code>-fcuda-remarks</code> enables a curated set of remarks that are particularly
+helpful for tuning CUDA device code:</p>
+<table>
+<thead>
+<tr>
+<th>Remark</th>
+<th>Targets</th>
+<th>Reports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#kernel-resource-usage"><code>kernel-resource-usage</code></a></td>
+<td>AMD</td>
+<td>Registers, scratch, occupancy, spills and LDS per kernel</td>
+</tr>
+<tr>
+<td><a href="#prolog-epilog"><code>prolog-epilog</code></a></td>
+<td>AMD</td>
+<td>Stack size of each function</td>
+</tr>
+<tr>
+<td><a href="#stack-frame-layout"><code>stack-frame-layout</code></a></td>
+<td>All</td>
+<td>What occupies each function's stack</td>
+</tr>
+<tr>
+<td><a href="#empty-kernels"><code>empty-kernels</code></a></td>
+<td>All</td>
+<td>Kernels that were optimised down to nothing</td>
+</tr>
+<tr>
+<td><a href="#amdgpu-uniform-load"><code>amdgpu-uniform-load</code></a></td>
+<td>AMD</td>
+<td>Uniform loads that could not use the scalar unit</td>
+</tr>
+<tr>
+<td><a href="#exchange-module-ir-extract"><code>exchange-module-ir-extract</code></a></td>
+<td>All</td>
+<td>Kernels the host code gave no launch information about</td>
+</tr>
+</tbody>
+</table>
+<p>For example:</p>
+<div class="highlight"><pre><span></span><code>nvcc -O3 -fcuda-remarks -c kernels.cu
 </code></pre></div>
-<p>You can exit by typing <code>scaleenv deactivate</code> or closing your terminal.</p>
-<p>HIP programs built with shoulder should be able to link to ROC/HIP maths
-libraries (rocBLAS, rocRAND, ...), however we don't currently ship all of them.
-We expect to ship a wider range of maths libraries soon.</p>
-<h2 id="identifying-gpu-target">Identifying GPU Target<a class="headerlink" href="#identifying-gpu-target" title="Permanent link">#</a></h2>
-<p>If you don't know what target ID to use for your GPUs, here's how:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Just print the target IDs</span>
-amdgpu-arch
-
-<span class="c1"># Print more thorough info about the AMD GPUs present.</span>
-scaleinfo
+<div class="highlight"><pre><span></span><code>kernels.cu:8:1: remark: Function Name: _Z6stackyPVii [-Rpass-analysis=kernel-resource-usage]
+kernels.cu:8:1: remark:     TotalSGPRs: 6 [-Rpass-analysis=kernel-resource-usage]
+kernels.cu:8:1: remark:     VGPRs: 7 [-Rpass-analysis=kernel-resource-usage]
+kernels.cu:8:1: remark:     ScratchSize [bytes/lane]: 272 [-Rpass-analysis=kernel-resource-usage]
+kernels.cu:8:1: remark:     Dynamic Stack: False [-Rpass-analysis=kernel-resource-usage]
+kernels.cu:8:1: remark:     Occupancy [waves/SIMD]: 16 [-Rpass-analysis=kernel-resource-usage]
+kernels.cu:8:1: remark:     SGPRs Spill: 0 [-Rpass-analysis=kernel-resource-usage]
+kernels.cu:8:1: remark:     VGPRs Spill: 0 [-Rpass-analysis=kernel-resource-usage]
+kernels.cu:8:1: remark:     LDS Size [bytes/block]: 0 [-Rpass-analysis=kernel-resource-usage]
 </code></pre></div>
-<p>If the <code>scaleinfo</code> command is not found, ensure
-  that <code>&lt;SCALE install path&gt;/bin</code> is in <code>PATH</code>.</p>
+<h2 id="remark-flags">Remark flags<a class="headerlink" href="#remark-flags" title="Permanent link">#</a></h2>
+<p>Each remark belongs to a pass, and is one of three kinds:</p>
+<ul>
+<li><code>-Rpass=&lt;regex&gt;</code>: an optimisation was performed.</li>
+<li><code>-Rpass-missed=&lt;regex&gt;</code>: an optimisation was not performed.</li>
+<li><code>-Rpass-analysis=&lt;regex&gt;</code>: information that explains an optimisation decision.</li>
+</ul>
+<p>Like warnings, each remark message ends with the flag that enables it, such as
+<code>[-Rpass-analysis=kernel-resource-usage]</code>.</p>
+<p>Enabling debug information will improve the quality of remarks.</p>
+<p>In a CUDA compilation, the remark flags apply to both host and device
+compilation.</p>
+<h2 id="remarks-provided-by-scale">Remarks provided by SCALE<a class="headerlink" href="#remarks-provided-by-scale" title="Permanent link">#</a></h2>
+<h3 id="kernel-resource-usage"><code>kernel-resource-usage</code><a class="headerlink" href="#kernel-resource-usage" title="Permanent link">#</a></h3>
+<p><em><code>-Rpass-analysis=kernel-resource-usage</code>, AMD only.</em></p>
+<p>Reports the hardware resources used by each kernel:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TotalSGPRs</code></td>
+<td>Scalar registers: values that are the same across the whole warp.</td>
+</tr>
+<tr>
+<td><code>VGPRs</code></td>
+<td>Vector registers: per-thread values.</td>
+</tr>
+<tr>
+<td><code>AGPRs</code></td>
+<td>Accumulation registers, on GPUs with matrix cores (e.g. MI200, MI300).</td>
+</tr>
+<tr>
+<td><code>ScratchSize</code></td>
+<td>Local (stack) memory, in bytes</td>
+</tr>
+<tr>
+<td><code>Dynamic Stack</code></td>
+<td>Whether the stack size is unknown at compile time.</td>
+</tr>
+<tr>
+<td><code>Occupancy</code></td>
+<td>Warps that can be resident on per SIMD.</td>
+</tr>
+<tr>
+<td><code>SGPRs Spill</code>/<code>VGPRs Spill</code></td>
+<td>Registers spilled to memory.</td>
+</tr>
+<tr>
+<td><code>LDS Size</code></td>
+<td>Static shared memory (<code>__shared__</code>) per block, in bytes.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="prolog-epilog"><code>prolog-epilog</code><a class="headerlink" href="#prolog-epilog" title="Permanent link">#</a></h3>
+<p><em><code>-Rpass-analysis=prolog-epilog</code>, AMD only.</em></p>
+<p>Reports the stack size of each function, in bytes per thread:</p>
+<div class="highlight"><pre><span></span><code>kernels.cu:8:1: remark: 272 stack bytes in function '_Z6stackyPVii' [-Rpass-analysis=prolog-epilog]
+</code></pre></div>
+<h3 id="stack-frame-layout"><code>stack-frame-layout</code><a class="headerlink" href="#stack-frame-layout" title="Permanent link">#</a></h3>
+<p><em><code>-Rpass-analysis=stack-frame-layout</code></em></p>
+<p>Lists the objects in each function's stack frame, with their offsets,
+sizes and alignments, and whether it's a spill slot. Stack objects that are <em>not</em>
+spill slots usually indicate an access pattern that could not be hoisted to registers
+(such as a computed access into a local variable), which may be fixable.</p>
+<div class="highlight"><pre><span></span><code>kernels.cu:8:1: remark:
+Function: _Z6stackyPVii
+Offset: [SP+256], Type: Variable, Align: 4, Size: 4
+Offset: [SP+0], Type: Variable, Align: 16, Size: 256 [-Rpass-analysis=stack-frame-layout]
+</code></pre></div>
+<h3 id="empty-kernels"><code>empty-kernels</code><a class="headerlink" href="#empty-kernels" title="Permanent link">#</a></h3>
+<p><em><code>-Rpass-analysis=empty-kernels</code></em></p>
+<p>Reports kernels that the optimiser reduced to nothing. This can happen
+due to programmer error (such as forgetting to write an output, so the
+compiler is able to delete everything else), or due to an attempted
+microbenchmark that the compiler optimises away.</p>
+<div class="highlight"><pre><span></span><code>kernels.cu:3:1: remark: emitted empty kernel `empty(int*)'. [-Rpass-analysis=empty-kernels]
+</code></pre></div>
+<h3 id="amdgpu-uniform-load"><code>amdgpu-uniform-load</code><a class="headerlink" href="#amdgpu-uniform-load" title="Permanent link">#</a></h3>
+<p><em><code>-Rpass-analysis=amdgpu-uniform-load</code>, AMD only.</em></p>
+<p>On AMD GPUs, a load from an address that is the same for every thread in a
+warp can be done once for the whole warp by the scalar unit. This
+is cheaper than a per-thread vector load. However, the scalar unit's
+cache is not coherent with stores made by the kernel, so this is
+only safe if the compiler can prove that nothing in the kernel
+writes to the loaded memory.</p>
+<p>This remark identifies such loads, and the operation that might
+store to the same memory:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">in</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">out</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">out</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>kernels.cu:3:14: remark: uniform load of type i32 stays a vector load because it may be clobbered by a store at kernels.cu:2:12 [-Rpass-analysis=amdgpu-uniform-load]
+</code></pre></div>
+<p>Here, the compiler cannot tell whether <code>in</code> and <code>out</code> overlap. Declaring the
+parameters <code>const int *__restrict__ in, int *__restrict__ out</code> would
+tell it that they don't and fix the problem.</p>
+<h3 id="exchange-module-ir-extract"><code>exchange-module-ir-extract</code><a class="headerlink" href="#exchange-module-ir-extract" title="Permanent link">#</a></h3>
+<p><em><code>-Rpass-missed=exchange-module-ir-extract</code>, reported by the host
+compilation.</em></p>
+<p>SCALE examines the kernel launches in host code
+and passes facts that hold at every launch of a kernel to the device
+compilation.</p>
+<p>For example, if the compiler can tell that no launch uses more
+than N threads per block, the kernel is compiled as if it had
+<code>__launch_bounds__(N)</code>. If every launch passes pointer arguments that are
+distinct allocations (such as those from <code>cudaMalloc()</code>), those parameters
+are treated as not aliasing each other. etc.</p>
+<p>This is only possible when the compiler can see every launch of the kernel.
+This remark reports kernels for which that is not the case, and why:</p>
+<div class="highlight"><pre><span></span><code>kernels.cu:27:1: remark: kernel 'launchedHere(int*)' gets no facts from its launches: other translation units can launch it [-Rpass-missed=exchange-module-ir-extract]
+kernels.cu:3:1: remark: kernel '(anonymous namespace)::escaped(int*)' gets no facts from its launches: a use of it could launch it unseen [-Rpass-missed=exchange-module-ir-extract]
+</code></pre></div>
+<ul>
+<li><em>other translation units can launch it</em>: the kernel has external linkage.
+  If it is only launched from the translation unit that defines it, declare
+  it <code>static</code> or put it in an anonymous namespace.</li>
+<li><em>a use of it could launch it unseen</em>: the kernel's address is used in a way
+  that the compiler cannot follow, such as being stored in a function
+  pointer.</li>
+</ul>
+<h3 id="wavefront-matrix-mulacc"><code>wavefront-matrix-mulacc</code><a class="headerlink" href="#wavefront-matrix-mulacc" title="Permanent link">#</a></h3>
+<p><em><code>-Rpass-analysis=wavefront-matrix-mulacc</code>,
+<code>-Rpass-missed=wavefront-matrix-mulacc</code>. Not included in <code>-fcuda-remarks</code>.</em></p>
+<p>SCALE maps warp-level matrix operations (<code>wmma</code>, and PTX <code>mma</code>) onto the
+matrix hardware of the target GPU where it can. The analysis remark reports
+each group of matrix operations found:</p>
+<div class="highlight"><pre><span></span><code>mma.h:183:1: remark: Found 1 x 1x1x1 block of 1 x 16x16x16 wavefront matrix multiply-accumulates [-Rpass-analysis=wavefront-matrix-mulacc]
+</code></pre></div>
+<p>The missed remark explains why matrix hardware was not used: hardware
+limitations, or the surrounding code prevented the transformation.</p>
+<h2 id="useful-llvm-remarks">Useful LLVM remarks<a class="headerlink" href="#useful-llvm-remarks" title="Permanent link">#</a></h2>
+<p>Many of LLVM's own passes provide remarks. These are some of the most
+useful for GPU code:</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Reports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Rpass=inline</code></td>
+<td>Functions that were inlined.</td>
+</tr>
+<tr>
+<td><code>-Rpass-missed=inline</code></td>
+<td>Functions that were not inlined, and why.</td>
+</tr>
+<tr>
+<td><code>-Rpass=loop-unroll</code></td>
+<td>Loops that were unrolled, and by how much.</td>
+</tr>
+<tr>
+<td><code>-Rpass=licm</code></td>
+<td>Code hoisted out of loops.</td>
+</tr>
+<tr>
+<td><code>-Rpass-missed=gvn</code></td>
+<td>Loads that could not be eliminated as redundant. Noisy.</td>
+</tr>
+<tr>
+<td><code>-Rpass=slp-vectorizer</code></td>
+<td>Scalar operations combined into vector operations.</td>
+</tr>
+<tr>
+<td><code>-Rpass=atomic-expand</code></td>
+<td>Atomics implemented with a compare-and-swap loop.</td>
+</tr>
+<tr>
+<td><code>-Rpass=si-lower</code></td>
+<td>Atomics implemented with a hardware instruction (AMD).</td>
+</tr>
+<tr>
+<td><code>-Rpass-missed=regalloc</code></td>
+<td>Spills, reloads and copies inserted by the register allocator.</td>
+</tr>
+<tr>
+<td><code>-Rpass-analysis=asm-printer</code></td>
+<td>Number of machine instructions in each function.</td>
+</tr>
+</tbody>
+</table>
 
 
 
@@ -2651,7 +3080,7 @@ scaleinfo
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../how-to-use/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Compile CUDA with SCALE">
+          <a href="../diagnostic-reference/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Diagnostics Reference">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -2661,20 +3090,20 @@ scaleinfo
                 Previous
               </span>
               <div class="md-ellipsis">
-                Compile CUDA with SCALE
+                Diagnostics Reference
               </div>
             </div>
           </a>
         
         
           
-          <a href="../how-to-use-with-docker/" class="md-footer__link md-footer__link--next" aria-label="Next: Use SCALE with Docker">
+          <a href="../optimisation-flags/" class="md-footer__link md-footer__link--next" aria-label="Next: Optimisation Flags">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Use SCALE with Docker
+                Optimisation Flags
               </div>
             </div>
             <div class="md-footer__button md-icon">

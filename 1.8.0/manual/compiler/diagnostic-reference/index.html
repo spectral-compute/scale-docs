@@ -14,7 +14,7 @@
         <link rel="prev" href="../diagnostics/">
       
       
-        <link rel="next" href="../optimisation-flags/">
+        <link rel="next" href="../optimisation-remarks/">
       
       
         
@@ -69,6 +69,8 @@
 
     
      
+<!-- A Markdown index of this version of the manual, for LLMs (https://llmstxt.org). -->
+<link rel="alternate" type="text/markdown" title="llms.txt" href="../../../llms.txt" />
 <link
   href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lato:wght@700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
   rel="stylesheet"
@@ -699,8 +701,6 @@
       
         
       
-        
-      
     
     
     
@@ -757,35 +757,7 @@
   <span class="md-ellipsis">
     
   
-    Compile CUDA with SCALE
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../tutorials/how-to-use-hip/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Compile HIP with SCALE
+    Compile with SCALE
   
 
     
@@ -864,10 +836,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_2_4" id="__nav_2_2_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
             
   
   
@@ -885,8 +857,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2_4">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1397,6 +1369,8 @@
       
         
       
+        
+      
     
     
     
@@ -1534,6 +1508,29 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inline-ptx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline PTX
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inline PTX">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#-wptx-binding-as-address" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1543,19 +1540,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#-wptx-unused-local-variable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        -Wptx-unused-local-variable
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#-wptx-local-variable-leak" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1565,8 +1551,85 @@
   </a>
   
 </li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-unused-local-variable" class="md-nav__link">
+    <span class="md-ellipsis">
       
-        <li class="md-nav__item">
+        -Wptx-unused-local-variable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-narrow-asm-operand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wptx-narrow-asm-operand
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-write-to-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wptx-write-to-input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-unknown-entity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wptx-unknown-entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-unreachable-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wptx-unreachable-code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-empty-decl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wptx-empty-decl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-unreferenceable-variable-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wptx-unreferenceable-variable-group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#-wptx-wave64" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1576,8 +1639,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#errors-relating-to-the-ptx-carry-bit" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1586,14 +1649,124 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Errors relating to the PTX carry bit">
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warp-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warp size
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Warp size">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#ptx-diagnostics" class="md-nav__link">
+  <a href="#-wcuda-warpsize" class="md-nav__link">
     <span class="md-ellipsis">
       
-        PTX diagnostics
+        -Wcuda-warpsize
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuda-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CUDA language
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CUDA language">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#-wcuda-ignored-constant-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wcuda-ignored-constant-write
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wcuda-wrong-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wcuda-wrong-side
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wnvcc-implicit-hd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wnvcc-implicit-hd
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wnvcc-ignored-var-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wnvcc-ignored-var-host
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wignored-shared-cdtor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wignored-shared-cdtor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wdefault-stream-launch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wdefault-stream-launch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wlegacy-stream-launch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wlegacy-stream-launch
       
     </span>
   </a>
@@ -1609,6 +1782,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../optimisation-remarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimisation Remarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2588,6 +2789,29 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inline-ptx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inline PTX
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inline PTX">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#-wptx-binding-as-address" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2597,19 +2821,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#-wptx-unused-local-variable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        -Wptx-unused-local-variable
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#-wptx-local-variable-leak" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2619,8 +2832,85 @@
   </a>
   
 </li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-unused-local-variable" class="md-nav__link">
+    <span class="md-ellipsis">
       
-        <li class="md-nav__item">
+        -Wptx-unused-local-variable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-narrow-asm-operand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wptx-narrow-asm-operand
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-write-to-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wptx-write-to-input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-unknown-entity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wptx-unknown-entity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-unreachable-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wptx-unreachable-code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-empty-decl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wptx-empty-decl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wptx-unreferenceable-variable-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wptx-unreferenceable-variable-group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#-wptx-wave64" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2630,8 +2920,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#errors-relating-to-the-ptx-carry-bit" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2640,14 +2930,124 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Errors relating to the PTX carry bit">
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#warp-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Warp size
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Warp size">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#ptx-diagnostics" class="md-nav__link">
+  <a href="#-wcuda-warpsize" class="md-nav__link">
     <span class="md-ellipsis">
       
-        PTX diagnostics
+        -Wcuda-warpsize
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cuda-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CUDA language
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="CUDA language">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#-wcuda-ignored-constant-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wcuda-ignored-constant-write
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wcuda-wrong-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wcuda-wrong-side
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wnvcc-implicit-hd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wnvcc-implicit-hd
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wnvcc-ignored-var-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wnvcc-ignored-var-host
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wignored-shared-cdtor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wignored-shared-cdtor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wdefault-stream-launch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wdefault-stream-launch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-wlegacy-stream-launch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        -Wlegacy-stream-launch
       
     </span>
   </a>
@@ -2677,28 +3077,162 @@
 
 
 <h1 id="diagnostics-reference">Diagnostics Reference<a class="headerlink" href="#diagnostics-reference" title="Permanent link">#</a></h1>
-<p>This page documents the meaning of various compiler diagnostics provided by
-SCALE which are not found in other compilers. Diagnostics not listed here
-are provided by clang, and may be found in the <a href="https://releases.llvm.org/20.1.0/tools/clang/docs/DiagnosticsReference.html">Clang Compiler Diagnostics
-Reference</a></p>
-<p>As with all diagnostics, these can be enabled or disabled both globally
-and in a particular region of code. See <a href="../diagnostics/">diagnostic flags reference</a></p>
-<p>Since many of them represent undefined behaviour even on NVIDIA platforms,
-fixing the underlying problem is recommended.</p>
-<h2 id="-wptx-binding-as-address"><code>-Wptx-binding-as-address</code><a class="headerlink" href="#-wptx-binding-as-address" title="Permanent link">#</a></h2>
-<p>Any pointer argument to a PTX <code>asm()</code> statement is passed as a generic address.
-It is therefore invlaid to directly use an <code>asm()</code> input as an address operand
-to any PTX instruction that doesn't use generic addressing. Such code will
-work correctly any time the generic address space has identical layout to the
-target address space of the instruction (as is relatively often the case for
-<code>global</code>, for example), but will fail randomly on some targets.</p>
-<p>To achieve correct behaviour across all GPUs, use the <a href="https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-cvta"><code>cvta</code></a>
-PTX instruction to convert the incoming pointer to the desired address space
-before passing it to the PTX memory instruction. In cases where this conversion
-is a no-op, the optimiser will remove this extra step (including with NVIDIA's compiler!).</p>
-<p>When the conversion is not a no-op, both SCALE and NVIDIA <code>nvcc</code> have compiler
-optimisations that attempt to deduce the address space of the pointer and
-rewrite it into the target address space for its entire lifetime.</p>
+<p>This page documents the compiler diagnostics provided by SCALE which are not
+found in other compilers. Diagnostics not listed here are provided by clang,
+and are documented in the <a href="https://releases.llvm.org/23.1.4/tools/clang/docs/DiagnosticsReference.html">Clang Compiler Diagnostics
+Reference</a>.</p>
+<p>As with all diagnostics, these can be enabled, disabled, or promoted to errors
+both globally and in a particular region of code. See <a href="../diagnostics/">diagnostic flags
+reference</a>.</p>
+<p>Many of these represent undefined behaviour even on NVIDIA platforms, so
+fixing the underlying problem is recommended over silencing the warning.</p>
+<p>For performance-related information from the compiler, see <a href="../optimisation-remarks/">Optimisation
+Remarks</a>.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Default</th>
+<th>Applies to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Wptx-binding-as-address</code></td>
+<td>On</td>
+<td>Inline PTX</td>
+</tr>
+<tr>
+<td><code>-Wptx-local-variable-leak</code></td>
+<td>On</td>
+<td>Inline PTX</td>
+</tr>
+<tr>
+<td><code>-Wptx-unused-local-variable</code></td>
+<td>On</td>
+<td>Inline PTX</td>
+</tr>
+<tr>
+<td><code>-Wptx-narrow-asm-operand</code></td>
+<td>On</td>
+<td>Inline PTX</td>
+</tr>
+<tr>
+<td><code>-Wptx-write-to-input</code></td>
+<td>On</td>
+<td>Inline PTX, NVIDIA targets</td>
+</tr>
+<tr>
+<td><code>-Wptx-unknown-entity</code></td>
+<td>On</td>
+<td>Inline PTX, NVIDIA targets</td>
+</tr>
+<tr>
+<td><code>-Wptx-unreachable-code</code></td>
+<td>On</td>
+<td>Inline PTX</td>
+</tr>
+<tr>
+<td><code>-Wptx-empty-decl</code></td>
+<td>On</td>
+<td>Inline PTX</td>
+</tr>
+<tr>
+<td><code>-Wptx-unreferenceable-variable-group</code></td>
+<td>On</td>
+<td>Inline PTX</td>
+</tr>
+<tr>
+<td><code>-Wptx-wave64</code></td>
+<td>Error</td>
+<td>Inline PTX, native wave64 mode</td>
+</tr>
+<tr>
+<td><code>-Wcuda-warpsize</code></td>
+<td>On</td>
+<td>Native wave64 mode</td>
+</tr>
+<tr>
+<td><code>-Wcuda-ignored-constant-write</code></td>
+<td>On</td>
+<td></td>
+</tr>
+<tr>
+<td><code>-Wcuda-attribute-ignored</code></td>
+<td>On</td>
+<td></td>
+</tr>
+<tr>
+<td><code>-Wcuda-wrong-side</code></td>
+<td>On</td>
+<td><code>nvcc</code> mode</td>
+</tr>
+<tr>
+<td><code>-Wnvcc-implicit-hd</code></td>
+<td>On</td>
+<td><code>nvcc</code> mode</td>
+</tr>
+<tr>
+<td><code>-Wnvcc-ignored-var-host</code></td>
+<td>On</td>
+<td><code>nvcc</code> mode</td>
+</tr>
+<tr>
+<td><code>-Wignored-shared-cdtor</code></td>
+<td>On</td>
+<td><code>nvcc</code> mode</td>
+</tr>
+<tr>
+<td><code>-Wdefault-stream-launch</code></td>
+<td>Off</td>
+<td></td>
+</tr>
+<tr>
+<td><code>-Wlegacy-stream-launch</code></td>
+<td>Off</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>"<code>nvcc</code> mode" means the diagnostic only arises when using SCALE's <code>nvcc</code>
+frontend. Such warnings usually relate to problems NVIDIA <code>nvcc</code> silently
+accepts.</p>
+<p>"Native wave64 mode" means
+compiling for a wave64 AMD GPU without warp size 32 emulation (see <a href="../../library/warpsize/">Warp
+size</a>).</p>
+<h2 id="inline-ptx">Inline PTX<a class="headerlink" href="#inline-ptx" title="Permanent link">#</a></h2>
+<p>CUDA code frequently includes <a href="https://docs.nvidia.com/cuda/inline-ptx-assembly/index.html">Inline PTX Assembly</a>.
+NVIDIA's <code>nvcc</code> does not
+parse inline PTX and provides <a href="https://docs.nvidia.com/cuda/inline-ptx-assembly/index.html#incorrect-ptx">virtually no validation</a>.</p>
+<p>SCALE is required to parse inline PTX in order to compile it for non-NVIDIA
+targets. It is therefore able to proide proper warnings and errors for it.</p>
+<p>For a motivational example, consider this very simple (and slightly silly)
+CUDA kernel:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">ptxAdd</span><span class="p">(</span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">*</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+<span class="w">    </span><span class="k">asm</span><span class="p">(</span><span class="s">"add.u32 %0, %1, %2"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"=r"</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"r"</span><span class="p">(</span><span class="o">*</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="s">"r"</span><span class="p">(</span><span class="o">*</span><span class="n">y</span><span class="p">));</span>
+<span class="w">    </span><span class="o">*</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Compiling this with NVIDIA nvcc produces:</p>
+<div class="highlight"><pre><span></span><code>ptxas /tmp/tmpxft_00201c92_00000000-6_add.ptx, line 33; fatal   : Parsing error near 'st': syntax error
+</code></pre></div>
+<p>Whereas SCALE reports:</p>
+<div class="highlight"><pre><span></span><code>example.cu:3:27: error: missing semicolon in inline PTX
+    3 |     asm("add.u32 %0, %1, %2" : "=r"(out) : "r"(x), "r"(y));
+      |                           ^
+</code></pre></div>
+<p>Validating inline PTX upfront can save considerable pain.</p>
+<h3 id="-wptx-binding-as-address"><code>-Wptx-binding-as-address</code><a class="headerlink" href="#-wptx-binding-as-address" title="Permanent link">#</a></h3>
+<p>Pointers in C++ are - in PTX parlance - in the generic state space.
+Passing such a pointer into a an <code>asm()</code> block and using it directly in
+a PTX instruction requiring a non-generic pointer is therefore undefined
+behaviour.</p>
+<p>To fix the problem, use the <a href="https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-cvta"><code>cvta</code></a>
+PTX instruction to convert the incoming pointer to the desired address space.
+When the conversion is a no-op, both SCALE and NVIDIA <code>nvcc</code> are
+capable of optimising it away.</p>
 <p>For example:</p>
 <div class="highlight"><pre><span></span><code><span class="kr">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="kt">__shared__</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">example</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span>
@@ -2707,18 +3241,28 @@ rewrite it into the target address space for its entire lifetime.</p>
 <span class="p">}</span>
 </code></pre></div>
 <p>SCALE output:</p>
-<div class="highlight"><pre><span></span><code>[...]:7:27: warning: passing generic address-space pointer to non-generic PTX memory instruction is undefined behaviour [-Wptx-binding-as-address]
-    7 |    asm("ld.shared.b32 %0, [%1];": "=r"(out) : "l"(&amp;example[threadIdx.x]));
+<div class="highlight"><pre><span></span><code>[...]:4:27: warning: passing generic address-space pointer to non-generic PTX memory instruction is undefined behaviour [-Wptx-binding-as-address]
+    4 |    asm("ld.shared.b32 %0, [%1];": "=r"(out) : "l"(&amp;example[threadIdx.x]));
       |                           ^
-[...]:7:27: note: use a PTX cvta instruction to convert the C++ pointer to the correct PTX address space
-    7 |    asm("ld.shared.b32 %0, [%1];": "=r"(out) : "l"(&amp;example[threadIdx.x]));
+[...]:4:27: note: use a PTX cvta instruction to convert the C++ pointer to the correct PTX address space
+    4 |    asm("ld.shared.b32 %0, [%1];": "=r"(out) : "l"(&amp;example[threadIdx.x]));
       |                           ^
 1 warning generated when compiling for [...].
 </code></pre></div>
-<p>NVIDIA's <code>nvcc</code> silently chops off half of the pointer and introduces undefined behaviour.</p>
-<h2 id="-wptx-unused-local-variable"><code>-Wptx-unused-local-variable</code><a class="headerlink" href="#-wptx-unused-local-variable" title="Permanent link">#</a></h2>
-<p>Identifies unused local variables (<code>.reg</code> declarations) in  PTX<code>asm</code>.</p>
-<h2 id="-wptx-local-variable-leak"><code>-Wptx-local-variable-leak</code><a class="headerlink" href="#-wptx-local-variable-leak" title="Permanent link">#</a></h2>
+<p>NVIDIA's <code>nvcc</code> silently chops off half of the pointer and introduces
+undefined behaviour.</p>
+<p>The corrected code:</p>
+<div class="highlight"><pre><span></span><code><span class="kr">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">foo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="kt">__shared__</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">example</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span>
+<span class="w">   </span><span class="kt">int</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+<span class="w">   </span><span class="k">asm</span><span class="p">(</span><span class="s">"{</span><span class="se">\n</span><span class="s">"</span>
+<span class="w">       </span><span class="s">".reg .u64 s;</span><span class="se">\n</span><span class="s">"</span>
+<span class="w">       </span><span class="s">"cvta.to.shared.u64 s, %1;</span><span class="se">\n</span><span class="s">"</span>
+<span class="w">       </span><span class="s">"ld.shared.b32 %0, [s];</span><span class="se">\n</span><span class="s">"</span>
+<span class="w">       </span><span class="s">"}"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"=r"</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"l"</span><span class="p">(</span><span class="o">&amp;</span><span class="n">example</span><span class="p">[</span><span class="nb">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">]));</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="-wptx-local-variable-leak"><code>-Wptx-local-variable-leak</code><a class="headerlink" href="#-wptx-local-variable-leak" title="Permanent link">#</a></h3>
 <p>Identifies PTX variable declarations that may lead to <code>ptxas</code> failures when
 compiling for NVIDIA.</p>
 <p>When a device function contains a PTX variable declaration, repeated
@@ -2736,27 +3280,74 @@ generated PTX.</p>
 <span class="w">    </span><span class="n">suffering</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>To resolve this, all device functions that make PTX <code>.reg</code> declarations should
-enclose them in PTX <code>{}</code>. This limits the scope of the inlined variable
-declarartion to the inlined functoin body, allowing multiple copies to
-coexist.</p>
-<p>This issue can never cause a problem when building for AMD targets.</p>
-<h2 id="-wptx-wave64"><code>-Wptx-wave64</code><a class="headerlink" href="#-wptx-wave64" title="Permanent link">#</a></h2>
-<p>Detects hardcoded lanemask operands that have all zeros in the top 32 bits when
-compiling for native wave64 mode. Such code is likely a mistake, such as
-hardcoding <code>0xFFFFFFFF</code> for a ballot's mask argument instead of the more
-portable <code>-1</code>. On a wave64 target, <code>0xFFFFFFFF</code> is really
-<code>0x00000000FFFFFFFF</code>, turning off half the warp, when the intent was likely
-to turn every thread on.</p>
-<p>Note that SCALE's default compilation mode is to emulate a warp size of 32
-on all targets, so you can usually ignore this class of problems initially.
-Most programs don't suffer a measurable performance degredation from this
-emulation process, but certain patterns (such as sending alternating warps
-down different control flow paths) would be pathological. It is desirable to
-migrate your code to be truly warp-size portable.</p>
-<h2 id="errors-relating-to-the-ptx-carry-bit">Errors relating to the PTX carry bit<a class="headerlink" href="#errors-relating-to-the-ptx-carry-bit" title="Permanent link">#</a></h2>
-<p>PTX offers <a href="https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#extended-precision-integer-arithmetic-instructions">extended-precision integr math</a>
-instructions, with implicit carry-out and carry-in. However, the PTX manual
+<p>To resolve this, all device functions that make PTX <code>.reg</code> declarations
+should enclose them in PTX <code>{}</code>. This limits the scope of the inlined
+variable declaration to the inlined function body, allowing multiple copies
+to coexist.</p>
+<h3 id="-wptx-unused-local-variable"><code>-Wptx-unused-local-variable</code><a class="headerlink" href="#-wptx-unused-local-variable" title="Permanent link">#</a></h3>
+<p>Identifies PTX variables (<code>.reg</code> declarations) that are declared in
+a function but never used.</p>
+<h3 id="-wptx-narrow-asm-operand"><code>-Wptx-narrow-asm-operand</code><a class="headerlink" href="#-wptx-narrow-asm-operand" title="Permanent link">#</a></h3>
+<p>The size of an <code>asm()</code> input operand must match its constraint: <code>"h"</code> is 2
+bytes, <code>"r"</code> is 4 bytes, etc. . NVIDIA's <code>nvcc</code> rejects an
+operand of the wrong size. SCALE instead converts an integer operand that is
+too narrow to the constraint's size, as C++ would, and warns:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">__device__</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">widen</span><span class="p">(</span><span class="kt">short</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+<span class="w">    </span><span class="k">asm</span><span class="p">(</span><span class="s">"add.u32 %0, %1, 1;"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"=r"</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"r"</span><span class="p">(</span><span class="n">s</span><span class="p">));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>warning: PTX constraint 'r' expects a 4-byte operand: this 2-byte one is sign-extended (nvcc rejects it) [-Wptx-narrow-asm-operand]
+</code></pre></div>
+<p>Cast the operand to the constraint's size to
+make the conversion explicit.</p>
+<h3 id="-wptx-write-to-input"><code>-Wptx-write-to-input</code><a class="headerlink" href="#-wptx-write-to-input" title="Permanent link">#</a></h3>
+<p>A PTX instruction writes to an operand that is bound with an input
+constraint (or is a constant), such as:</p>
+<div class="highlight"><pre><span></span><code><span class="k">asm</span><span class="p">(</span><span class="s">"mov.u32 %0, 1;"</span><span class="w"> </span><span class="o">::</span><span class="w"> </span><span class="s">"r"</span><span class="p">(</span><span class="n">x</span><span class="p">));</span>
+</code></pre></div>
+<p>The compiler assumes that <code>asm()</code> statements do not modify their inputs, so
+this may lead to miscompiles. Use an output (<code>"="</code>)
+or read-write (<code>"+"</code>) constraint instead.</p>
+<h3 id="-wptx-unknown-entity"><code>-Wptx-unknown-entity</code><a class="headerlink" href="#-wptx-unknown-entity" title="Permanent link">#</a></h3>
+<p>When compiling for NVIDIA, inline PTX is passed on to <code>ptxas</code>, which may
+understand instructions, directives and types that SCALE doesn't. This
+warning reports such entities, since they may be programmer error instead
+of a PTX feature we lack support for.</p>
+<p>When compiling for AMD, SCALE has to translate the PTX itself, so the same
+problems are errors.</p>
+<h3 id="-wptx-unreachable-code"><code>-Wptx-unreachable-code</code><a class="headerlink" href="#-wptx-unreachable-code" title="Permanent link">#</a></h3>
+<p>Identifies a PTX instruction that can never be executed, such as
+the <code>add</code> here:</p>
+<div class="highlight"><pre><span></span><code><span class="k">asm</span><span class="p">(</span>
+<span class="w">  </span><span class="s">"{ bra END;"</span>
+<span class="w">  </span><span class="s">"  add.u32 %0, %0, 1;"</span>
+<span class="w">  </span><span class="s">"  END:"</span>
+<span class="w">  </span><span class="s">"}"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"+r"</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+<h3 id="-wptx-empty-decl"><code>-Wptx-empty-decl</code><a class="headerlink" href="#-wptx-empty-decl" title="Permanent link">#</a></h3>
+<p>Identifies a PTX variable declaration with no variable names, such as
+<code>.reg .b32;</code>.</p>
+<h3 id="-wptx-unreferenceable-variable-group"><code>-Wptx-unreferenceable-variable-group</code><a class="headerlink" href="#-wptx-unreferenceable-variable-group" title="Permanent link">#</a></h3>
+<p>A parameterised PTX variable declaration with a prefix ending in a digit,
+such as <code>.reg .b32 r0&lt;4&gt;;</code>, declares no variables.</p>
+<p>This fact is arguably a bug in <code>ptxas</code>, but the variables are nevertheless
+unusable so this needs correcting.</p>
+<h3 id="-wptx-wave64"><code>-Wptx-wave64</code><a class="headerlink" href="#-wptx-wave64" title="Permanent link">#</a></h3>
+<p>Available only in native-warp64 builds.</p>
+<p>Detects hardcoded lanemask operands that have all zeros
+in the top 32 bits, such as hardcoding <code>0xFFFFFFFF</code> for a ballot's mask instead
+of the more portable <code>-1</code>.</p>
+<p>On a warp64 target, <code>0xFFFFFFFF</code> is really <code>0x00000000FFFFFFFF</code>, disabling
+half the warp when the intent was probably to enable all lanes.</p>
+<p>If your program contains code that truly intends to execute
+a lane collective with half the lanes disabled, you may want to use
+a diagnostic pragma to suppress this diagnostic for the affectd code.</p>
+<h3 id="errors-relating-to-the-ptx-carry-bit">Errors relating to the PTX carry bit<a class="headerlink" href="#errors-relating-to-the-ptx-carry-bit" title="Permanent link">#</a></h3>
+<p>PTX offers <a href="https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#extended-precision-integer-arithmetic-instructions">extended-precision integer arithmetic</a>
+instructions, with implicit carry-out and carry-in. The PTX manual
 notes:</p>
 <blockquote>
 <p>The condition code register is not preserved across calls and is mainly
@@ -2764,36 +3355,82 @@ intended for use in straight-line code sequences for computing
 extended-precision integer addition, subtraction, and multiplication.</p>
 </blockquote>
 <p>It is therefore undefined behaviour to end one device function with a PTX
-<code>asm()</code> statement that writes the carry-bit, and then try to read that stored
-carry-bit using an <code>asm()</code> statement at the start of another device function. If
-you need to write that kind of code, you can either:</p>
+<code>asm()</code> statement that writes the carry bit, and then try to read that
+stored carry bit using an <code>asm()</code> statement at the start of another device
+function. If you need to write that kind of code, you can either:</p>
 <ul>
 <li>Use compiler intrinsics to access add-with-carry operations more directly.</li>
 <li>Use int128 types (where possible) to avoid having to have this kind of asm
   entirely.</li>
+<li>Use <code>_BitInt()</code> to define integers of arbitrary width.</li>
 <li>Use macros instead of functions for affected regions of code.</li>
 <li>Refactor so both the reader and writer of the carry bit are in the same
   device function.</li>
 </ul>
 <p>When compiling for NVIDIA, such code will <em>usually</em> work if the functions
-inline and the asm blocks end up adjacent (so there is no actual function
-call to discard the carry bit). This is optimiser-dependent behaviour, and will
-fail if the compiler decides to reorder code or not perform the inlining.</p>
-<p>When compiling for AMD with SCALE, we cannot create that behaviour, so it is
-simply an error to attempt to return the carry-bit.</p>
-<h3 id="ptx-diagnostics">PTX diagnostics<a class="headerlink" href="#ptx-diagnostics" title="Permanent link">#</a></h3>
-<p>A lot of CUDA code includes blocks of <a href="https://docs.nvidia.com/cuda/inline-ptx-assembly/index.html">Inline PTX Assembly</a>.
-Inline PTX is often used to access niche instructions, many of which have several modifiers and require multiple operands.
-NVIDIA's <code>nvcc</code> does not parse inline PTX and provides <a href="https://docs.nvidia.com/cuda/inline-ptx-assembly/index.html#incorrect-ptx">virtually no validation</a> for it, which can make writing <strong>correct</strong> inline PTX a great challenge.</p>
-<p>SCALE, on the other hand, parses those blocks of Inline PTX and provides proper warnings and errors for them.
-The diagnostics range from fairly simple ones such as syntax validation, to advanced ones that involve variable type information, and that are even aware of the code outside of the <code>asm()</code> blocks!</p>
-<p>For the following input, SCALE will produce an error about a missing semicolon, while NVIDIA's <code>nvcc</code> will report a fatal <code>ptxas</code> error caused by a "syntax error" without any indication of its cause or its source.</p>
-<div class="highlight"><pre><span></span><code><span class="kt">__device__</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ptxAdd</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
-<span class="w">    </span><span class="k">asm</span><span class="p">(</span><span class="s">"add.u32 %0, %1, %2"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"=r"</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"r"</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="w"> </span><span class="s">"r"</span><span class="p">(</span><span class="n">y</span><span class="p">));</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
-<span class="p">}</span>
+inline and the asm blocks end up adjacent. This depends on NVIDIA <code>nvcc</code>
+inlining the code and not reordering it, which is not guaranteed and may
+change between releases of the CUDA toolkit.</p>
+<p>When compiling for AMD with SCALE, we cannot recreate that behaviour, so it is
+simply an error to attempt to return the carry bit.</p>
+<h2 id="warp-size">Warp size<a class="headerlink" href="#warp-size" title="Permanent link">#</a></h2>
+<h3 id="-wcuda-warpsize"><code>-Wcuda-warpsize</code><a class="headerlink" href="#-wcuda-warpsize" title="Permanent link">#</a></h3>
+<p>In native wave64 mode, warp masks are 64-bits. This warning identifies code
+that implicitly converts a lane mask to a narrower type, or combines one with
+a narrower type in a bitwise operation, since either discards half of the warp:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// warning: implicit cast from cudaLaneMask_t to narrower type 'unsigned int' [-Wcuda-warpsize]</span>
+<span class="kt">unsigned</span><span class="w"> </span><span class="n">mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">__activemask</span><span class="p">();</span>
 </code></pre></div>
+<p>Use <code>cudaLaneMask_t</code> (or <code>auto</code>) to hold lane masks. See <a href="../../library/warpsize/">Warp
+size</a>.</p>
+<h2 id="cuda-language">CUDA language<a class="headerlink" href="#cuda-language" title="Permanent link">#</a></h2>
+<h3 id="-wcuda-ignored-constant-write"><code>-Wcuda-ignored-constant-write</code><a class="headerlink" href="#-wcuda-ignored-constant-write" title="Permanent link">#</a></h3>
+<p>If a variable is declared with both <code>__constant__</code> and <code>constexpr</code>, it is
+both constant-propagated at compile-time and writeable (via <code>cudaMemcpyToSymbol()</code>)
+at runtime.</p>
+<p>Such runtime writes will never be visible to the program, since the variable
+was constant-propagated with its initial value at compile-time.</p>
+<p>Remove one of the keywords.</p>
+<h3 id="-wcuda-wrong-side"><code>-Wcuda-wrong-side</code><a class="headerlink" href="#-wcuda-wrong-side" title="Permanent link">#</a></h3>
+<p>Identifies a <code>__host__ __device__</code> function that refers to a <code>__host__</code>-only
+function, and is compiled for the device (or vice versa).</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">hostOnly</span><span class="p">();</span>
+<span class="kr">__host__</span><span class="w"> </span><span class="kt">__device__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">hd</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">hostOnly</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+<span class="kr">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">k</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">hd</span><span class="p">();</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>warning: reference to __host__ function 'hostOnly' in __host__ __device__ function [-Wcuda-wrong-side]
+</code></pre></div>
+<p>If the call is reached at run time, the behaviour is undefined. Where the
+two sides need different code, use <code>#ifdef __CUDA_ARCH__</code>.</p>
+<h3 id="-wnvcc-implicit-hd"><code>-Wnvcc-implicit-hd</code><a class="headerlink" href="#-wnvcc-implicit-hd" title="Permanent link">#</a></h3>
+<p>In <code>nvcc</code> mode, a function that is redeclared with different <code>__host__</code> or
+<code>__device__</code> attributes gets the union of the sets:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">__device__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">();</span>
+<span class="kr">__host__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">f</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span><span class="w">   </span><span class="c1">// f is now __host__ __device__.</span>
+</code></pre></div>
+<p>This is confusing: use the same host/device-ness everywhere.</p>
+<h3 id="-wnvcc-ignored-var-host"><code>-Wnvcc-ignored-var-host</code><a class="headerlink" href="#-wnvcc-ignored-var-host" title="Permanent link">#</a></h3>
+<p>Combining <code>__host__</code> with <code>__device__</code>, <code>__shared__</code>, <code>__constant__</code>
+or <code>__managed__</code> has no effect.</p>
+<h3 id="-wignored-shared-cdtor"><code>-Wignored-shared-cdtor</code><a class="headerlink" href="#-wignored-shared-cdtor" title="Permanent link">#</a></h3>
+<p>Warns when a type used in a <code>__shared__</code> declaration has a nonempty
+constructor that is ignored for NVCC compatibility.</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Example</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="c1">// `foo.x` is *not* initialised to 5.</span>
+<span class="p">}</span>
+
+<span class="kt">__shared__</span><span class="w"> </span><span class="n">Example</span><span class="w"> </span><span class="n">foo</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="-wdefault-stream-launch"><code>-Wdefault-stream-launch</code><a class="headerlink" href="#-wdefault-stream-launch" title="Permanent link">#</a></h3>
+<p><strong>Off by default.</strong></p>
+<p>Identifies <code>&lt;&lt;&lt;&gt;&gt;&gt;</code> kernel launches with no explicit stream argument, and
+<code>cudaLaunchConfig_t</code> initialisers that leave the stream unset. Such a launch
+uses the default stream, which may hurt performance by introducing implicit
+synchronisation.</p>
+<h3 id="-wlegacy-stream-launch"><code>-Wlegacy-stream-launch</code><a class="headerlink" href="#-wlegacy-stream-launch" title="Permanent link">#</a></h3>
+<p><strong>Off by default.</strong></p>
+<p>Identifies kernel launches that use the legacy default stream. The legacy default
+stream introduces implicit synchronisation, which can hurt performance.</p>
 
 
 
@@ -2850,13 +3487,13 @@ The diagnostics range from fairly simple ones such as syntax validation, to adva
         
         
           
-          <a href="../optimisation-flags/" class="md-footer__link md-footer__link--next" aria-label="Next: Optimisation Flags">
+          <a href="../optimisation-remarks/" class="md-footer__link md-footer__link--next" aria-label="Next: Optimisation Remarks">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Optimisation Flags
+                Optimisation Remarks
               </div>
             </div>
             <div class="md-footer__button md-icon">

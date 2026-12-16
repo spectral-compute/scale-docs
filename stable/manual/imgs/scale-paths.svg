@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="cp" viewBox="0 286.5 778 271" role="img" aria-labelledby="cp-t cp-d">
+<title id="cp-t">Ways to compile CUDA and HIP source code with SCALE</title>
+<desc id="cp-d">CUDA source can be compiled by NVIDIA nvcc for NVIDIA GPUs, and HIP source by AMD ROCm hipcc for AMD GPUs. SCALE compiles either CUDA or HIP source: in NVIDIA mode it generates NVIDIA GPU code that uses the NVIDIA CUDA runtime; in AMD mode it generates AMD GPU code that uses the SCALE runtime.</desc>
+<defs>
+<style>
+.cp { width: 100%; height: auto; font-family: var(--md-text-font-family, Inter), Inter,
+      'Helvetica Neue', Arial, sans-serif;
+  --cp-fg: var(--md-default-fg-color, #18161f);
+  --cp-fg2: var(--md-default-fg-color--light, #45424d);
+  --cp-fg3: var(--md-default-fg-color--lighter, #6b6775);
+  --cp-edge: #a09da8;
+  --cp-box: #ffffff;
+  --cp-line: rgba(43, 29, 79, 0.18);
+  --cp-band: rgba(174, 132, 255, 0.07);
+  --cp-nv: #00916c; --cp-nv-tag: #00785a; --cp-nv-fill: rgba(0, 145, 108, 0.10);
+  --cp-amd: #b82636; --cp-amd-tag: #a3202f; --cp-amd-fill: rgba(184, 38, 54, 0.09);
+  --cp-sc: #8a5cf0; --cp-sc-tag: #6b3fd1; --cp-sc-fill: rgba(174, 132, 255, 0.18);
+}
+[data-md-color-scheme="slate"] .cp {
+  --cp-edge: #7a748a;
+  --cp-box: rgba(255, 255, 255, 0.05);
+  --cp-line: rgba(174, 132, 255, 0.25);
+  --cp-band: rgba(174, 132, 255, 0.07);
+  --cp-nv: #00916c; --cp-nv-tag: #3fcf9e; --cp-nv-fill: rgba(0, 145, 108, 0.18);
+  --cp-amd: #d0384a; --cp-amd-tag: #ff7a87; --cp-amd-fill: rgba(184, 38, 54, 0.20);
+  --cp-sc: #ae84ff; --cp-sc-tag: #c4a6ff; --cp-sc-fill: rgba(174, 132, 255, 0.20);
+}
+.cp text { fill: var(--cp-fg); }
+.cp .mono, .cp .exe { font-family: var(--md-code-font-family, 'JetBrains Mono'), 'JetBrains Mono',
+      'DejaVu Sans Mono', Menlo, monospace; }
+.cp .tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.cp .cap { font-size: 12px; fill: var(--cp-fg3); }
+.cp .exe { font-size: 12px; fill: var(--cp-fg2); }
+.cp .title { font-size: 14px; font-weight: 700; }
+.cp .box { fill: var(--cp-box); stroke: var(--cp-line); }
+.cp .band { fill: var(--cp-band); stroke: var(--cp-line); }
+.cp .group { fill: none; stroke: var(--cp-line); }
+.cp .section { font-size: 12px; font-weight: 700; letter-spacing: .08em; fill: var(--cp-fg2); }
+.cp .section.sc { fill: var(--cp-sc-tag); }
+.cp .e { fill: none; stroke: var(--cp-edge); stroke-width: 2; }
+.cp .e.sc { stroke: var(--cp-sc); }
+.cp .ah { fill: var(--cp-edge); }
+.cp .ah.sc { fill: var(--cp-sc); }
+.cp .nv .fill { fill: var(--cp-nv-fill); } .cp .nv .stripe { fill: var(--cp-nv); }
+.cp .nv .tag { fill: var(--cp-nv-tag); } .cp .nv.outline { stroke: var(--cp-nv); }
+.cp .amd .fill { fill: var(--cp-amd-fill); } .cp .amd .stripe { fill: var(--cp-amd); }
+.cp .amd .tag { fill: var(--cp-amd-tag); } .cp .amd.outline { stroke: var(--cp-amd); }
+.cp .sc .fill { fill: var(--cp-sc-fill); } .cp .sc .stripe { fill: var(--cp-sc); }
+.cp .sc .tag { fill: var(--cp-sc-tag); } .cp .sc.outline { stroke: var(--cp-sc); }
+.cp .outline { fill: none; stroke-opacity: .55; }
+</style>
+<marker id="cp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+<marker id="cp-ah-sc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah sc" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="band" x="0.5" y="286.5" width="777" height="270.0" rx="8"/>
+<text class="section sc" x="16" y="308.5">SCALE</text>
+<rect class="box" x="16" y="370.5" width="140" height="56" rx="6"/>
+<text class="cap" x="86" y="392.5" text-anchor="middle">CUDA source</text>
+<text class="mono" x="86" y="411.5" font-size="14" text-anchor="middle">your_source.cu</text>
+<path class="e sc" d="M156,398.5 C178.8,398.5 171.2,432.5 194,432.5"/>
+<rect class="box" x="16" y="438.5" width="140" height="56" rx="6"/>
+<text class="cap" x="86" y="460.5" text-anchor="middle">HIP source</text>
+<text class="mono" x="86" y="479.5" font-size="14" text-anchor="middle">your_source.hip</text>
+<path class="e sc" d="M156,466.5 C178.8,466.5 171.2,432.5 194,432.5"/>
+<path class="e sc" d="M194,432.5 H224" marker-end="url(#cp-ah-sc)"/>
+<g class="sc">
+<clipPath id="cp-c7"><rect x="226" y="385.5" width="112" height="94" rx="6"/></clipPath>
+<g clip-path="url(#cp-c7)"><rect class="fill" x="226" y="385.5" width="112" height="94"/><rect class="stripe" x="226" y="385.5" width="4" height="94"/></g>
+<text class="tag" x="240" y="406.5">SCALE</text>
+<text class="mono" x="240" y="426.5" font-size="14">nvcc</text>
+<text class="mono" x="240" y="445.5" font-size="14">hipcc</text>
+<text class="mono" x="240" y="464.5" font-size="14">clang++</text>
+</g>
+<path class="e sc" d="M338,432.5 C388.4,432.5 371.6,372.5 422,372.5 H444" marker-end="url(#cp-ah-sc)"/>
+<rect class="sc outline" x="446" y="320.5" width="316" height="104" rx="6"/>
+<text class="title" x="458" y="342.5">SCALE NVIDIA mode</text>
+<text class="exe" x="750" y="342.5" text-anchor="end">your_executable</text>
+<g class="nv">
+<clipPath id="cp-c8"><rect x="458" y="356.5" width="140" height="56" rx="6"/></clipPath>
+<g clip-path="url(#cp-c8)"><rect class="fill" x="458" y="356.5" width="140" height="56"/><rect class="stripe" x="458" y="356.5" width="4" height="56"/></g>
+<text class="tag" x="472" y="377.5">NVIDIA</text>
+<text class="" x="472" y="397.5" font-size="14">CUDA runtime</text>
+</g>
+<g class="sc">
+<clipPath id="cp-c9"><rect x="610" y="356.5" width="140" height="56" rx="6"/></clipPath>
+<g clip-path="url(#cp-c9)"><rect class="fill" x="610" y="356.5" width="140" height="56"/><rect class="stripe" x="610" y="356.5" width="4" height="56"/></g>
+<text class="tag" x="624" y="377.5">SCALE</text>
+<text class="" x="624" y="397.5" font-size="14">NVIDIA binary</text>
+</g>
+<path class="e sc" d="M338,432.5 C388.4,432.5 371.6,492.5 422,492.5 H444" marker-end="url(#cp-ah-sc)"/>
+<rect class="sc outline" x="446" y="440.5" width="316" height="104" rx="6"/>
+<text class="title" x="458" y="462.5">SCALE AMD mode</text>
+<text class="exe" x="750" y="462.5" text-anchor="end">your_executable</text>
+<g class="sc">
+<clipPath id="cp-c10"><rect x="458" y="476.5" width="140" height="56" rx="6"/></clipPath>
+<g clip-path="url(#cp-c10)"><rect class="fill" x="458" y="476.5" width="140" height="56"/><rect class="stripe" x="458" y="476.5" width="4" height="56"/></g>
+<text class="tag" x="472" y="497.5">SCALE</text>
+<text class="" x="472" y="517.5" font-size="14">CUDA runtime</text>
+</g>
+<g class="sc">
+<clipPath id="cp-c11"><rect x="610" y="476.5" width="140" height="56" rx="6"/></clipPath>
+<g clip-path="url(#cp-c11)"><rect class="fill" x="610" y="476.5" width="140" height="56"/><rect class="stripe" x="610" y="476.5" width="4" height="56"/></g>
+<text class="tag" x="624" y="497.5">SCALE</text>
+<text class="" x="624" y="517.5" font-size="14">AMD binary</text>
+</g>
+</svg>

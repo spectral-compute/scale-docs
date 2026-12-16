@@ -69,6 +69,8 @@
 
     
      
+<!-- A Markdown index of this version of the manual, for LLMs (https://llmstxt.org). -->
+<link rel="alternate" type="text/markdown" title="llms.txt" href="../../../../llms.txt" />
 <link
   href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Lato:wght@700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
   rel="stylesheet"
@@ -699,8 +701,6 @@
       
         
       
-        
-      
     
     
     
@@ -757,35 +757,7 @@
   <span class="md-ellipsis">
     
   
-    Compile CUDA with SCALE
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../tutorials/how-to-use-hip/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Compile HIP with SCALE
+    Compile with SCALE
   
 
     
@@ -864,10 +836,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2_3" >
         
           
-          <label class="md-nav__link" for="__nav_2_2_4" id="__nav_2_2_4_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2_2_3" id="__nav_2_2_3_label" tabindex="0">
             
   
   
@@ -885,8 +857,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2_2_4">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1393,6 +1365,8 @@
       
         
       
+        
+      
     
     
     
@@ -1478,6 +1452,34 @@
     
   
     Diagnostics Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../compiler/optimisation-remarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimisation Remarks
   
 
     
@@ -8300,7 +8302,7 @@
 
 <h1 id="nvml">NVML<a class="headerlink" href="#nvml" title="Permanent link">#</a></h1>
 <p>This page shows how SCALE's NVML corresponds to the current version of the NVML API.</p>
-<p><span class="apidiff-meter" role="meter" aria-valuenow="29" aria-valuemin="0" aria-valuemax="100" title="425 of 1470 declarations available"><span style="width: 28.9%"></span></span> 29% (425 of 1470 declarations available)</p>
+<p><span class="apidiff-meter" role="meter" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" title="436 of 1470 declarations available"><span style="width: 29.7%"></span></span> 30% (436 of 1470 declarations available)</p>
 <h2 id="functions"><a href="https://docs.nvidia.com/deploy/nvml-api/api/group__nvmlAccountingStats.html#id1">Functions #</a><a class="headerlink" href="#functions" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="gd">-nvmlReturn_t nvmlDeviceClearAccountingPids(nvmlDevice_t device)</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceGetAccountingBufferSize(nvmlDevice_t device , unsigned int * bufferSize )</span>
@@ -8370,12 +8372,15 @@
 <span class="w"> </span>#define NVML_SYSTEM_NVML_VERSION_BUFFER_SIZE
 </code></pre></div>
 <h2 id="enumerations_1"><a href="https://docs.nvidia.com/deploy/nvml-api/api/group__nvmlDeviceCommands.html#id1">Enumerations #</a><a class="headerlink" href="#enumerations_1" title="Permanent link">#</a></h2>
-<div class="highlight"><pre><span></span><code><span class="gd">-enum nvmlClockLimitId_t</span>
+<div class="highlight"><pre><span></span><code><span class="w"> </span>enum nvmlClockLimitId_t
+<span class="w"> </span>    NVML_CLOCK_LIMIT_ID_RANGE_START
+<span class="w"> </span>    NVML_CLOCK_LIMIT_ID_TDP
+<span class="w"> </span>    NVML_CLOCK_LIMIT_ID_UNLIMITED
 </code></pre></div>
 <h2 id="functions_1"><a href="https://docs.nvidia.com/deploy/nvml-api/api/group__nvmlDeviceCommands.html#id2">Functions #</a><a class="headerlink" href="#functions_1" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="gd">-nvmlReturn_t nvmlDeviceClearEccErrorCounts(nvmlDevice_t device , nvmlEccCounterType_t counterType )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceResetApplicationsClocks(nvmlDevice_t device)</span>
-<span class="gd">-nvmlReturn_t nvmlDeviceResetGpuLockedClocks(nvmlDevice_t device)</span>
+<span class="w"> </span>nvmlReturn_t nvmlDeviceResetGpuLockedClocks(nvmlDevice_t device)
 <span class="gd">-nvmlReturn_t nvmlDeviceResetMemoryLockedClocks(nvmlDevice_t device)</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceSetAPIRestriction(nvmlDevice_t device , nvmlRestrictedAPI_t apiType , nvmlEnableState_t isRestricted )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceSetApplicationsClocks(nvmlDevice_t device , unsigned int memClockMHz , unsigned int graphicsClockMHz )</span>
@@ -8388,11 +8393,11 @@
 <span class="gd">-nvmlReturn_t nvmlDeviceSetFanControlPolicy(nvmlDevice_t device , unsigned int fan , nvmlFanControlPolicy_t policy )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceSetFanSpeed_v2(nvmlDevice_t device , unsigned int fan , unsigned int speed )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceSetGpcClkVfOffset(nvmlDevice_t device , int offset )</span>
-<span class="gd">-nvmlReturn_t nvmlDeviceSetGpuLockedClocks(nvmlDevice_t device , unsigned int minGpuClockMHz , unsigned int maxGpuClockMHz )</span>
+<span class="w"> </span>nvmlReturn_t nvmlDeviceSetGpuLockedClocks(nvmlDevice_t device , unsigned int minGpuClockMHz , unsigned int maxGpuClockMHz )
 <span class="gd">-nvmlReturn_t nvmlDeviceSetGpuOperationMode(nvmlDevice_t device , nvmlGpuOperationMode_t mode )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceSetMemClkVfOffset(nvmlDevice_t device , int offset )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceSetMemoryLockedClocks(nvmlDevice_t device , unsigned int minMemClockMHz , unsigned int maxMemClockMHz )</span>
-<span class="gd">-nvmlReturn_t nvmlDeviceSetPersistenceMode(nvmlDevice_t device , nvmlEnableState_t mode )</span>
+<span class="w"> </span>nvmlReturn_t nvmlDeviceSetPersistenceMode(nvmlDevice_t device , nvmlEnableState_t mode )
 <span class="gd">-nvmlReturn_t nvmlDeviceSetPowerManagementLimit(nvmlDevice_t device , unsigned int limit )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceSetRusdSettings_v1(nvmlDevice_t device , nvmlRusdSettings_v1_t * settings )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceSetTemperatureThreshold(nvmlDevice_t device , nvmlTemperatureThresholds_t thresholdType , int * temp )</span>
@@ -8581,7 +8586,7 @@
 <span class="gd">-nvmlReturn_t nvmlDeviceGetArchitecture(nvmlDevice_t device , nvmlDeviceArchitecture_t * arch )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceGetAttributes_v2(nvmlDevice_t device , nvmlDeviceAttributes_t * attributes )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceGetAutoBoostedClocksEnabled(nvmlDevice_t device , nvmlEnableState_t * isEnabled , nvmlEnableState_t * defaultIsEnabled )</span>
-<span class="gd">-nvmlReturn_t nvmlDeviceGetBAR1MemoryInfo(nvmlDevice_t device , nvmlBAR1Memory_t * bar1Memory )</span>
+<span class="w"> </span>nvmlReturn_t nvmlDeviceGetBAR1MemoryInfo(nvmlDevice_t device , nvmlBAR1Memory_t * bar1Memory )
 <span class="gd">-nvmlReturn_t nvmlDeviceGetBBXTimeData_v1(nvmlDevice_t device , nvmlBBXTimeData_v1_t * timeData )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceGetBankRemapperStatus_v1(nvmlDevice_t device , nvmlEccBankRemapperStatus_v1_t * pBankRemapperStatus )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceGetBoardId(nvmlDevice_t device , unsigned int * boardId )</span>
@@ -8676,7 +8681,7 @@
 <span class="gd">-nvmlReturn_t nvmlDeviceGetOfaUtilization(nvmlDevice_t device , unsigned int * utilization , unsigned int * samplingPeriodUs )</span>
 <span class="w"> </span>nvmlReturn_t nvmlDeviceGetP2PStatus(nvmlDevice_t device1 , nvmlDevice_t device2 , nvmlGpuP2PCapsIndex_t p2pIndex , nvmlGpuP2PStatus_t * p2pStatus )
 <span class="gd">-nvmlReturn_t nvmlDeviceGetPciInfoExt(nvmlDevice_t device , nvmlPciInfoExt_t * pci )</span>
-<span class="gd">-nvmlReturn_t nvmlDeviceGetPciInfo_v3(nvmlDevice_t device , nvmlPciInfo_t * pci )</span>
+<span class="w"> </span>nvmlReturn_t nvmlDeviceGetPciInfo_v3(nvmlDevice_t device , nvmlPciInfo_t * pci )
 <span class="gd">-nvmlReturn_t nvmlDeviceGetPcieLinkMaxSpeed(nvmlDevice_t device , unsigned int * maxSpeed )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceGetPcieReplayCounter(nvmlDevice_t device , unsigned int * value )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceGetPcieSpeed(nvmlDevice_t device , unsigned int * pcieSpeed )</span>
@@ -8776,7 +8781,7 @@
 <span class="gd">-#define NVML_DEVICE_UUID_BINARY_LEN</span>
 <span class="gd">-#define NVML_MAX_PHYSICAL_BRIDGE</span>
 <span class="gd">-#define NVML_MAX_THERMAL_SENSORS_PER_GPU</span>
-<span class="gd">-#define NVML_NVLINK_MAX_LINKS</span>
+<span class="w"> </span>#define NVML_NVLINK_MAX_LINKS
 <span class="gd">-#define NVML_PERF_CF_PM_SENSOR_MAX_SIGNALS</span>
 <span class="gd">-#define NVML_PERF_METRICS_CONTROLLER_DLPPC_2X_PWR_POLICY_RELATIONSHIP_SET_LIMITS_MAX</span>
 <span class="gd">-#define NVML_PERF_METRICS_CONTROLLER_SAMPLE_CONTROLLER_MAX_NUM</span>
@@ -8830,7 +8835,14 @@
 <span class="w"> </span>    NVML_NVLINK_DEVICE_TYPE_IBMNPU
 <span class="w"> </span>    NVML_NVLINK_DEVICE_TYPE_SWITCH
 <span class="w"> </span>    NVML_NVLINK_DEVICE_TYPE_UNKNOWN
-<span class="gd">-enum nvmlNvLinkCapability_t</span>
+<span class="w"> </span>enum nvmlNvLinkCapability_t
+<span class="w"> </span>    NVML_NVLINK_CAP_P2P_SUPPORTED
+<span class="w"> </span>    NVML_NVLINK_CAP_SYSMEM_ACCESS
+<span class="w"> </span>    NVML_NVLINK_CAP_P2P_ATOMICS
+<span class="w"> </span>    NVML_NVLINK_CAP_SYSMEM_ATOMICS
+<span class="w"> </span>    NVML_NVLINK_CAP_SLI_BRIDGE
+<span class="w"> </span>    NVML_NVLINK_CAP_VALID
+<span class="w"> </span>    NVML_NVLINK_CAP_COUNT
 <span class="gd">-enum nvmlNvLinkErrorCounter_t</span>
 <span class="gd">-enum nvmlNvLinkUtilizationCountPktTypes_t</span>
 <span class="gd">-enum nvmlNvLinkUtilizationCountUnits_t</span>
@@ -9513,12 +9525,12 @@
 </code></pre></div>
 <h2 id="functions_12"><a href="https://docs.nvidia.com/deploy/nvml-api/api/group__NvLink.html#id3">Functions #</a><a class="headerlink" href="#functions_12" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="gd">-nvmlReturn_t nvmlDeviceFreezeNvLinkUtilizationCounter(nvmlDevice_t device , unsigned int link , unsigned int counter , nvmlEnableState_t freeze )</span>
-<span class="gd">-nvmlReturn_t nvmlDeviceGetNvLinkCapability(nvmlDevice_t device , unsigned int link , nvmlNvLinkCapability_t capability , unsigned int * capResult )</span>
+<span class="w"> </span>nvmlReturn_t nvmlDeviceGetNvLinkCapability(nvmlDevice_t device , unsigned int link , nvmlNvLinkCapability_t capability , unsigned int * capResult )
 <span class="gd">-nvmlReturn_t nvmlDeviceGetNvLinkErrorCounter(nvmlDevice_t device , unsigned int link , nvmlNvLinkErrorCounter_t counter , unsigned long long * counterValue )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceGetNvLinkInfo(nvmlDevice_t device , nvmlNvLinkInfo_t * info )</span>
 <span class="w"> </span>nvmlReturn_t nvmlDeviceGetNvLinkRemoteDeviceType(nvmlDevice_t device , unsigned int link , nvmlIntNvLinkDeviceType_t * pNvLinkDeviceType )
 <span class="w"> </span>nvmlReturn_t nvmlDeviceGetNvLinkRemotePciInfo_v2(nvmlDevice_t device , unsigned int link , nvmlPciInfo_t * pci )
-<span class="gd">-nvmlReturn_t nvmlDeviceGetNvLinkState(nvmlDevice_t device , unsigned int link , nvmlEnableState_t * isActive )</span>
+<span class="w"> </span>nvmlReturn_t nvmlDeviceGetNvLinkState(nvmlDevice_t device , unsigned int link , nvmlEnableState_t * isActive )
 <span class="gd">-nvmlReturn_t nvmlDeviceGetNvLinkTelemetrySamples_v1(nvmlDevice_t device , nvmlNvlinkTelemetrySamples_v1_t * samples )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceGetNvLinkUtilizationControl(nvmlDevice_t device , unsigned int link , unsigned int counter , nvmlNvLinkUtilizationControl_t * control )</span>
 <span class="gd">-nvmlReturn_t nvmlDeviceGetNvLinkUtilizationCounter(nvmlDevice_t device , unsigned int link , unsigned int counter , unsigned long long * rxcounter , unsigned long long * txcounter )</span>
@@ -9858,7 +9870,10 @@
 <div class="highlight"><pre><span></span><code><span class="gd">-struct nvmlAdaptiveTgpModeInfo_v1_t</span>
 </code></pre></div>
 <h2 id="nvmlbar1memory_t"><a href="https://docs.nvidia.com/deploy/nvml-api/api/structnvmlBAR1Memory__t.html#nvmlbar1memory-t">nvmlBAR1Memory_t #</a><a class="headerlink" href="#nvmlbar1memory_t" title="Permanent link">#</a></h2>
-<div class="highlight"><pre><span></span><code><span class="gd">-struct nvmlBAR1Memory_t</span>
+<div class="highlight"><pre><span></span><code><span class="w"> </span>struct nvmlBAR1Memory_t
+<span class="w"> </span>    bar1Total
+<span class="w"> </span>    bar1Free
+<span class="w"> </span>    bar1Used
 </code></pre></div>
 <h2 id="nvmlbbxtimedata_v1_t"><a href="https://docs.nvidia.com/deploy/nvml-api/api/structnvmlBBXTimeData__v1__t.html#nvmlbbxtimedata-v1-t">nvmlBBXTimeData_v1_t #</a><a class="headerlink" href="#nvmlbbxtimedata_v1_t" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="gd">-struct nvmlBBXTimeData_v1_t</span>
