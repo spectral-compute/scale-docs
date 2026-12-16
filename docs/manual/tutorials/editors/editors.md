@@ -1,7 +1,6 @@
 # Overview
 
-SCALE ships a build of [`clangd`](https://clangd.llvm.org/), the language server used by most
-modern editors for C and C++, that understands CUDA as SCALE does. Pointing your editor at it
+SCALE ships a [`clangd`](https://clangd.llvm.org/) language server that understands CUDA as SCALE does. Pointing your editor at it
 gives you, for both host and device code:
 
 - Diagnostics from the SCALE compiler as you type, including SCALE's checks of

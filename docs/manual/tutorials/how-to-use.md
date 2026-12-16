@@ -1,66 +1,36 @@
-# Compile CUDA with SCALE
+# Compile with SCALE
 
-Compiling CUDA programs with SCALE can typically be done using the exact same
-commands that are used to compile using the NVIDIA CUDA Toolkit.
+SCALE can compile CUDA or HIP programs for AMD or NVIDIA GPUs.
 
-SCALE's compiler can be called as `nvcc` and accepts the same commandline arguments
-as NVIDIA's one. This makes it trivial switch compilers (SCALE vs. NVIDIA), and to
-switch target GPU vendor (NVIDIA vs. AMD).
+## Quickstart
 
-## Possible Compilations
+1. Activate `scaleenv` for the GPU you want to build for. For example:
 
-There are three ways to compile CUDA files:
+    === "AMD"
+    
+        ```
+        # AMD example
+        source /opt/scale/bin/scaleenv gfx1201
+        ```
+    
+    === "NVIDIA"
+    
+        ```
+        # NVIDIA example
+        source /opt/scale/bin/scaleenv sm_89
+        ```
 
-![Compilation Trajectories](../imgs/OneFileThreeDestines.svg)
-
-1. Using NVIDIA nvcc to compile you GPU code, combined with NVIDIA's libraries.
-   AKA: not using SCALE at all.
-2. Using SCALE to compile your GPU kernels, combined with NVIDIA's runtime
-  libraries, to run on NVIDIA GPUs.
-3. Using SCALE's compiler and runtime libraries to build and run on AMD GPUs.
-
-## The easy way: `scaleenv`
-
-SCALE offers a "`venv`-flavoured" environment management script to allow
-"magically" building CUDA projects. This sets `PATH` and other environment variables
-that affect buildsystems (eg. CMake), instructing them to use SCALE's compiler
-and/or libraries, as appropriate.
-
-The concept is simple:
-
-1. Activate the `scaleenv` for the GPU target you want to build for.
-2. Run the commands you normally use to build the project.
-
-To activate `scaleenv`:
-
-```
-# AMD
-source /opt/scale/bin/scaleenv gfx1201
-
-# NVIDIA
-source /opt/scale/bin/scaleenv sm_89
-```
-
-You can exit a `scaleenv` by typing `scaleenv deactivate` or closing your terminal. Scaleenv is
-the build method we use for [scale-validation](https://github.com/spectral-compute/scale-validation), where we test various open-source CUDA projects.
-
-!!! tip
-
-    Check the output of `nvcc --version` to make sure the SCALE compiler is first in `PATH`.
-
-    SCALE offers a compiler flag `--require-scale`, which does nothing. Adding this flag to the `NVCC_APPEND_FLAGS` environment variable will cause accidential use of NVIDIA nvcc to result in an error.
-
+2. Run the same build commands you run to build using ROCm or the NVIDIA CUDA Toolkit.
+3. Run your program.
 
 ## Identifying GPU Target
 
-If you don't know what target ID to use for your GPUs, here's how:
+If you don't know what target ID to use for your GPUs:
 
 === "AMD"
 
-    Commands for getting info about AMD GPUs:
-
     ```bash
-    # Just print the target IDs
+    # Print the target IDs
     amdgpu-arch
 
     # Print more thorough info about the AMD GPUs present.
@@ -72,8 +42,6 @@ If you don't know what target ID to use for your GPUs, here's how:
 
 === "NVIDIA"
 
-    Commands for getting info about NVIDIA GPUs:
-
     ```bash
     # Just print the target IDs
     nvptx-arch
@@ -82,56 +50,65 @@ If you don't know what target ID to use for your GPUs, here's how:
     nvidia-smi
     ```
 
-## How it really works
+## Possible Compilations
 
-=== "AMD"
+SCALE treats all input languages equally, matching vendor-toolchain semantics and API
+behviour and mapping them appropriately to the target device.
 
-    To allow compilation without build system changes, SCALE provides a series of
-    directories that are recognised by build systems as being CUDA Toolkit
-    installations. One such directory is provided for each supported AMD GPU
-    target. These directories can be found at `<SCALE install
-    path>/targets/gfxXXXX`, where `gfxXXXX` is the name of an AMD GPU target,
-    such as `gfx1030`.
+When building for AMD targets, SCALE's [runtime library](../library/overview.md) is used.
 
-    To achieve the desired effect, we need the build system to use the "CUDA
-    toolkit" corresponding to the desired AMD GPU target.
+When building for NVIDIA targets, NVIDIA's libraries (from the CUDA toolkit) are used,
+appropriately wrapped to match API behaviours from the source language.
 
-    For example: to build for `gfx1030` you would tell your build system that
-    CUDA is installed at `<SCALE install path>/targets/gfx1030`.
+In all cases, SCALE's compiles your code, offering unique compiler optimisations and
+diagnostics.
 
-    All `scaleenv` is actually doing is setting various environment variables up
-    to make this happen. It's just a shell script: open it to see the variables
-    it is manipulating.
+<div class="compilation-paths">
+--8<-- "docs/manual/imgs/scale-paths.svg"
+</div>
 
-    ## Finding the libraries at runtime
 
-    For maximum compatibility with projects that depend on NVIDIA's "compute
-    capability" numbering scheme, SCALE provides one "cuda mimic directory" per
-    supported GPU target that maps the new target to "sm_86" in NVIDIA's
-    numbering scheme.
+## How it works
 
-    This means that each of the `target` subdirectories contains
-    identically-named libraries, so SCALE cannot meaningfully add them to the
-    system's library search path when it is installed. The built executable/library
-    therefore needs to be told how to find the libraries via another mechanism,
-    such as:
+`scaleenv` sets environment variables (such as `PATH`) to make buildsystems find
+SCALE's compilers and libraries before the vendor ones. Since SCALE's tools provide
+the same interface as the vendor-provided tools, and are laid out in the same
+way in the filesystem, this "just works".
 
-    - [rpath](https://en.wikipedia.org/wiki/Rpath). With CMake, the simplest
-      thing that "usually just works" is to add
-      `-DCMAKE_INSTALL_RPATH_USE_LINK_PATH=ON` to your cmake incantation.
-    - Set `LD_LIBRARY_PATH` to include `${SCALE_DIR}/lib` at runtime. `scaleenv`
-      does this, so if you keep that enabled when running your programs things
-      will just work.
+Instead of providing a "new way" to program the GPU, SCALE aims to precisely replicate
+the behaviour of the vendor-provided toolchains, and feed them through our unified
+compiler/runtime pipeline.
 
-    Support for multiple GPU architectures in a single binary ("Fat binaries")
-    is in development.
+## Targeting multiple architectures
 
-=== "NVIDIA"
+The example at the start of this page builds your program for a single GPU architecture.
+This works with zero build script or code changes because it maps every CUDA/HIP
+architecture to the one provided to `scaleenv`.
 
-    When building CUDA programs, buildsystems typically ask nvcc where to
-    find the CUDA libraries (cudart and friends) by parsing the output
-    of `nvcc -v`.
+To do a multi-architecture build, you need to actually tell the compiler what you want.
 
-    By placing the SCALE compiler first in `PATH`, it is picked up and used
-    instead of NVIDIA nvcc. Then, it reports the library locations appropriately
-    to cause the build system to link the NVIDIA CUDA runtime.
+1. Activate `scaleenv` using the name of a GPU vendor (`amdgpu` or `nv`) instead of
+   a GPU architecture. This disables the architecture mapping behaviour, but still
+   manipulates the environment so the "CUDA/HIP installation" found by build scripts
+   is the one provided by SCALE.
+2. Add build flags specifying the architectures you want to build for. SCALE's compilers
+   (`nvcc`, `hipcc`, `clang++`) accept all combinations of GPU architecture and language
+   mode, so your existing scripts can be extended directly.
+
+## Moving beyond `scaleenv`
+
+One you're specifying your target architectures directly (see previous section), you
+have the option to move away from `scaleenv` entirely. Your build system needs to
+be made to do the following things:
+
+- Use SCALE's compilers (eg by setting `CMAKE_CUDA_COMPILER` to point to SCALE's `nvcc`,
+  if you're using `cmake`).
+- Use SCALE's runtime library (when targeting AMD). This is achieved by telling your
+  build system that the "CUDA/ROCm installation" is at `/opt/scale/targets/amdgpu`.
+
+## Next Steps
+
+Now you're up and running, you can explore ways SCALE can improve your software:
+
+- [Use optimiser remarks to find performance problems](../compiler/optimisation-remarks.md)
+- [AMD] [Profile with `scaleprof`](../library/profiling.md).

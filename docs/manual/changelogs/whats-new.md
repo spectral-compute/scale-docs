@@ -6,7 +6,7 @@
 
 - Added [`scaleprof`](../library/profiling.md), a profiler with API/kernel traces, hardware counters, occupancy analysis,
   profile diffs and SQL querying.
-- HIP programs [may now be compiled with SCALE](../tutorials/how-to-use-hip.md).
+- HIP programs [may now be compiled with SCALE](../tutorials/how-to-use.md).
 - All kernel libraries (cuBLAS, cuSOLVER, etc.) are now faster, due to being built
   using our toolchain instead of doing costly synchronisation with the HIP editions.
 - Warp matrix multiplies (`mma`, WMMA) now use AMD's MFMA/WMMA instructions in more cases.

@@ -28,6 +28,8 @@ By changing `-W` to `-Wno-`, you obtain the flag required to disable that
 warning. For example, adding `-Wno-implicit-const-int-float-conversion`
 would disable the warning from the example above.
 
+`-w` can be used to disable *all* warnings.
+
 ## `-Werror`
 
 `nvcc`'s `-Werror` takes an argument specifying the types of warnings that

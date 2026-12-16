@@ -11,46 +11,49 @@ or developer productivity.
 
 ## What can SCALE do?
 
-Examples of what SCALE can be used for:
+Vendor toolchains typically offer a 1-1 mapping between programming languages
+and supported hardware. HIP is for AMD, CUDA is for NVIDIA, etc.
 
-- [Compile existing CUDA](./manual/tutorials/how-to-use.md) codebases for AMD GPUs,
-  with zero code changes. Inline asm? No problem.
-- [Provide valuable compiler diagnostics](./manual/compiler/diagnostic-reference.md),
-  helping you spot problems early.
-- [Editor integration](./manual/tutorials/editors/editors.md) that properly understands CUDA.
-- Improve the performance of CUDA programs on NVIDIA GPUs (sometimes).
+<div class="compilation-paths">
+--8<-- "docs/manual/imgs/vendor-paths.svg"
+</div>
+
+We regard this incompatibility as a compiler problem, not a programming language
+one. SCALE consumes existing GPU software as-is (quirks and all), and can
+compile it for every supported vendor. By unifying the compiler and runtime
+implementation, we amortise the cost of each newly-supported hardware vendor
+or programming language, and discover unique opportunities for optimisation.
+
+<div class="compilation-paths">
+--8<-- "docs/manual/imgs/scale-paths.svg"
+</div>
+
+SCALE offers features beyond compatibility, such as:
+
+- [Novel compiler diagnostics](./manual/compiler/diagnostic-reference.md).
+- [Editor integration](./manual/tutorials/editors/editors.md) that properly understands CUDA/HIP.
+- Unique compiler optimisations, including using information from host code
+  to optimise device code.
 
 ## How does it work?
 
 SCALE provides:
 
-- A drop-in replacement for NVIDIA `nvcc`, capable of compiling nvcc-dialect
-  CUDA for AMD & NVIDIA GPUs.
-- An implementation of the CUDA runtime, driver and math APIs for AMD GPUs.
+- A drop-in replacement for `nvcc`/`hipcc`, supporting their language quirks
+  and both hardware vendors.
+- An GPU runtime implementation for AMD GPUs, providing both the CUDA and HIP
+  APIs, aiming to precisely match behaviour of the corresponding vendor-provided
+  APIs.
 - Implementations of the "CUDA-X" APIs (cuBLAS etc.), either via recompiled
   rocm libraries, or our own CUDA code.
 
-For NVIDIA targets, SCALE replaces `nvcc`,
-offering improved compiler diagnostics and - sometimes - performance.
-
-For AMD targets, SCALE also provides the CUDA runtime,
-driver, and math libraries. SCALE's implementations are often faster than HIP,
-and match the behaviour of the NVIDIA CUDA APIs more precisely.
-
-<div class="compilation-paths">
---8<-- "docs/manual/imgs/compilation-paths.svg"
-</div>
-
 ## What projects have been tested?
 
-We validate SCALE by compiling open-source CUDA projects and running their
+We validate SCALE by compiling open-source projects and running their
 tests. The list of currently-tested projects and their compatibility status
 can be found [here](https://github.com/spectral-compute/scale-validation?tab=readme-ov-file#current-status).
 
-We also offer some [toy programs](./examples/README.md) to illustrate the process in a very simple
-environment.
-
-Join our [Discord](./contact/join-our-discord.md) to let us know what projects are missing, or support our mission by contributing yourself.
+We also offer some [toy programs](./examples/README.md) to illustrate the process.
 
 ## Which GPUs are supported?
 
@@ -126,17 +129,13 @@ Below is a list of currently supported GPU targets.
 ## How does SCALE compare to other solutions?
 
 Instead of providing a [new way](https://xkcd.com/927/) to write GPU
-software, SCALE aims to augment CUDA (the de-facto standard).
+software, SCALE aims to accept existing GPU code as-is.
 
-SCALE aims to be fully compatible with NVIDIA CUDA. We believe that users
-should not have to maintain multiple codebases or compromise on performance
-to support multiple GPU vendors.
+We believe that users should not have to maintain multiple codebases
+or compromise on performance to support multiple GPU vendors.
 
-SCALE's language is a _superset_ of NVIDIA CUDA. Explore offering some
-[enhancements](./manual/compiler/dialects.md) and opt-in
-[extensions](./manual/compiler/language-extensions.md).
-
-SCALE is a work in progress. If something gets in your way, please contact us.
+Let's stop approaching a compiler problem as if it were a programming
+language problem.
 
 ## Contact us
 
