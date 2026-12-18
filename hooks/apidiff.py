@@ -20,9 +20,6 @@ OUT_DIR = "manual/library/apidiff"
 INDEX = OUT_DIR + "/apis.md"
 INDEX_MARKER = "<!-- apidiff-index -->"
 
-# CUDA versions apidiff diffs against, but which the documentation leaves out.
-HIDDEN_VERSIONS = {"13.0", "13.1", "13.2"}
-
 
 class Api:
     def __init__(self, title, scale_side, nv_side, versioned = True):
@@ -49,6 +46,10 @@ APIS = {
 
 def version_key(v):
     return tuple(int(x) for x in v.split("."))
+
+
+def major(v):
+    return v.split(".")[0]
 
 
 class Diff:
@@ -124,7 +125,8 @@ def on_config(config):
         APIS.setdefault(api, Api(api, "SCALE", api))
         versions = sorted(found[api], key = version_key, reverse = True)
         if APIS[api].versioned:
-            versions = [v for v in versions if v not in HIDDEN_VERSIONS]
+            # The newest of each major version.
+            versions = [v for i, v in enumerate(versions) if i == 0 or major(v) != major(versions[i - 1])]
         else:
             versions = versions[:1]
         diffs[api] = {v: Diff(found[api][v]) for v in versions}
