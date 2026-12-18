@@ -143,3 +143,4 @@ There are multiple ways to get in touch with us:
 
  - Join our [Discord](./contact/join-our-discord.md)
  - Send us an e-mail at [hello@spectralcompute.com](mailto:hello@spectralcompute.com)
+ - Using SCALE at work? [Use our contact form](https://scale-lang.com/solutions?utm_source=docs&utm_medium=internal#contact) to tell us about your code and GPUs

@@ -121,6 +121,11 @@ sudo usermod -a -G render,video $LOGNAME
 
 You may also need to restart for all changes to apply, especially if you have just installed or updated the AMDGPU kernel module.
 
+## Run a first program
+
+Steps 2–3 of the [Quickstart](./quickstart.md#2-find-your-gpu-target) build and run an example.
+Installing at work or on a cluster? [Contact us](https://scale-lang.com/solutions?utm_source=docs&utm_medium=internal#contact).
+
 ## Installation Troubleshooting
 
 ### I'm not able to set up the SCALE repository
@@ -145,4 +150,5 @@ This is usually caused by a previous manual installation of SCALE, or a differen
 
 ### I'm still stuck!
 
-[Get help](../../contact/join-our-discord.md).
+For community help, [join our Discord](../../contact/join-our-discord.md).
+Installing at work or on a cluster? [Contact us](https://scale-lang.com/solutions?utm_source=docs&utm_medium=internal#contact).
