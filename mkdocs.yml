@@ -109,7 +109,12 @@ extra:
         checked: false
   analytics:
     provider: google
+    # The docs' own GA4 property.
     property: G-MB0BL2P30P
+    # Also report to these properties (scale-lang.com's main property), after
+    # the same consent: see overrides/partials/integrations/analytics/google.html.
+    also_send_to:
+      - G-FQW9W5SC5P
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/spectral-compute

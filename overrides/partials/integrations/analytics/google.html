@@ -1,0 +1,84 @@
+{#-
+  Override of Material 9.7's partials/integrations/analytics/google.html, so the
+  docs report to scale-lang.com's GA4 property as well as their own.
+
+  - `extra.analytics.property` stays the docs' own property, and gtag.js is
+    loaded with its id as before.
+  - Each id in `extra.analytics.also_send_to` is configured alongside it, so
+    page views, instant-navigation page views and the search and feedback
+    events reach every property.
+  - Consent is unchanged: Material's partials/integrations/analytics.html calls
+    __md_analytics() only once the visitor has accepted analytics, so nothing
+    loads before consent.
+  - No linker is needed: both sites are on scale-lang.com and gtag's automatic
+    cookie domain puts _ga on .scale-lang.com, so a visitor keeps one client id
+    across scale-lang.com and docs.scale-lang.com.
+  - Our team's scale_internal cookie (set on .scale-lang.com by visiting
+    scale-lang.com with ?internal=1) marks their hits traffic_type=internal for
+    the additional properties only, as scale-lang.com does for its own hits.
+    The docs' own property is configured exactly as before.
+
+  When upgrading Material, diff this against the upstream partial.
+-#}
+{% if config.extra.analytics %}
+  {% set property = config.extra.analytics.property | d("", true) %}
+  {% set also_send_to = config.extra.analytics.also_send_to | d([], true) %}
+{% endif %}
+<script id="__analytics">
+  function __md_analytics() {
+    var property = {{ property | tojson }};
+    var alsoSendTo = {{ also_send_to | tojson }};
+    var internal = /(?:^|; )scale_internal=1(?:;|$)/.test(document.cookie);
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    function configure(params) {
+      gtag("config", property, params || {});
+      alsoSendTo.forEach(function (id) {
+        var extra = internal ? { traffic_type: "internal" } : {};
+        gtag("config", id, Object.assign({}, extra, params || {}));
+      });
+    }
+
+    window.dataLayer = window.dataLayer || [];
+    gtag("js", new Date());
+    configure();
+
+    document.addEventListener("DOMContentLoaded", function () {
+      if (document.forms.search) {
+        document.forms.search.query.addEventListener("blur", function () {
+          if (this.value) gtag("event", "search", { search_term: this.value });
+        });
+      }
+      document$.subscribe(function () {
+        var feedback = document.forms.feedback;
+        if (typeof feedback === "undefined") return;
+        for (var button of feedback.querySelectorAll("[type=submit]")) {
+          button.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            var page = document.location.pathname;
+            var data = this.getAttribute("data-md-value");
+            gtag("event", "feedback", { page: page, data: data });
+            feedback.firstElementChild.disabled = true;
+            var note = feedback.querySelector(
+              ".md-feedback__note [data-md-value='" + data + "']"
+            );
+            if (note) note.hidden = false;
+          });
+        }
+        feedback.hidden = false;
+      });
+      location$.subscribe(function (url) {
+        configure({ page_path: url.pathname });
+      });
+    });
+
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + property;
+    document
+      .getElementById("__analytics")
+      .insertAdjacentElement("afterEnd", script);
+  }
+</script>
