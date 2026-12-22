@@ -14,8 +14,7 @@ This is the manual for the current stable release, at https://docs.scale-lang.co
 ## Get started
 
 - [Install SCALE](https://docs.scale-lang.com/stable/manual/tutorials/how-to-install/): Packages for Ubuntu 22.04 and 24.04 and Rocky Linux/RHEL, and a tarball for other distributions or installs without root
-- [Compile CUDA with SCALE](https://docs.scale-lang.com/stable/manual/tutorials/how-to-use/): SCALE's compiler is called as `nvcc`, takes the same arguments as NVIDIA's, and works with existing build systems such as CMake
-- [Compile HIP with SCALE](https://docs.scale-lang.com/stable/manual/tutorials/how-to-use-hip/): Building HIP programs with SCALE, using the same commands as with ROCm
+- [Compile CUDA or HIP with SCALE](https://docs.scale-lang.com/stable/manual/tutorials/how-to-use/): SCALE's compiler is called as `nvcc`, takes the same arguments as NVIDIA's, and works with existing build systems such as CMake
 - [Use SCALE with Docker](https://docs.scale-lang.com/stable/manual/tutorials/how-to-use-with-docker/): Images on Docker Hub and Quay.io, for CI and as a base for applications
 - [Editor integration](https://docs.scale-lang.com/stable/manual/tutorials/editors/editors/): SCALE's `clangd` gives editors SCALE's diagnostics and correct handling of the nvcc dialect; setup for VS Code, Zed, Neovim, Emacs, Helix, Kate and Sublime Text
 - [Examples](https://docs.scale-lang.com/stable/examples/): Small CUDA programs: a vector sum, inline PTX, and cuBLAS
