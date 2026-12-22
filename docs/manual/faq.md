@@ -1,4 +1,24 @@
+---
+description: >-
+  Frequently asked questions about SCALE: supported NVIDIA and AMD GPUs, licensing, performance,
+  and how it relates to NVIDIA's nvcc.
+---
+
 # Frequently asked questions
+
+## Does SCALE support NVIDIA GPUs as well as AMD GPUs?
+
+Yes. SCALE compiles CUDA for both NVIDIA and AMD GPUs, so you can use one compiler and
+one codebase for both. See [the list of supported GPUs](../README.md#which-gpus-are-supported).
+
+When targeting NVIDIA GPUs, SCALE provides only the compiler: the libraries used are still
+NVIDIA's. When targeting AMD GPUs, SCALE also provides the CUDA runtime and libraries.
+
+## Is SCALE an emulator or a translation layer?
+
+No. SCALE is a compiler: it builds your CUDA source code to native code for the
+target GPU. It does not convert your source to HIP, and it does not translate compiled CUDA
+programs at runtime. See [the comparison with other solutions](./comparison.md).
 
 ## How do I report a problem?
 

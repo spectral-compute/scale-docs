@@ -1,5 +1,8 @@
 site_name: SCALE Documentation
 site_url: https://docs.scale-lang.com/
+site_description: >-
+  Documentation for SCALE, a CUDA- and HIP-compatible GPU programming toolkit that
+  compiles existing source code natively for both NVIDIA and AMD GPUs.
 docs_dir: docs/
 
 validation:
@@ -79,7 +82,7 @@ plugins:
         'manual/changelogs/v1.0.2.md': 'manual/changelogs/whats-new.md#release-102-2024-09-05'
         'manual/changelogs/v1.0.1.md': 'manual/changelogs/whats-new.md#release-101-2024-07-24'
   - mike:
-      canonical_version: latest
+      canonical_version: stable
       alias_type: copy
       version_selector: true
       css_dir: css

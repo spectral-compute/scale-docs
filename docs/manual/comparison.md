@@ -1,4 +1,22 @@
+---
+description: >-
+  How SCALE compares with HIP, hipify and ZLUDA for running CUDA code on AMD GPUs. SCALE compiles
+  unmodified CUDA source natively for both NVIDIA and AMD GPUs.
+---
+
 # Comparison to other solutions
+
+SCALE is a compiler. It builds unmodified CUDA source code directly to native machine code
+for AMD GPUs, and to PTX for NVIDIA GPUs, so one codebase and one compiler cover both vendors.
+It does not convert your source to another language, and it does not translate compiled programs
+at runtime.
+
+| | SCALE | HIP with `hipify` | ZLUDA |
+|---|---|---|---|
+| Approach | Compiles CUDA source | Converts CUDA source to HIP, then compiles that | Compiles the PTX in a built CUDA program at startup |
+| Source changes needed | No | Yes | No |
+| Needs the source code | Yes | Yes | No |
+| Targets | NVIDIA and AMD GPUs | AMD GPUs, and NVIDIA GPUs via wrapper APIs | AMD GPUs |
 
 ## HIP
 
