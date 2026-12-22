@@ -16,6 +16,12 @@ For commercial use, a license agreement is required.
 
 To learn more about licencing SCALE, we invite you to [read this](https://scale-lang.com/#licensing) or [contact us](../contact/report-a-bug.md).
 
+## Does SCALE support NVIDIA GPUs?
+
+Yes. SCALE compiles CUDA and HIP for both NVIDIA and AMD GPUs. On NVIDIA, SCALE provides the
+compiler and uses NVIDIA's libraries. See the
+[list of supported GPUs](../README.md#which-gpus-are-supported).
+
 ## Does SCALE increase performance?
 In many cases, yes, it does.
 
