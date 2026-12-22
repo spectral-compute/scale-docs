@@ -1,3 +1,7 @@
+---
+description: "SCALE compiles inline PTX asm blocks in CUDA code for AMD GPUs, with compiler diagnostics and warp size support."
+---
+
 # Inline PTX support
 
 Inline PTX `asm` blocks in CUDA programs are parsed by the SCALE compiler
@@ -6,7 +10,7 @@ to produce useful diagnostics. When building for non-NVIDIA targets, the
 program.
 
 The practical effect is that inline PTX is now a first-class part of
-the language, with porability and compiler diagnostics.
+the language, with portability and compiler diagnostics.
 
 ## Wave64 considerations
 

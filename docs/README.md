@@ -1,3 +1,7 @@
+---
+description: "SCALE compiles unmodified CUDA and HIP for both NVIDIA and AMD GPUs. What it does, how it works, and the full list of supported GPUs."
+---
+
 # SCALE by Spectral Compute
 
 ## What is SCALE?
@@ -41,7 +45,7 @@ SCALE provides:
 
 - A drop-in replacement for `nvcc`/`hipcc`, supporting their language quirks
   and both hardware vendors.
-- An GPU runtime implementation for AMD GPUs, providing both the CUDA and HIP
+- A GPU runtime implementation for AMD GPUs, providing both the CUDA and HIP
   APIs, aiming to precisely match behaviour of the corresponding vendor-provided
   APIs.
 - Implementations of the "CUDA-X" APIs (cuBLAS etc.), either via recompiled
@@ -79,14 +83,14 @@ Below is a list of currently supported GPU targets.
         | Name                         | Architecture        | LLVM target |
         |------------------------------|---------------------|-------------|
         | Radeon AI PRO R9600D / R9700 | RDNA 4              | gfx1201     |
-        | Radeon RX 9070               | RDNA 4              | gfx1201     |
-        | Radeon RX 9060               | RDNA 4              | gfx1200     |
+        | Radeon RX 9070 / 9070 XT     | RDNA 4              | gfx1201     |
+        | Radeon RX 9060 XT            | RDNA 4              | gfx1200     |
         | Ryzen AI Max+ PRO 395        | RDNA 3.5            | gfx1151     |
         | Radeon RX 7600               | RDNA 3              | gfx1102     |
         | Radeon PRO v710 / W7700      | RDNA 3              | gfx1101     |
         | Radeon RX 7700 / 7800        | RDNA 3              | gfx1101     |
         | Radeon PRO W7800 / W7900     | RDNA 3              | gfx1100     |
-        | Radeon RX W7900 XT / XTX     | RDNA 3              | gfx1100     |
+        | Radeon RX 7900 XT / XTX      | RDNA 3              | gfx1100     |
         | Radeon PRO v620 / W6800      | RDNA 2              | gfx1030     |
         | Radeon RX 6800 / 6900 / 6950 | RDNA 2              | gfx1030     |
         | Radeon Pro W5700             | RDNA 1              | gfx1010     |

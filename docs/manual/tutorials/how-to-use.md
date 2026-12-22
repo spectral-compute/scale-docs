@@ -1,3 +1,7 @@
+---
+description: "Build a CUDA or HIP project for AMD or NVIDIA GPUs with SCALE: activate scaleenv, then run your usual build commands."
+---
+
 # Compile with SCALE
 
 SCALE can compile CUDA or HIP programs for AMD or NVIDIA GPUs.
@@ -53,14 +57,14 @@ If you don't know what target ID to use for your GPUs:
 ## Possible Compilations
 
 SCALE treats all input languages equally, matching vendor-toolchain semantics and API
-behviour and mapping them appropriately to the target device.
+behaviour and mapping them appropriately to the target device.
 
 When building for AMD targets, SCALE's [runtime library](../library/overview.md) is used.
 
 When building for NVIDIA targets, NVIDIA's libraries (from the CUDA toolkit) are used,
 appropriately wrapped to match API behaviours from the source language.
 
-In all cases, SCALE's compiles your code, offering unique compiler optimisations and
+In all cases, SCALE compiles your code, offering unique compiler optimisations and
 diagnostics.
 
 <div class="compilation-paths">
@@ -97,7 +101,7 @@ To do a multi-architecture build, you need to actually tell the compiler what yo
 
 ## Moving beyond `scaleenv`
 
-One you're specifying your target architectures directly (see previous section), you
+Once you're specifying your target architectures directly (see previous section), you
 have the option to move away from `scaleenv` entirely. Your build system needs to
 be made to do the following things:
 

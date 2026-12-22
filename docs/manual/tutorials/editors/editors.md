@@ -55,7 +55,7 @@ dialect.
 === "CMake"
 
     Configure with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`, using SCALE as the CUDA compiler. Either
-    activate a [`scaleenv`](../how-to-use.md#the-easy-way-scaleenv) first:
+    activate a [`scaleenv`](../how-to-use.md#quickstart) first:
 
     ```bash
     source /opt/scale/bin/scaleenv gfx1100

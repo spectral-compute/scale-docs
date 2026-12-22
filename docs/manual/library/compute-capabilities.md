@@ -41,13 +41,13 @@ The configuration file provides the answer to two questions:
 - For a given compute capability, which GPU should we compile for?
 - Given a device binary, which compute capability should we say it has?
 
-Each line consists of a GPU architecture, a space, and a compute capbility
+Each line consists of a GPU architecture, a space, and a compute capability
 number. Entries are tried in order, and the first applicable one is used,
 so it's possible to unambiguously map more than one ISA and compute
 capability to each other.
 
 A line consisting of just a GPU architecture name is a wildcard which
-maps all remaining compute capilibite sto that GPU architecture.
+maps all remaining compute capabilities to that GPU architecture.
 
 Lines starting with `#` are comments.
 
@@ -71,7 +71,7 @@ gfx1100
 
 The library searches for a compute capability map in the following order:
 
-- The file pointed the `SCALE_CCMAP` environment variable.
+- The file pointed to by the `SCALE_CCMAP` environment variable.
 - `../share/scale/ccmap.conf` relative to the directory containing `libredscale.so`.
 - `${HOME}/.scale/ccmap.conf`
 - `/etc/scale/ccmap.conf`
@@ -81,6 +81,6 @@ The library searches for a compute capability map in the following order:
 The compiler searches for a compute capability map in the following order:
 
 - The file pointed to by the `--cuda-ccmap` flag.
-- The file pointed the `SCALE_CCMAP` environment variable.
+- The file pointed to by the `SCALE_CCMAP` environment variable.
 - `../share/scale/ccmap.conf` relative to the directory containing the
   compiler executable.

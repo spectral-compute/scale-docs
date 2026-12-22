@@ -1,3 +1,7 @@
+---
+description: "Profile CUDA programs on AMD GPUs with scaleprof: kernel timings, hardware counters, GPU code and Perfetto traces."
+---
+
 # Profiling with scaleprof
 
 `scaleprof` is SCALE's profiler. It records what your program does on the host and

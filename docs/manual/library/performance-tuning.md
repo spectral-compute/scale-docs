@@ -1,3 +1,7 @@
+---
+description: "Tune CUDA programs built with SCALE for AMD GPUs, including managed memory and XNACK."
+---
+
 # Performance Tuning Guide
 
 To find out where your program spends its time on the GPU, and why, use [scaleprof](profiling.md).

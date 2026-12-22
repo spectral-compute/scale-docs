@@ -34,7 +34,7 @@ such as:
 - Assume infinities and NaNs never happen
 - Allow algebraic rearrangement of floating point calculations
 
-Full details about these flags are available in the [clang user manal](https://releases.llvm.org/{{current_llvm_version}}/tools/clang/docs/UsersManual.html).
+Full details about these flags are available in the [clang user manual](https://releases.llvm.org/{{current_llvm_version}}/tools/clang/docs/UsersManual.html).
 
 These optimisations can be controlled per-line using the [fp control pragmas](https://releases.llvm.org/{{current_llvm_version}}/tools/clang/docs/LanguageExtensions.html#extensions-to-specify-floating-point-flags).
 
