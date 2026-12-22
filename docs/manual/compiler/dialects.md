@@ -1,3 +1,7 @@
+---
+description: "How SCALE compiles CUDA written for nvcc that clang and HIP reject, and the C++ and PTX features it adds."
+---
+
 # CUDA Language Support
 
 The CUDA programming language is not formally specified. The "standard" is
@@ -34,7 +38,7 @@ of the NVIDIA compiler without breaking existing programs.
 
 ### Modern C++
 
-SCALE accepts all C++ features supported by the version of Clang is is based on
+SCALE accepts all C++ features supported by the version of Clang it is based on
 (currently {{current_llvm_version}}). Clang maintains an exhaustive list of which
 versions support which C++ features [here](https://clang.llvm.org/cxx_status.html).
 
@@ -47,7 +51,7 @@ NVIDIA CUDA has a concept of [Extended Lambdas](https://docs.nvidia.com/cuda/cud
 In NVIDIA CUDA, a lambda is an extended lambda only if it is annotated with `__device__` and the enclosing function is annotated with `__host__`.
 There is a lot of complexity associated with extended lambdas, including [a set of type traits for metaprogramming](https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#extended-lambda-type-traits).
 
-SCALE makes all lambda `__host__ __device__` unless that's impossible or explicitly specified otherwise.
+SCALE makes all lambdas `__host__ __device__` unless that's impossible or explicitly specified otherwise.
 When lambda sidedness is not specified, it looks at all the functions it calls, and all the variables it captures, and works out what its sidedness can be.
 This behaviour is compatible with NVIDIA's `nvcc`, makes lambdas more intuitive, and allows for better compiler diagnostics.
 It also renders the metaprogramming using NVIDIA CUDA's Extended Lambda Type Traits redundant.

@@ -32,7 +32,7 @@ cd scale-docs/examples
 To build an example:
 - [Install SCALE](../manual/tutorials/how-to-install.md)
 - [Decide on a GPU target](../manual/tutorials/how-to-use.md#identifying-gpu-target)
-- [Build the example using `cmake` inside a `scaleenv`](../manual/tutorials/how-to-use.md#the-easy-way-scaleenv)
+- [Build the example using `cmake` inside a `scaleenv`](../manual/tutorials/how-to-use.md#quickstart)
 
 The example repository includes a helper script, `example.sh` that can fully
 automate the process. Pass your SCALE target directory as the first argument,
@@ -50,6 +50,6 @@ For the specified example, this will:
 3. Build the example in that directory using Make.
 4. Set the [`SCALE_EXCEPTIONS=1` environment variable][exceptions] for better
    error reporting.
-4. Run the example.
+5. Run the example.
 
-[exceptions]: ../manual/library/runtime-extensions.md#scale_exceptions
+[exceptions]: ../manual/library/environment-vars.md#scale_exceptions

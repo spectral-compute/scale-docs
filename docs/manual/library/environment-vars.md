@@ -9,7 +9,7 @@ Errors from the CUDA API can be hard to debug, since they simply return an
 error code that the host program has to do something with.
 
 SCALE provides an environment variable to make any error from the CUDA API
-produce a observable result.
+produce an observable result.
 
 Setting `SCALE_EXCEPTIONS=1` will cause all CUDA APIs to throw descriptive
 exceptions instead of returning C-style error codes.
@@ -19,7 +19,7 @@ throw them. This is helpful for programs that deliberately create CUDA errors
 as part of their processing.
 
 In cases where CUDA APIs are expected to return a value other than
-`cudaSuccess` during normal operation (such as `cudaStreamQuery()`, an
+`cudaSuccess` during normal operation (such as `cudaStreamQuery()`), an
 exception will not be thrown except if an exceptional case arises.
 
 ## `SCALE_CUDA_VERSION`
@@ -55,7 +55,7 @@ Leaked resources indicate one of three things:
 - Your program forgot to delete some CUDA resource. For example: a
   `cudaGraphExec_t` was not passed to `cudaGraphExecDestroy()` and leaked.
 - Some of your program's CUDA resources are destroyed during static
-  deinitialisation and - due to to chance - the SCALE library's static
+  deinitialisation and - due to chance - the SCALE library's static
   destructors ran before yours. This scenario may lead to undefined behaviour
   when running with either SCALE or NVIDIA CUDA, since it may end up deleting
   a resource after the CUDA library has been de-initialised.
@@ -74,7 +74,7 @@ creation/use of one or more of these resources. The leak checker does not provid
 any way to map a particular leaked object back to the API call that created it.
 
 The leak detector does not detect memory leaks, file descriptor leaks, or any other
-kind of leak. It finds only leaks of resouces that the SCALE runtime handles using
+kind of leak. It finds only leaks of resources that the SCALE runtime handles using
 object pools.
 
 ## `CUDA_VISIBLE_DEVICES` and `ROCR_VISIBLE_DEVICES`

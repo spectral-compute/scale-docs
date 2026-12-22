@@ -1,3 +1,7 @@
+---
+description: "SCALE's Docker images and tags, with a complete example that builds and runs whisper.cpp on an AMD GPU."
+---
+
 # Use SCALE with Docker
 
 SCALE offers docker images with a similar tag layout to those offered by NVIDIA.
@@ -23,11 +27,11 @@ docker pull docker.io/spectralcompute/scale:13.0.2-devel-ubuntu24.04
 ```
 
 ```bash
-# Downloads SCALE 1.5.1 from Quay.io that:
+# Downloads SCALE 1.8.0 from Quay.io that:
 # - Imitates CUDA 12.1.0
 # - Includes the SCALE runtime, but not the compiler nor other development tools
 # - Is based on Ubuntu 22.04
-docker pull quay.io/spectral-compute/scale:12.1.0-runtime-ubuntu22.04-1.5.1
+docker pull quay.io/spectral-compute/scale:12.1.0-runtime-ubuntu22.04-1.8.0
 ```
 
 ## Using SCALE with Docker

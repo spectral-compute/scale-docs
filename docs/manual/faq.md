@@ -1,3 +1,7 @@
+---
+description: "Answers about SCALE: licensing and free use, NVIDIA and AMD GPU support, performance, and how it relates to NVIDIA's nvcc."
+---
+
 # Frequently asked questions
 
 ## How do I report a problem?
@@ -12,9 +16,10 @@ Let's work together to democratise the GPU market!
 
 SCALE is free for non-commercial use including research and academia.
 
-For commercial use, a license agreement is required.
+For commercial use, a license agreement is required. To evaluate SCALE at a company, you can
+[request a free 90-day evaluation licence](https://scale-lang.com/evaluation-licence).
 
-To learn more about licencing SCALE, we invite you to [read this](https://scale-lang.com/#licensing) or [contact us](../contact/report-a-bug.md).
+To learn more about licensing SCALE, we invite you to [read this](https://scale-lang.com/#licensing) or [contact us](../contact/report-a-bug.md).
 
 ## Does SCALE support NVIDIA GPUs?
 
@@ -32,7 +37,7 @@ For the latest performance benchmarks, see [this section](https://scale-lang.com
 ## When will `<some GPU>` be supported?
 
 Expanding the set of supported GPUs is an ongoing process. We already
-support some GPUs that vendors has dropped support for (eg. AMD MI25 / gfx900), and are
+support some GPUs that vendors have dropped support for (eg. AMD MI25 / gfx900), and are
 working to expand the set further. If there's a GPU you want to bring
 to our attention, please [get in touch](../contact/report-a-bug.md).
 

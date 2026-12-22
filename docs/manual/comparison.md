@@ -1,3 +1,7 @@
+---
+description: "How SCALE differs from HIP and ZLUDA: it compiles CUDA source directly for AMD GPUs, with no rewrite and no PTX translation at startup."
+---
+
 # Comparison to other solutions
 
 ## HIP
@@ -9,7 +13,7 @@ rewriting your code from CUDA to HIP.
 
 We believe HIP does not solve the "CUDA compatibility problem" because:
 
-- HIP does not address the  CUDA [dialect problem](./compiler/dialects.md).
+- HIP does not address the CUDA [dialect problem](./compiler/dialects.md).
   HIP's language is almost identical to LLVM-dialect CUDA, which is
   quite different from the dialect
   of CUDA accepted by NVIDIA `nvcc`. Consequently, many CUDA programs fail in
@@ -28,7 +32,7 @@ We believe HIP does not solve the "CUDA compatibility problem" because:
   NVIDIA's CUDA APIs.
 
 Most projects that use HIP mitigate these issues by maintaining separate
-HIP and  CUDA codebases, or one codebase that converts to HIP or CUDA via
+HIP and CUDA codebases, or one codebase that converts to HIP or CUDA via
 complex preprocessor macros. This significantly increases maintenance costs.
 
 We relatively often encounter projects with a significant performance or
@@ -59,7 +63,7 @@ There are some downsides:
   offer greater opportunities for optimisation than working backwards from
   PTX that has already been optimised for a specific NVIDIA target. ZLUDA
   has to deal with many of the same problems that a decompiler does, which
-  are intractible in general.
+  are intractable in general.
 - ZLUDA does not support AMD GPUs with a wave size of 64, which includes
   many exciting datacenter devices such as the MI300.
 

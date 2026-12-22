@@ -1,6 +1,10 @@
+---
+description: "How SCALE runs CUDA code that assumes 32-thread warps on AMD GPUs with 64-wide warps, and how to use the native size."
+---
+
 # Warp Size Options
 
-The CUDA language offers eveything you need to model devices with varying warp sizes,
+The CUDA language offers everything you need to model devices with varying warp sizes,
 such as:
 
 - `cudaDevAttrWarpSize` to query the warp size of a particular device from the host.
@@ -55,7 +59,7 @@ other mode. You can mix emulated and native mode, as well as mixing devices
 with different warp sizes in a single fatbinary. You can link relocatable
 device objects together, even if they're for the same device and built in
 conflicting warp size modes. It is possible for user code to break this
-interopability if the warp size is part of the ABI (such as if you use
+interoperability if the warp size is part of the ABI (such as if you use
 the warp size as a template parameter, expand only one version of the
 template, and then another translation unit tries to link against the
 other one).

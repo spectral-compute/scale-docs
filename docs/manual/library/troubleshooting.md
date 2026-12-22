@@ -1,3 +1,7 @@
+---
+description: "Fixes for common SCALE problems: no devices found, missing libraries, CMake errors, NVRTC and compiler setup."
+---
+
 # Troubleshooting
 
 This page provides hints for some common problems encountered with the AMD
@@ -15,7 +19,7 @@ this helps us prioritise work by fixing the holes that have the most demand firs
 
 ## CUDA API errors
 
-The [`SCALE_EXCEPTIONS` feature](runtime-extensions.md#scale_exceptions) can
+The [`SCALE_EXCEPTIONS` feature](environment-vars.md#scale_exceptions) can
 be helpful for getting more information about many failures.
 
 ## wave64 issues
@@ -25,6 +29,10 @@ written in a way that assumes this is always the case.
 
 Some AMD GPUs have a warp size of 64, which can cause problems for CUDA code
 written in this way.
+
+By default, SCALE's `nvcc` [emulates a warp size of 32](./warpsize.md) on these GPUs, so
+most code works unchanged. The advice below matters if you use the native warp size, which
+is the default in SCALE's `clang`.
 
 SCALE offers tools to address this problem:
 
@@ -117,7 +125,7 @@ Two ways to solve this problem are:
  - Set `LD_LIBRARY_PATH` to the SCALE target library directory, such as:
    `LD_LIBRARY_PATH=/opt/scale/targets/gfx1030/lib:$LD_LIBRARY_PATH` for `gfx1030`.
    `scaleenv` does this for you.
- - Compile your program is compiled with that directory in RPATH:
+ - Compile your program with that directory in RPATH:
    [rpath](https://en.wikipedia.org/wiki/Rpath).
 
 ## Cannot compile using the nvrtc API or reported compute capabilities are huge
@@ -131,7 +139,7 @@ found. In the case of reported huge compute capabilities, it's because the
 The solution is to make sure to use the `lib` subdirectories for one of the
 targets, rather than the `lib` directory of the SCALE installation directory.
 For example, `/opt/scale/targets/gfx1030/lib` rather than `/opt/scale/lib`. The
-`gfxany` target is suitable for using the nvrtc API, but it does not contain a
+`amdgpu` target is suitable for using the nvrtc API, but it does not contain a
 compute capability map so it will not report small compute capabilities.
 
 As with being [unable to find the shared object](#cannot-find-shared-object) at
@@ -149,7 +157,7 @@ Aborted (core dumped)
 
 ## nvcc: cannot find libdevice for sm_52 and cannot find CUDA installation
 
-If `targets/gfxany` rather than a specific target like `targets/gfx1030` is used, then there is no default GPU to
+If `targets/amdgpu` rather than a specific target like `targets/gfx1030` is used, then there is no default GPU to
 target. This leads to an error like the example below. The solution is to either use a target-specific directory like
 `targets/gfx1030`, or to specify a specific target such as with `-arch gfx1030`.
 

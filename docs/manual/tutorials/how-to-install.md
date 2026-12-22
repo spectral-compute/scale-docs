@@ -1,3 +1,7 @@
+---
+description: "Install SCALE on Ubuntu, Rocky Linux or RHEL from packages, or on other Linux distributions from a tarball."
+---
+
 # Install SCALE
 
 Select your operating system and version below to see installation instructions.

@@ -1,3 +1,7 @@
+---
+description: "Where SCALE's behaviour differs from NVIDIA CUDA: NVRTC, host-side half precision, printf and contexts."
+---
+
 # Differences from NVIDIA CUDA
 
 There are some areas where SCALE's implementation of a certain feature also

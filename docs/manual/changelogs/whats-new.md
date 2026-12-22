@@ -281,7 +281,7 @@ jitify and nixl.
 
 #### nvcc Compatibility
 
-- Added host-compiler emulation: we now determinee which host compiler NVCC would use, then
+- Added host-compiler emulation: we now determine which host compiler NVCC would use, then
   pretend to be that when handling the host side of CUDA files. Support (GCC, clang, MSVC, and PGI).
 - Newly-supported nvcc flags.
     - `--resource-usage`
@@ -994,7 +994,7 @@ and introducing many previously-missing APIs.
 
 ### Platform
 
-- Updated bundled rocm math libraries to vesion 7.2.3
+- Updated bundled rocm math libraries to version 7.2.3
 - Updated bundled cccl version to 2.8.2
 
 ### Library
@@ -1040,7 +1040,7 @@ See [apidiffs](../library/apidiff/apis.md) for updated API compatibility status.
 - Improvements to performance of device-side memory operations, particularly atomics.
 - Fix occasional miscompilation of kernels that have `__launch_bounds__`.
 - Fix issues with subtle symbol emissions rules which led to missing device symbols in some projects.
-- Enable the `shfl` optimiser for NVIDIA mode, too (pattern-matching shufle sequences onto `redux`, etc.)
+- Enable the `shfl` optimiser for NVIDIA mode, too (pattern-matching shuffle sequences onto `redux`, etc.)
 - `-fdeclspec` is no longer implicitly enabled in NVIDIA mode.
 - Newly-supported NVCC flag: `--keep-device-functions`
 
@@ -1092,16 +1092,16 @@ See [apidiffs](../library/apidiff/apis.md) for updated API compatibility status.
 - PTX diagnostics now prettily underline the offending element.
 - Slightly improved compile times for all CUDA translation units.
 - `elect` instruction no longer crashes the compiler.
-- PTX parser no longer rejects labels immediatley followed by `}`.
+- PTX parser no longer rejects labels immediately followed by `}`.
 - Newly-supported NVCC flags:
     * `--gpu-architecture`
     * `--gpu-code`
 
 ### Library (AMD)
 
-- Managed memory is now approximatley 50x faster.
+- Managed memory is now approximately 50x faster.
 - `cudaDeviceSynchronize()` is now much faster.
-- `XNACK` may be used to accelerate certain workloads on supportd hardware now.
+- `XNACK` may be used to accelerate certain workloads on supported hardware now.
 - C++03 is now supported.
 - `scaleenv` no longer explodes when users set non-default bash flags.
 - Various header compatibility fixes/tweaks.
@@ -1132,7 +1132,7 @@ See [apidiffs](../library/apidiff/apis.md) for updated API compatibility status.
 - Add minifloat types (fp8/6/4) to the PTX type system, pending implementation of the corresponding tensor core ops.
 - Fix subtle miscompiles surrounding edgecases for `.relu` PTX operations. Seems the semantics of the `.relu` operator differ between different opcodes...
 - Fix miscompile when both `.satf` and `.relu` are provided on the same instruction.
-- Implement `__nv_is_extended_device_lambda_with_preserved_return_type`. Although it is largely meaningless given our proper lambda suppport, user code relies on it.
+- Implement `__nv_is_extended_device_lambda_with_preserved_return_type`. Although it is largely meaningless given our proper lambda support, user code relies on it.
 - Treat `.mmio` as an alias of `.volatile`, at least until we support some devices with actual IO devices stuck to the GPU.
 - Fix a compiler crash when passing a pointer to a struct directly into a PTX asm block.
 - Fix a compiler crash when compiling certain SIMD PTX instructions, such as `fma.sat.f32x2`.
@@ -1178,7 +1178,7 @@ See [apidiffs](../library/apidiff/apis.md) for updated API compatibility status.
 ### Platform
 
 - Compiler is now based on llvm 20.1.8
-- Using rocm 7.1 versios of rocBLAS etc.
+- Using rocm 7.1 versions of rocBLAS etc.
 
 ### Supported architectures
 
@@ -1220,7 +1220,7 @@ See [apidiffs](../library/apidiff/apis.md) for updated API compatibility status.
 ### Compiler (misc.)
 
 - Introduce builtins for conversion between arbitrary types (fp8 here we come)
-- Further improvements to deferred diagnostics, especialy surrounding typo'd identifiers
+- Further improvements to deferred diagnostics, especially surrounding typo'd identifiers
 - Add `[[clang::getter]]`
 - Fix kernel argument buffer alignment sometimes being wrong
 - Microsoft extensions are no longer enabled in CUDA mode.
@@ -1276,7 +1276,7 @@ See [apidiffs](../library/apidiff/apis.md) for updated API compatibility status.
 - Proper errors for integer width mismatch in PTX address space conversions. Implicitly truncating pointers is *bad*.
 - Disallow overloads that differ only in return type and sideness in clang-dialect mode.
 - Implement a fancier-than-nvcc edition of `-Wdefault-stream-launch`, warning about implicit use of the legacy default stream via any launch mechanism, with opt-in support for warning about any use of the default stream (ptds or not).
-- PTX diagnositcs now correctly point at the offending operand, where applicable.
+- PTX diagnostics now correctly point at the offending operand, where applicable.
 - Correctly report source locations for diagnostics in PTX blocks that use `C` constraints.
 
 ### Compiler Optimisation
@@ -1342,7 +1342,7 @@ See [apidiffs](../library/apidiff/apis.md) for updated API compatibility status.
 
 - Fixed compiler crash when doing `decltype(lambda)` in certain conditions.
 - `__syncthreads_and()` and friends no longer use any shared memory.
-- Improvements to compile speed, espeically in the presence of inline PTX. Extremely so in the presence of `mma/wmma`.
+- Improvements to compile speed, especially in the presence of inline PTX. Extremely so in the presence of `mma/wmma`.
 
 ### Library: New APIs
 
@@ -1364,7 +1364,7 @@ See the [API diffs](https://docs.scale-lang.com/stable/manual/apis/) for precise
 - Removed some macro leaks.
 - `__sad()` now behaves correctly in the presence of integer overload.
 - Fix bugs in FFT plan creation.
-- Fix some edgecases relating to delting the active CUcontext before popping it.
+- Fix some edgecases relating to deleting the active CUcontext before popping it.
 - Fixed use of `cuCtxSetCurrent` when stack is empty
 - Don't crash when unloading a module at the same time as launching one of its kernels.
 - `scaleenv` now works with zsh, and does not pollute the shell environment.
