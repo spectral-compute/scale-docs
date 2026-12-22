@@ -1,5 +1,6 @@
 site_name: SCALE Documentation
 site_url: https://docs.scale-lang.com/
+site_description: Documentation for SCALE, a compiler toolkit that builds CUDA and HIP code for NVIDIA and AMD GPUs.
 docs_dir: docs/
 
 validation:
