@@ -55,3 +55,24 @@ To deploy an unstable release of the manual:
 
 - Ensure your changes are all in `unstable`, and `unstable` is checked out.
 - `uv run mike deploy --push unstable`
+
+## llms.txt
+
+[`docs/llms.txt`](docs/llms.txt) is an index of the manual for LLMs, in the [llms.txt](https://llmstxt.org) format.
+It is written by hand: update it when you add, move or remove a page. Its links point to `/stable/`.
+
+It is published in two places:
+
+- `/<version>/llms.txt` and `/stable/llms.txt`: `mike deploy` copies the file along with the rest of the manual.
+- `/llms.txt`, at the root of the site: `mike` doesn't touch this copy, so update it after publishing a stable release:
+
+```sh
+git fetch origin gh-pages
+git worktree add --detach ../scale-docs-pages origin/gh-pages
+cp docs/llms.txt ../scale-docs-pages/llms.txt
+git -C ../scale-docs-pages commit -m "Update the root llms.txt" llms.txt
+git -C ../scale-docs-pages push origin HEAD:gh-pages
+git worktree remove ../scale-docs-pages
+```
+
+`_redirects`, `robots.txt` and `404.html` are also at the root of `gh-pages`, and are edited there.
