@@ -1,0 +1,17 @@
+/stable/manual/apis/ /stable/manual/library/apidiff/apis/ 301
+/stable/manual/api-driver/ /stable/manual/library/apidiff/driver-api/ 301
+/stable/manual/api-runtime/ /stable/manual/library/apidiff/runtime-api/ 301
+/stable/manual/inline-ptx/ /stable/manual/compiler/inline-ptx/ 301
+/stable/manual/dialects/ /stable/manual/compiler/dialects/ 301
+/stable/manual/language-extensions/ /stable/manual/compiler/language-extensions/ 301
+/stable/manual/diagnostic-flags/ /stable/manual/compiler/diagnostics/ 301
+/stable/manual/runtime-extensions/ /stable/manual/library/runtime-extensions/ 301
+/stable/manual/compute-capabilities/ /stable/manual/library/compute-capabilities/ 301
+/stable/manual/differences/ /stable/manual/library/differences/ 301
+/stable/manual/troubleshooting/ /stable/manual/library/troubleshooting/ 301
+/latest/* /stable/:splat 301
+/latest /stable/ 301
+/manual/* /stable/manual/:splat 301
+/examples/* /stable/examples/:splat 301
+/licensing/* /stable/licensing/:splat 301
+/contact/* /stable/contact/:splat 301
