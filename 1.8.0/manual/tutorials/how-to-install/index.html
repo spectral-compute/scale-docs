@@ -6,9 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="Documentation for SCALE, a compiler toolkit that builds CUDA and HIP code for NVIDIA and AMD GPUs.">
       
       
-        <link rel="canonical" href="https://docs.scale-lang.com/latest/manual/tutorials/how-to-install/">
+      
+        <link rel="canonical" href="https://docs.scale-lang.com/stable/manual/tutorials/how-to-install/">
       
       
         <link rel="prev" href="../../../contact/join-our-discord/">
@@ -2689,7 +2691,6 @@
 <p>Set up the SCALE repository, if you haven't already:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Add the scale deb repos.</span>
 wget<span class="w"> </span>https://pkgs.scale-lang.com/deb/dists/jammy/main/binary-all/scale-repos.deb
-
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>./scale-repos.deb
 
 <span class="c1"># Update package list</span>
@@ -2703,7 +2704,6 @@ sudo<span class="w"> </span>apt<span class="w"> </span>update
 <p>Set up the SCALE repository, if you haven't already:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Add the scale deb repos.</span>
 wget<span class="w"> </span>https://pkgs.scale-lang.com/deb/dists/noble/main/binary-all/scale-repos.deb
-
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>./scale-repos.deb
 
 <span class="c1"># Update package list</span>
@@ -2749,7 +2749,6 @@ You can find out more information about AppStream repositories <a href="https://
 <p>Download and extract the SCALE tarball:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Download the tarball</span>
 wget<span class="w"> </span>https://pkgs.scale-lang.com/tar/scale-latest-amd64.tar.xz
-
 <span class="c1"># Extract it to the current directory</span>
 tar<span class="w"> </span>xf<span class="w"> </span>scale-latest-amd64.tar.xz
 </code></pre></div>
@@ -2764,13 +2763,9 @@ tar<span class="w"> </span>xf<span class="w"> </span>scale-latest-amd64.tar.xz
 <h2 id="installation-troubleshooting">Installation Troubleshooting<a class="headerlink" href="#installation-troubleshooting" title="Permanent link">#</a></h2>
 <h3 id="im-not-able-to-set-up-the-scale-repository">I'm not able to set up the SCALE repository<a class="headerlink" href="#im-not-able-to-set-up-the-scale-repository" title="Permanent link">#</a></h3>
 <ul>
-<li>
-<p>To follow the installation instructions above, you will need to install <code>wget</code> and <code>tar</code>.
-    This is installed by default on many systems, and usually available in your system package manager otherwise.</p>
-</li>
-<li>
-<p>If you're still unable to download the repository setup package (<code>scale-repos.deb</code> / <code>scale-repos.rpm</code>), check your internet connection.</p>
-</li>
+<li>To follow the installation instructions above, you will need to install <code>wget</code> and <code>tar</code>.
+    This is installed by default on many systems, and usually available in your system package manager otherwise.</li>
+<li>If you're still unable to download the repository setup package (<code>scale-repos.deb</code> / <code>scale-repos.rpm</code>), check your internet connection.</li>
 <li>If you're unable to install the repository setup package, you may have manually added the repository previously. If so, these files can be safely overwritten when prompted by your package manager.</li>
 </ul>
 <h3 id="i-get-an-error-related-to-amdgpu-dkms">I get an error related to <code>amdgpu-dkms</code><a class="headerlink" href="#i-get-an-error-related-to-amdgpu-dkms" title="Permanent link">#</a></h3>

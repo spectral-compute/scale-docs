@@ -6,9 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="Documentation for SCALE, a compiler toolkit that builds CUDA and HIP code for NVIDIA and AMD GPUs.">
       
       
-        <link rel="canonical" href="https://docs.scale-lang.com/latest/manual/library/apidiff/driver-api/">
+      
+        <link rel="canonical" href="https://docs.scale-lang.com/stable/manual/library/apidiff/driver-api/">
       
       
         <link rel="prev" href="../runtime-api/">
@@ -12156,7 +12158,7 @@ union CUstreamBatchMemOpParams
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p><span class="apidiff-meter" role="meter" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" title="585 of 754 declarations available"><span style="width: 77.6%"></span></span> 78% (585 of 754 declarations available)</p>
+<p><span class="apidiff-meter" role="meter" aria-valuenow="77" aria-valuemin="0" aria-valuemax="100" title="583 of 754 declarations available"><span style="width: 77.3%"></span></span> 77% (583 of 754 declarations available)</p>
 <h2 data-search-exclude id="61-data-types-used-by-cuda-driver_1"><a href="https://docs.nvidia.com/cuda/archive/12.9.1/cuda-driver-api/group__CUDA__TYPES.html#group__CUDA__TYPES">6.1. Data types used by CUDA driver</a><a class="headerlink" href="#61-data-types-used-by-cuda-driver_1" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="w"> </span>#define CUDA_ARRAY3D_2DARRAY
 <span class="w"> </span>#define CUDA_ARRAY3D_COLOR_ATTACHMENT
@@ -12737,9 +12739,7 @@ union CUstreamBatchMemOpParams
 <span class="w"> </span>    CU_MEMCPY_OPERAND_TYPE_POINTER = 1
 <span class="w"> </span>    CU_MEMCPY_OPERAND_TYPE_ARRAY = 2
 <span class="w"> </span>    CU_MEMCPY_OPERAND_TYPE_MAX = 2147483647
-<span class="w"> </span>enum CUmemcpyFlags
-<span class="w"> </span>    CU_MEMCPY_FLAG_DEFAULT = 0
-<span class="w"> </span>    CU_MEMCPY_FLAG_PREFER_OVERLAP_WITH_COMPUTE = 1
+<span class="gd">-enum CUmemcpyFlags</span>
 <span class="w"> </span>enum CUmemcpySrcAccessOrder
 <span class="w"> </span>    CU_MEMCPY_SRC_ACCESS_ORDER_INVALID = 0
 <span class="w"> </span>    CU_MEMCPY_SRC_ACCESS_ORDER_STREAM = 1
@@ -13523,7 +13523,7 @@ union CUstreamBatchMemOpParams
 <span class="w"> </span>CUresult cuMemcpyAtoD(CUdeviceptr dstDevice, CUarray srcArray, size_t srcOffset, size_t ByteCount);
 <span class="w"> </span>CUresult cuMemcpyAtoH(void* dstHost, CUarray srcArray, size_t srcOffset, size_t ByteCount);
 <span class="w"> </span>CUresult cuMemcpyAtoHAsync(void* dstHost, CUarray srcArray, size_t srcOffset, size_t ByteCount, CUstream hStream);
-<span class="w"> </span>CUresult cuMemcpyBatchAsync(CUdeviceptr* dsts, CUdeviceptr* srcs, size_t* sizes, size_t count, CUmemcpyAttributes* attrs, size_t* attrsIdxs, size_t numAttrs, size_t* failIdx, CUstream hStream);
+<span class="gd">-CUresult cuMemcpyBatchAsync(CUdeviceptr* dsts, CUdeviceptr* srcs, size_t* sizes, size_t count, CUmemcpyAttributes* attrs, size_t* attrsIdxs, size_t numAttrs, size_t* failIdx, CUstream hStream);</span>
 <span class="w"> </span>CUresult cuMemcpyDtoA(CUarray dstArray, size_t dstOffset, CUdeviceptr srcDevice, size_t ByteCount);
 <span class="w"> </span>CUresult cuMemcpyDtoD(CUdeviceptr dstDevice, CUdeviceptr srcDevice, size_t ByteCount);
 <span class="w"> </span>CUresult cuMemcpyDtoDAsync(CUdeviceptr dstDevice, CUdeviceptr srcDevice, size_t ByteCount, CUstream hStream);
@@ -13964,7 +13964,7 @@ union CUstreamBatchMemOpParams
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p><span class="apidiff-meter" role="meter" aria-valuenow="73" aria-valuemin="0" aria-valuemax="100" title="594 of 810 declarations available"><span style="width: 73.3%"></span></span> 73% (594 of 810 declarations available)</p>
+<p><span class="apidiff-meter" role="meter" aria-valuenow="73" aria-valuemin="0" aria-valuemax="100" title="591 of 810 declarations available"><span style="width: 73.0%"></span></span> 73% (591 of 810 declarations available)</p>
 <h2 id="61-data-types-used-by-cuda-driver_2"><a href="https://docs.nvidia.com/cuda/archive/13.3.1/cuda-driver-api/group__CUDA__TYPES.html#group__CUDA__TYPES">6.1. Data types used by CUDA driver</a><a class="headerlink" href="#61-data-types-used-by-cuda-driver_2" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="w"> </span>#define CUDA_ARRAY3D_2DARRAY
 <span class="w"> </span>#define CUDA_ARRAY3D_COLOR_ATTACHMENT
@@ -14589,9 +14589,7 @@ union CUstreamBatchMemOpParams
 <span class="w"> </span>    CU_MEMCPY_OPERAND_TYPE_POINTER = 1
 <span class="w"> </span>    CU_MEMCPY_OPERAND_TYPE_ARRAY = 2
 <span class="w"> </span>    CU_MEMCPY_OPERAND_TYPE_MAX = 2147483647
-<span class="w"> </span>enum CUmemcpyFlags
-<span class="w"> </span>    CU_MEMCPY_FLAG_DEFAULT = 0
-<span class="w"> </span>    CU_MEMCPY_FLAG_PREFER_OVERLAP_WITH_COMPUTE = 1
+<span class="gd">-enum CUmemcpyFlags</span>
 <span class="w"> </span>enum CUmemcpySrcAccessOrder
 <span class="w"> </span>    CU_MEMCPY_SRC_ACCESS_ORDER_INVALID = 0
 <span class="w"> </span>    CU_MEMCPY_SRC_ACCESS_ORDER_STREAM = 1
@@ -14898,7 +14896,7 @@ union CUstreamBatchMemOpParams
 <span class="w"> </span>    userData
 <span class="w"> </span>struct CUDA_HOST_NODE_PARAMS_v2
 <span class="w"> </span>    fn
-<span class="w"> </span>    syncMode
+<span class="gd">-    syncMode</span>
 <span class="w"> </span>    userData
 <span class="w"> </span>struct CUDA_KERNEL_NODE_PARAMS_v1
 <span class="w"> </span>    blockDimX
@@ -15396,7 +15394,7 @@ union CUstreamBatchMemOpParams
 <span class="w"> </span>CUresult cuMemcpyAtoD(CUdeviceptr dstDevice, CUarray srcArray, size_t srcOffset, size_t ByteCount);
 <span class="w"> </span>CUresult cuMemcpyAtoH(void* dstHost, CUarray srcArray, size_t srcOffset, size_t ByteCount);
 <span class="w"> </span>CUresult cuMemcpyAtoHAsync(void* dstHost, CUarray srcArray, size_t srcOffset, size_t ByteCount, CUstream hStream);
-<span class="w"> </span>CUresult cuMemcpyBatchAsync(CUdeviceptr* dsts, CUdeviceptr* srcs, size_t* sizes, size_t count, CUmemcpyAttributes* attrs, size_t* attrsIdxs, size_t numAttrs, CUstream hStream);
+<span class="gd">-CUresult cuMemcpyBatchAsync(CUdeviceptr* dsts, CUdeviceptr* srcs, size_t* sizes, size_t count, CUmemcpyAttributes* attrs, size_t* attrsIdxs, size_t numAttrs, CUstream hStream);</span>
 <span class="w"> </span>CUresult cuMemcpyDtoA(CUarray dstArray, size_t dstOffset, CUdeviceptr srcDevice, size_t ByteCount);
 <span class="w"> </span>CUresult cuMemcpyDtoD(CUdeviceptr dstDevice, CUdeviceptr srcDevice, size_t ByteCount);
 <span class="w"> </span>CUresult cuMemcpyDtoDAsync(CUdeviceptr dstDevice, CUdeviceptr srcDevice, size_t ByteCount, CUstream hStream);
@@ -15572,7 +15570,7 @@ union CUstreamBatchMemOpParams
 <span class="w"> </span>CUresult cuFuncSetCacheConfig(CUfunction hfunc, CUfunc_cache config);
 <span class="w"> </span>CUresult cuLaunchCooperativeKernel(CUfunction f, unsigned int gridDimX, unsigned int gridDimY, unsigned int gridDimZ, unsigned int blockDimX, unsigned int blockDimY, unsigned int blockDimZ, unsigned int sharedMemBytes, CUstream hStream, void** kernelParams);
 <span class="w"> </span>CUresult cuLaunchHostFunc(CUstream hStream, CUhostFn fn, void* userData);
-<span class="w"> </span>CUresult cuLaunchHostFunc_v2(CUstream hStream, CUhostFn fn, void* userData, unsigned int syncMode);
+<span class="gd">-CUresult cuLaunchHostFunc_v2(CUstream hStream, CUhostFn fn, void* userData, unsigned int syncMode);</span>
 <span class="w"> </span>CUresult cuLaunchKernel(CUfunction f, unsigned int gridDimX, unsigned int gridDimY, unsigned int gridDimZ, unsigned int blockDimX, unsigned int blockDimY, unsigned int blockDimZ, unsigned int sharedMemBytes, CUstream hStream, void** kernelParams, void** extra);
 <span class="w"> </span>CUresult cuLaunchKernelEx(const CUlaunchConfig* config, CUfunction f, void** kernelParams, void** extra);
 </code></pre></div>

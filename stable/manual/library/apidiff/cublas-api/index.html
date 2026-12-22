@@ -6,9 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="Documentation for SCALE, a compiler toolkit that builds CUDA and HIP code for NVIDIA and AMD GPUs.">
       
       
-        <link rel="canonical" href="https://docs.scale-lang.com/latest/manual/library/apidiff/cublas-api/">
+      
+        <link rel="canonical" href="https://docs.scale-lang.com/stable/manual/library/apidiff/cublas-api/">
       
       
         <link rel="prev" href="../nvrtc-api/">
@@ -3729,7 +3731,7 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:6"><input id="cuda-80" name="__tabbed_1" type="radio" /><input id="cuda-92" name="__tabbed_1" type="radio" /><input id="cuda-102" name="__tabbed_1" type="radio" /><input id="cuda-118" name="__tabbed_1" type="radio" /><input id="cuda-129" name="__tabbed_1" type="radio" /><input checked="checked" id="cuda-133" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="cuda-80">CUDA 8.0</label><label for="cuda-92">CUDA 9.2</label><label for="cuda-102">CUDA 10.2</label><label for="cuda-118">CUDA 11.8</label><label for="cuda-129">CUDA 12.9</label><label for="cuda-133">CUDA 13.3</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p><span class="apidiff-meter" role="meter" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" title="235 of 285 declarations available"><span style="width: 82.5%"></span></span> 82% (235 of 285 declarations available)</p>
+<p><span class="apidiff-meter" role="meter" aria-valuenow="81" aria-valuemin="0" aria-valuemax="100" title="231 of 285 declarations available"><span style="width: 81.1%"></span></span> 81% (231 of 285 declarations available)</p>
 <h2 data-search-exclude id="24-cublas-helper-function-reference"><a href="https://docs.nvidia.com/cuda/archive/8.0/cublas/#cublas-helper-function-reference">2.4. cuBLAS Helper Function Reference</a><a class="headerlink" href="#24-cublas-helper-function-reference" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="w"> </span>cublasStatus_t cublasCreate(cublasHandle_t *handle)
 <span class="w"> </span>cublasStatus_t cublasDestroy(cublasHandle_t handle)
@@ -3950,10 +3952,10 @@
 <span class="w"> </span>cublasStatus_t cublasDgetriBatched(cublasHandle_t handle, int n, const double *Aarray[], int lda, const int *PivotArray, double *Carray[], int ldc, int *infoArray, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasCgetriBatched(cublasHandle_t handle, int n, const cuComplex *Aarray[], int lda, const int *PivotArray, cuComplex *Carray[], int ldc, int *infoArray, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasZgetriBatched(cublasHandle_t handle, int n, const cuDoubleComplex *Aarray[], int lda, const int *PivotArray, cuDoubleComplex *Carray[], int ldc, int *infoArray, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasSmatinvBatched(cublasHandle_t handle, int n, const float *A[], int lda, float *Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasDmatinvBatched(cublasHandle_t handle, int n, const double *A[], int lda, double *Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasCmatinvBatched(cublasHandle_t handle, int n, const cuComplex *A[], int lda, cuComplex *Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasZmatinvBatched(cublasHandle_t handle, int n, const cuDoubleComplex *A[], int lda, cuDoubleComplex *Ainv[], int lda_inv, int *info, int batchSize)
+<span class="gd">-cublasStatus_t cublasSmatinvBatched(cublasHandle_t handle, int n, const float *A[], int lda, float *Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasDmatinvBatched(cublasHandle_t handle, int n, const double *A[], int lda, double *Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasCmatinvBatched(cublasHandle_t handle, int n, const cuComplex *A[], int lda, cuComplex *Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasZmatinvBatched(cublasHandle_t handle, int n, const cuDoubleComplex *A[], int lda, cuDoubleComplex *Ainv[], int lda_inv, int *info, int batchSize)</span>
 <span class="w"> </span>cublasStatus_t cublasSgeqrfBatched(cublasHandle_t handle, int m, int n, float *Aarray[], int lda, float *TauArray[], int *info, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasDgeqrfBatched(cublasHandle_t handle, int m, int n, double *Aarray[], int lda, double *TauArray[], int *info, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasCgeqrfBatched(cublasHandle_t handle, int m, int n, cuComplex *Aarray[], int lda, cuComplex *TauArray[], int *info, int batchSize)
@@ -4031,7 +4033,7 @@
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p><span class="apidiff-meter" role="meter" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100" title="245 of 295 declarations available"><span style="width: 83.1%"></span></span> 83% (245 of 295 declarations available)</p>
+<p><span class="apidiff-meter" role="meter" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" title="241 of 295 declarations available"><span style="width: 81.7%"></span></span> 82% (241 of 295 declarations available)</p>
 <h2 data-search-exclude id="24-cublas-helper-function-reference_1"><a href="https://docs.nvidia.com/cuda/archive/9.2/cublas/#cublas-helper-function-reference">2.4. cuBLAS Helper Function Reference</a><a class="headerlink" href="#24-cublas-helper-function-reference_1" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="w"> </span>cublasStatus_t cublasCreate(cublasHandle_t *handle)
 <span class="w"> </span>cublasStatus_t cublasDestroy(cublasHandle_t handle)
@@ -4260,10 +4262,10 @@
 <span class="w"> </span>cublasStatus_t cublasDgetriBatched(cublasHandle_t handle, int n, const double *const Aarray[], int lda, const int *PivotArray, double *const Carray[], int ldc, int *infoArray, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasCgetriBatched(cublasHandle_t handle, int n, const cuComplex *const Aarray[], int lda, const int *PivotArray, cuComplex *const Carray[], int ldc, int *infoArray, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasZgetriBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const Aarray[], int lda, const int *PivotArray, cuDoubleComplex *const Carray[], int ldc, int *infoArray, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasSmatinvBatched(cublasHandle_t handle, int n, const float *const A[], int lda, float *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasDmatinvBatched(cublasHandle_t handle, int n, const double *const A[], int lda, double *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasCmatinvBatched(cublasHandle_t handle, int n, const cuComplex *const A[], int lda, cuComplex *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasZmatinvBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const A[], int lda, cuDoubleComplex *const Ainv[], int lda_inv, int *info, int batchSize)
+<span class="gd">-cublasStatus_t cublasSmatinvBatched(cublasHandle_t handle, int n, const float *const A[], int lda, float *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasDmatinvBatched(cublasHandle_t handle, int n, const double *const A[], int lda, double *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasCmatinvBatched(cublasHandle_t handle, int n, const cuComplex *const A[], int lda, cuComplex *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasZmatinvBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const A[], int lda, cuDoubleComplex *const Ainv[], int lda_inv, int *info, int batchSize)</span>
 <span class="w"> </span>cublasStatus_t cublasSgeqrfBatched(cublasHandle_t handle, int m, int n, float *const Aarray[], int lda, float *const TauArray[], int *info, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasDgeqrfBatched(cublasHandle_t handle, int m, int n, double *const Aarray[], int lda, double *const TauArray[], int *info, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasCgeqrfBatched(cublasHandle_t handle, int m, int n, cuComplex *const Aarray[], int lda, cuComplex *const TauArray[], int *info, int batchSize)
@@ -4343,7 +4345,7 @@
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p><span class="apidiff-meter" role="meter" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100" title="269 of 324 declarations available"><span style="width: 83.0%"></span></span> 83% (269 of 324 declarations available)</p>
+<p><span class="apidiff-meter" role="meter" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100" title="265 of 324 declarations available"><span style="width: 81.8%"></span></span> 82% (265 of 324 declarations available)</p>
 <h2 data-search-exclude id="24-cublas-helper-function-reference_2"><a href="https://docs.nvidia.com/cuda/archive/10.2/cublas/#cublas-helper-function-reference">2.4. cuBLAS Helper Function Reference</a><a class="headerlink" href="#24-cublas-helper-function-reference_2" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="w"> </span>cublasStatus_t cublasCreate(cublasHandle_t *handle)
 <span class="w"> </span>cublasStatus_t cublasDestroy(cublasHandle_t handle)
@@ -4572,10 +4574,10 @@
 <span class="w"> </span>cublasStatus_t cublasDgetriBatched(cublasHandle_t handle, int n, const double *const Aarray[], int lda, const int *PivotArray, double *const Carray[], int ldc, int *infoArray, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasCgetriBatched(cublasHandle_t handle, int n, const cuComplex *const Aarray[], int lda, const int *PivotArray, cuComplex *const Carray[], int ldc, int *infoArray, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasZgetriBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const Aarray[], int lda, const int *PivotArray, cuDoubleComplex *const Carray[], int ldc, int *infoArray, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasSmatinvBatched(cublasHandle_t handle, int n, const float *const A[], int lda, float *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasDmatinvBatched(cublasHandle_t handle, int n, const double *const A[], int lda, double *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasCmatinvBatched(cublasHandle_t handle, int n, const cuComplex *const A[], int lda, cuComplex *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasZmatinvBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const A[], int lda, cuDoubleComplex *const Ainv[], int lda_inv, int *info, int batchSize)
+<span class="gd">-cublasStatus_t cublasSmatinvBatched(cublasHandle_t handle, int n, const float *const A[], int lda, float *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasDmatinvBatched(cublasHandle_t handle, int n, const double *const A[], int lda, double *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasCmatinvBatched(cublasHandle_t handle, int n, const cuComplex *const A[], int lda, cuComplex *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasZmatinvBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const A[], int lda, cuDoubleComplex *const Ainv[], int lda_inv, int *info, int batchSize)</span>
 <span class="w"> </span>cublasStatus_t cublasSgeqrfBatched(cublasHandle_t handle, int m, int n, float *const Aarray[], int lda, float *const TauArray[], int *info, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasDgeqrfBatched(cublasHandle_t handle, int m, int n, double *const Aarray[], int lda, double *const TauArray[], int *info, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasCgeqrfBatched(cublasHandle_t handle, int m, int n, cuComplex *const Aarray[], int lda, cuComplex *const TauArray[], int *info, int batchSize)
@@ -4686,7 +4688,7 @@
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p><span class="apidiff-meter" role="meter" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" title="313 of 363 declarations available"><span style="width: 86.2%"></span></span> 86% (313 of 363 declarations available)</p>
+<p><span class="apidiff-meter" role="meter" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" title="309 of 363 declarations available"><span style="width: 85.1%"></span></span> 85% (309 of 363 declarations available)</p>
 <h2 data-search-exclude id="24-cublas-helper-function-reference_3"><a href="https://docs.nvidia.com/cuda/archive/11.8.0/cublas/#cublas-helper-function-reference">2.4. cuBLAS Helper Function Reference</a><a class="headerlink" href="#24-cublas-helper-function-reference_3" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="w"> </span>cublasStatus_t cublasCreate(cublasHandle_t *handle)
 <span class="w"> </span>cublasStatus_t cublasDestroy(cublasHandle_t handle)
@@ -4936,10 +4938,10 @@
 <span class="w"> </span>cublasStatus_t cublasDgetriBatched(cublasHandle_t handle, int n, const double *const Aarray[], int lda, const int *PivotArray, double *const Carray[], int ldc, int *infoArray, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasCgetriBatched(cublasHandle_t handle, int n, const cuComplex *const Aarray[], int lda, const int *PivotArray, cuComplex *const Carray[], int ldc, int *infoArray, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasZgetriBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const Aarray[], int lda, const int *PivotArray, cuDoubleComplex *const Carray[], int ldc, int *infoArray, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasSmatinvBatched(cublasHandle_t handle, int n, const float *const A[], int lda, float *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasDmatinvBatched(cublasHandle_t handle, int n, const double *const A[], int lda, double *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasCmatinvBatched(cublasHandle_t handle, int n, const cuComplex *const A[], int lda, cuComplex *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasZmatinvBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const A[], int lda, cuDoubleComplex *const Ainv[], int lda_inv, int *info, int batchSize)
+<span class="gd">-cublasStatus_t cublasSmatinvBatched(cublasHandle_t handle, int n, const float *const A[], int lda, float *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasDmatinvBatched(cublasHandle_t handle, int n, const double *const A[], int lda, double *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasCmatinvBatched(cublasHandle_t handle, int n, const cuComplex *const A[], int lda, cuComplex *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasZmatinvBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const A[], int lda, cuDoubleComplex *const Ainv[], int lda_inv, int *info, int batchSize)</span>
 <span class="w"> </span>cublasStatus_t cublasSgeqrfBatched(cublasHandle_t handle, int m, int n, float *const Aarray[], int lda, float *const TauArray[], int *info, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasDgeqrfBatched(cublasHandle_t handle, int m, int n, double *const Aarray[], int lda, double *const TauArray[], int *info, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasCgeqrfBatched(cublasHandle_t handle, int m, int n, cuComplex *const Aarray[], int lda, cuComplex *const TauArray[], int *info, int batchSize)
@@ -5068,7 +5070,7 @@
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p><span class="apidiff-meter" role="meter" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" title="347 of 403 declarations available"><span style="width: 86.1%"></span></span> 86% (347 of 403 declarations available)</p>
+<p><span class="apidiff-meter" role="meter" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" title="343 of 403 declarations available"><span style="width: 85.1%"></span></span> 85% (343 of 403 declarations available)</p>
 <h2 data-search-exclude id="21-general-description"><a href="https://docs.nvidia.com/cuda/archive/12.9.1/cublas/#general-description">2.1. General Description</a><a class="headerlink" href="#21-general-description" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="w"> </span>cublasStatus_t cublasSetMatrix(int rows, int cols, int elemSize, const void *A, int lda, void *B, int ldb)
 <span class="w"> </span>cublasStatus_t cublasIsamax(cublasHandle_t handle, int n, const float *x, int incx, int *result)
@@ -5385,10 +5387,10 @@
 <span class="w"> </span>cublasStatus_t cublasDgetriBatched(cublasHandle_t handle, int n, const double *const Aarray[], int lda, const int *PivotArray, double *const Carray[], int ldc, int *infoArray, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasCgetriBatched(cublasHandle_t handle, int n, const cuComplex *const Aarray[], int lda, const int *PivotArray, cuComplex *const Carray[], int ldc, int *infoArray, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasZgetriBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const Aarray[], int lda, const int *PivotArray, cuDoubleComplex *const Carray[], int ldc, int *infoArray, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasSmatinvBatched(cublasHandle_t handle, int n, const float *const A[], int lda, float *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasDmatinvBatched(cublasHandle_t handle, int n, const double *const A[], int lda, double *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasCmatinvBatched(cublasHandle_t handle, int n, const cuComplex *const A[], int lda, cuComplex *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasZmatinvBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const A[], int lda, cuDoubleComplex *const Ainv[], int lda_inv, int *info, int batchSize)
+<span class="gd">-cublasStatus_t cublasSmatinvBatched(cublasHandle_t handle, int n, const float *const A[], int lda, float *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasDmatinvBatched(cublasHandle_t handle, int n, const double *const A[], int lda, double *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasCmatinvBatched(cublasHandle_t handle, int n, const cuComplex *const A[], int lda, cuComplex *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasZmatinvBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const A[], int lda, cuDoubleComplex *const Ainv[], int lda_inv, int *info, int batchSize)</span>
 <span class="w"> </span>cublasStatus_t cublasSgeqrfBatched(cublasHandle_t handle, int m, int n, float *const Aarray[], int lda, float *const TauArray[], int *info, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasDgeqrfBatched(cublasHandle_t handle, int m, int n, double *const Aarray[], int lda, double *const TauArray[], int *info, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasCgeqrfBatched(cublasHandle_t handle, int m, int n, cuComplex *const Aarray[], int lda, cuComplex *const TauArray[], int *info, int batchSize)
@@ -5656,7 +5658,7 @@
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p><span class="apidiff-meter" role="meter" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100" title="368 of 424 declarations available"><span style="width: 86.8%"></span></span> 87% (368 of 424 declarations available)</p>
+<p><span class="apidiff-meter" role="meter" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100" title="364 of 424 declarations available"><span style="width: 85.8%"></span></span> 86% (364 of 424 declarations available)</p>
 <h2 id="21-general-description_1"><a href="https://docs.nvidia.com/cuda/archive/13.3.1/cublas/#general-description">2.1. General Description</a><a class="headerlink" href="#21-general-description_1" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="w"> </span>cublasStatus_t cublasSetMatrix(int rows, int cols, int elemSize, const void *A, int lda, void *B, int ldb)
 <span class="w"> </span>cublasStatus_t cublasIsamax(cublasHandle_t handle, int n, const float *x, int incx, int *result)
@@ -5986,10 +5988,10 @@
 <span class="w"> </span>cublasStatus_t cublasDgetriBatched(cublasHandle_t handle, int n, const double *const Aarray[], int lda, const int *PivotArray, double *const Carray[], int ldc, int *infoArray, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasCgetriBatched(cublasHandle_t handle, int n, const cuComplex *const Aarray[], int lda, const int *PivotArray, cuComplex *const Carray[], int ldc, int *infoArray, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasZgetriBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const Aarray[], int lda, const int *PivotArray, cuDoubleComplex *const Carray[], int ldc, int *infoArray, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasSmatinvBatched(cublasHandle_t handle, int n, const float *const A[], int lda, float *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasDmatinvBatched(cublasHandle_t handle, int n, const double *const A[], int lda, double *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasCmatinvBatched(cublasHandle_t handle, int n, const cuComplex *const A[], int lda, cuComplex *const Ainv[], int lda_inv, int *info, int batchSize)
-<span class="w"> </span>cublasStatus_t cublasZmatinvBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const A[], int lda, cuDoubleComplex *const Ainv[], int lda_inv, int *info, int batchSize)
+<span class="gd">-cublasStatus_t cublasSmatinvBatched(cublasHandle_t handle, int n, const float *const A[], int lda, float *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasDmatinvBatched(cublasHandle_t handle, int n, const double *const A[], int lda, double *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasCmatinvBatched(cublasHandle_t handle, int n, const cuComplex *const A[], int lda, cuComplex *const Ainv[], int lda_inv, int *info, int batchSize)</span>
+<span class="gd">-cublasStatus_t cublasZmatinvBatched(cublasHandle_t handle, int n, const cuDoubleComplex *const A[], int lda, cuDoubleComplex *const Ainv[], int lda_inv, int *info, int batchSize)</span>
 <span class="w"> </span>cublasStatus_t cublasSgeqrfBatched(cublasHandle_t handle, int m, int n, float *const Aarray[], int lda, float *const TauArray[], int *info, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasDgeqrfBatched(cublasHandle_t handle, int m, int n, double *const Aarray[], int lda, double *const TauArray[], int *info, int batchSize)
 <span class="w"> </span>cublasStatus_t cublasCgeqrfBatched(cublasHandle_t handle, int m, int n, cuComplex *const Aarray[], int lda, cuComplex *const TauArray[], int *info, int batchSize)

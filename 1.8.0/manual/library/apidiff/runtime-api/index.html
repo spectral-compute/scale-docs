@@ -6,9 +6,11 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
+        <meta name="description" content="Documentation for SCALE, a compiler toolkit that builds CUDA and HIP code for NVIDIA and AMD GPUs.">
       
       
-        <link rel="canonical" href="https://docs.scale-lang.com/latest/manual/library/apidiff/runtime-api/">
+      
+        <link rel="canonical" href="https://docs.scale-lang.com/stable/manual/library/apidiff/runtime-api/">
       
       
         <link rel="prev" href="../apis/">
@@ -11078,7 +11080,7 @@
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p><span class="apidiff-meter" role="meter" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" title="551 of 655 declarations available"><span style="width: 84.1%"></span></span> 84% (551 of 655 declarations available)</p>
+<p><span class="apidiff-meter" role="meter" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" title="548 of 655 declarations available"><span style="width: 83.7%"></span></span> 84% (548 of 655 declarations available)</p>
 <h2 data-search-exclude id="61-device-management_1"><a href="https://docs.nvidia.com/cuda/archive/12.9.1/cuda-runtime-api/group__CUDART__DEVICE.html">6.1. Device Management</a><a class="headerlink" href="#61-device-management_1" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="w"> </span>cudaError_t cudaChooseDevice(int* device, const cudaDeviceProp* prop);
 <span class="w"> </span>cudaError_t cudaDeviceFlushGPUDirectRDMAWrites(cudaFlushGPUDirectRDMAWritesTarget target, cudaFlushGPUDirectRDMAWritesScope scope);
@@ -11280,7 +11282,7 @@
 <span class="w"> </span>cudaError_t cudaMemcpy3DPeerAsync(const cudaMemcpy3DPeerParms* p, cudaStream_t stream = 0);
 <span class="w"> </span>cudaError_t cudaMemcpyAsync(void* dst, const void* src, size_t count, cudaMemcpyKind kind, cudaStream_t stream = 0);
 <span class="gd">-__device__ cudaError_t cudaMemcpyAsync(void* dst, const void* src, size_t count, cudaMemcpyKind kind, cudaStream_t stream = 0);</span>
-<span class="w"> </span>cudaError_t cudaMemcpyBatchAsync(void** dsts, void** srcs, size_t* sizes, size_t count, cudaMemcpyAttributes* attrs, size_t* attrsIdxs, size_t numAttrs, size_t* failIdx, cudaStream_t stream);
+<span class="gd">-cudaError_t cudaMemcpyBatchAsync(void** dsts, void** srcs, size_t* sizes, size_t count, cudaMemcpyAttributes* attrs, size_t* attrsIdxs, size_t numAttrs, size_t* failIdx, cudaStream_t stream);</span>
 <span class="w"> </span>cudaError_t cudaMemcpyFromSymbol(void* dst, const void* symbol, size_t count, size_t offset = 0, cudaMemcpyKind kind = cudaMemcpyDeviceToHost);
 <span class="w"> </span>cudaError_t cudaMemcpyFromSymbolAsync(void* dst, const void* symbol, size_t count, size_t offset, cudaMemcpyKind kind, cudaStream_t stream = 0);
 <span class="w"> </span>cudaError_t cudaMemcpyPeer(void* dst, int dstDevice, const void* src, int srcDevice, size_t count);
@@ -11565,8 +11567,8 @@
 <span class="w"> </span>cudaError_t cudaMallocHost(void** ptr, size_t size, unsigned int flags);
 <span class="w"> </span>template &lt; class T &gt;__host__ cudaError_t cudaMallocManaged(T** devPtr, size_t size, unsigned int flags = cudaMemAttachGlobal);
 <span class="w"> </span>template &lt; class T &gt;cudaError_t cudaMemAdvise(T* devPtr, size_t count, cudaMemoryAdvise advice, cudaMemLocation location);
-<span class="w"> </span>template &lt; typename T, typename U &gt;__host__ cudaError_t cudaMemcpyBatchAsync(T** dsts, U** srcs, size_t* sizes, size_t count, cudaMemcpyAttributes attr, size_t* failIdx, cudaStream_t hStream);
-<span class="w"> </span>template &lt; typename T, typename U &gt;__host__ cudaError_t cudaMemcpyBatchAsync(T** dsts, U** srcs, size_t* sizes, size_t count, cudaMemcpyAttributes* attrs, size_t* attrsIdxs, size_t numAttrs, size_t* failIdx, cudaStream_t hStream);
+<span class="gd">-template &lt; typename T, typename U &gt;__host__ cudaError_t cudaMemcpyBatchAsync(T** dsts, U** srcs, size_t* sizes, size_t count, cudaMemcpyAttributes attr, size_t* failIdx, cudaStream_t hStream);</span>
+<span class="gd">-template &lt; typename T, typename U &gt;__host__ cudaError_t cudaMemcpyBatchAsync(T** dsts, U** srcs, size_t* sizes, size_t count, cudaMemcpyAttributes* attrs, size_t* attrsIdxs, size_t numAttrs, size_t* failIdx, cudaStream_t hStream);</span>
 <span class="w"> </span>template &lt; class T &gt;__host__ cudaError_t cudaMemcpyFromSymbol(void* dst, const T&amp; symbol, size_t count, size_t offset = 0, cudaMemcpyKind kind = cudaMemcpyDeviceToHost);
 <span class="w"> </span>template &lt; class T &gt;__host__ cudaError_t cudaMemcpyFromSymbolAsync(void* dst, const T&amp; symbol, size_t count, size_t offset = 0, cudaMemcpyKind kind = cudaMemcpyDeviceToHost, cudaStream_t stream = 0);
 <span class="w"> </span>template &lt; class T &gt;__host__ cudaError_t cudaMemcpyToSymbol(const T&amp; symbol, const void* src, size_t count, size_t offset = 0, cudaMemcpyKind kind = cudaMemcpyHostToDevice);
@@ -12686,7 +12688,7 @@
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p><span class="apidiff-meter" role="meter" aria-valuenow="81" aria-valuemin="0" aria-valuemax="100" title="563 of 698 declarations available"><span style="width: 80.7%"></span></span> 81% (563 of 698 declarations available)</p>
+<p><span class="apidiff-meter" role="meter" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" title="558 of 698 declarations available"><span style="width: 79.9%"></span></span> 80% (558 of 698 declarations available)</p>
 <h2 id="61-device-management_2"><a href="https://docs.nvidia.com/cuda/archive/13.3.1/cuda-runtime-api/group__CUDART__DEVICE.html#group__CUDART__DEVICE">6.1. Device Management</a><a class="headerlink" href="#61-device-management_2" title="Permanent link">#</a></h2>
 <div class="highlight"><pre><span></span><code><span class="w"> </span>cudaError_t cudaChooseDevice(int* device, const cudaDeviceProp* prop);
 <span class="w"> </span>cudaError_t cudaDeviceFlushGPUDirectRDMAWrites(cudaFlushGPUDirectRDMAWritesTarget target, cudaFlushGPUDirectRDMAWritesScope scope);
@@ -12814,7 +12816,7 @@
 <span class="w"> </span>cudaError_t cudaLaunchCooperativeKernel(const void* func, dim3 gridDim, dim3 blockDim, void** args, size_t sharedMem, cudaStream_t stream);
 <span class="w"> </span>__device__ cudaError_t cudaLaunchDevice(void* func, void* parameterBuffer, dim3 gridDimension, dim3 blockDimension, unsigned int sharedMemSize, cudaStream_t stream);
 <span class="w"> </span>cudaError_t cudaLaunchHostFunc(cudaStream_t stream, cudaHostFn_t fn, void* userData);
-<span class="w"> </span>cudaError_t cudaLaunchHostFunc_v2(cudaStream_t stream, cudaHostFn_t fn, void* userData, unsigned int syncMode);
+<span class="gd">-cudaError_t cudaLaunchHostFunc_v2(cudaStream_t stream, cudaHostFn_t fn, void* userData, unsigned int syncMode);</span>
 <span class="w"> </span>cudaError_t cudaLaunchKernel(const void* func, dim3 gridDim, dim3 blockDim, void** args, size_t sharedMem, cudaStream_t stream);
 <span class="w"> </span>cudaError_t cudaLaunchKernelExC(const cudaLaunchConfig_t* config, const void* func, void** args);
 <span class="w"> </span>__device__ void cudaTriggerProgrammaticLaunchCompletion(void);
@@ -12883,7 +12885,7 @@
 <span class="gd">-cudaError_t cudaMemcpy3DWithAttributesAsync(cudaMemcpy3DBatchOp* op, unsigned long long flags, cudaStream_t stream);</span>
 <span class="w"> </span>cudaError_t cudaMemcpyAsync(void* dst, const void* src, size_t count, cudaMemcpyKind kind, cudaStream_t stream = 0);
 <span class="gd">-__device__ cudaError_t cudaMemcpyAsync(void* dst, const void* src, size_t count, cudaMemcpyKind kind, cudaStream_t stream = 0);</span>
-<span class="w"> </span>cudaError_t cudaMemcpyBatchAsync(void* const* dsts, const void* const* srcs, const size_t* sizes, size_t count, cudaMemcpyAttributes* attrs, size_t* attrsIdxs, size_t numAttrs, cudaStream_t stream);
+<span class="gd">-cudaError_t cudaMemcpyBatchAsync(const void** dsts, const void** srcs, const size_t* sizes, size_t count, cudaMemcpyAttributes* attrs, size_t* attrsIdxs, size_t numAttrs, cudaStream_t stream);</span>
 <span class="w"> </span>cudaError_t cudaMemcpyFromSymbol(void* dst, const void* symbol, size_t count, size_t offset = 0, cudaMemcpyKind kind = cudaMemcpyDeviceToHost);
 <span class="w"> </span>cudaError_t cudaMemcpyFromSymbolAsync(void* dst, const void* symbol, size_t count, size_t offset, cudaMemcpyKind kind, cudaStream_t stream = 0);
 <span class="w"> </span>cudaError_t cudaMemcpyPeer(void* dst, int dstDevice, const void* src, int srcDevice, size_t count);
@@ -13202,8 +13204,8 @@
 <span class="gd">-template &lt; typename T &gt;__host__ cudaError_t cudaMemPrefetchBatchAsync(T** dptrs, size_t* sizes, size_t count, cudaMemLocation prefetchLocs, unsigned long long flags, cudaStream_t stream);</span>
 <span class="gd">-template &lt; typename T &gt;__host__ cudaError_t cudaMemPrefetchBatchAsync(T** dptrs, size_t* sizes, size_t count, cudaMemLocation* prefetchLocs, size_t* prefetchLocIdxs, size_t numPrefetchLocs, unsigned long long flags, cudaStream_t stream);</span>
 <span class="gd">-template &lt; typename T, typename U &gt;__host__ cudaError_t cudaMemcpyAsync(T dst, U src, const size_t size, cudaMemcpyAttributes* attr, cudaStream_t hStream);</span>
-<span class="w"> </span>template &lt; typename T, typename U &gt;__host__ cudaError_t cudaMemcpyBatchAsync(T* const* dsts, U* const* srcs, const size_t* sizes, size_t count, cudaMemcpyAttributes attr, cudaStream_t hStream);
-<span class="w"> </span>template &lt; typename T, typename U &gt;__host__ cudaError_t cudaMemcpyBatchAsync(T* const* dsts, U* const* srcs, const size_t* sizes, size_t count, cudaMemcpyAttributes* attrs, size_t* attrsIdxs, size_t numAttrs, cudaStream_t hStream);
+<span class="gd">-template &lt; typename T, typename U &gt;__host__ cudaError_t cudaMemcpyBatchAsync(const T** dsts, const U** srcs, const size_t* sizes, size_t count, cudaMemcpyAttributes attr, cudaStream_t hStream);</span>
+<span class="gd">-template &lt; typename T, typename U &gt;__host__ cudaError_t cudaMemcpyBatchAsync(const T** dsts, const U** srcs, const size_t* sizes, size_t count, cudaMemcpyAttributes* attrs, size_t* attrsIdxs, size_t numAttrs, cudaStream_t hStream);</span>
 <span class="w"> </span>template &lt; class T &gt;__host__ cudaError_t cudaMemcpyFromSymbol(void* dst, const T&amp; symbol, size_t count, size_t offset = 0, cudaMemcpyKind kind = cudaMemcpyDeviceToHost);
 <span class="w"> </span>template &lt; class T &gt;__host__ cudaError_t cudaMemcpyFromSymbolAsync(void* dst, const T&amp; symbol, size_t count, size_t offset = 0, cudaMemcpyKind kind = cudaMemcpyDeviceToHost, cudaStream_t stream = 0);
 <span class="w"> </span>template &lt; class T &gt;__host__ cudaError_t cudaMemcpyToSymbol(const T&amp; symbol, const void* src, size_t count, size_t offset = 0, cudaMemcpyKind kind = cudaMemcpyHostToDevice);
@@ -13793,9 +13795,7 @@
 <span class="w"> </span>    cudaGraphicsRegisterFlagsWriteDiscard = 2
 <span class="w"> </span>    cudaGraphicsRegisterFlagsSurfaceLoadStore = 4
 <span class="w"> </span>    cudaGraphicsRegisterFlagsTextureGather = 8
-<span class="w"> </span>enum cudaHostTaskSyncMode
-<span class="w"> </span>    cudaHostTaskBlocking = 0
-<span class="w"> </span>    cudaHostTaskSpinWait = 1
+<span class="gd">-enum cudaHostTaskSyncMode</span>
 <span class="w"> </span>enum cudaJitOption
 <span class="w"> </span>    cudaJitMaxRegisters = 0
 <span class="w"> </span>    cudaJitThreadsPerBlock = 1
@@ -14216,7 +14216,7 @@
 <span class="w"> </span>    userData
 <span class="w"> </span>struct cudaHostNodeParamsV2
 <span class="w"> </span>    fn
-<span class="w"> </span>    syncMode
+<span class="gd">-    syncMode</span>
 <span class="w"> </span>    userData
 <span class="w"> </span>struct cudaIpcEventHandle_t
 <span class="w"> </span>struct cudaIpcMemHandle_t
