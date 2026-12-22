@@ -41,6 +41,8 @@ documented. Built standalone, those pages are omitted with a warning.
 *Make sure not to prepend 'v' to the version number*
 
 - Ensure your changes are all in master, and master is checked out.
+- Check out the release tag in the SCALE repo that contains this one: the API coverage and maths precision pages are
+  generated from its source tree.
 - Create (or update) the appropriate git-tag so we can find the version published later: `git tag <SCALE VERSION NUMBER> && git push origin <SCALE VERSION NUMBER>`
 - `uv run mike deploy --push --update-aliases <SCALE VERSION NUMBER> stable`
 
