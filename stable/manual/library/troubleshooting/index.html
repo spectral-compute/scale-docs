@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation for SCALE, a compiler toolkit that builds CUDA and HIP code for NVIDIA and AMD GPUs.">
+        <meta name="description" content="Fixes for common SCALE problems: no devices found, missing libraries, CMake errors, NVRTC and compiler setup.">
       
       
       
@@ -3080,13 +3080,16 @@ SCALE runtime.</p>
 (cuBLAS, cuFFT, cuSOLVER and friends) API function, <a href="../../../contact/join-our-discord/">get in touch</a>:
 this helps us prioritise work by fixing the holes that have the most demand first.</p>
 <h2 id="cuda-api-errors">CUDA API errors<a class="headerlink" href="#cuda-api-errors" title="Permanent link">#</a></h2>
-<p>The <a href="../runtime-extensions/#scale_exceptions"><code>SCALE_EXCEPTIONS</code> feature</a> can
+<p>The <a href="../environment-vars/#scale_exceptions"><code>SCALE_EXCEPTIONS</code> feature</a> can
 be helpful for getting more information about many failures.</p>
 <h2 id="wave64-issues">wave64 issues<a class="headerlink" href="#wave64-issues" title="Permanent link">#</a></h2>
 <p>All current NVIDIA GPUs have a warp size of 32, so many CUDA programs are
 written in a way that assumes this is always the case.</p>
 <p>Some AMD GPUs have a warp size of 64, which can cause problems for CUDA code
 written in this way.</p>
+<p>By default, SCALE's <code>nvcc</code> <a href="../warpsize/">emulates a warp size of 32</a> on these GPUs, so
+most code works unchanged. The advice below matters if you use the native warp size, which
+is the default in SCALE's <code>clang</code>.</p>
 <p>SCALE offers tools to address this problem:</p>
 <ul>
 <li>APIs that operate on warp masks accept and return a new type:
@@ -3155,7 +3158,7 @@ to runtime errors where the SCALE libraries cannot be found, such as:</p>
 <li>Set <code>LD_LIBRARY_PATH</code> to the SCALE target library directory, such as:
    <code>LD_LIBRARY_PATH=/opt/scale/targets/gfx1030/lib:$LD_LIBRARY_PATH</code> for <code>gfx1030</code>.
    <code>scaleenv</code> does this for you.</li>
-<li>Compile your program is compiled with that directory in RPATH:
+<li>Compile your program with that directory in RPATH:
    <a href="https://en.wikipedia.org/wiki/Rpath">rpath</a>.</li>
 </ul>
 <h2 id="cannot-compile-using-the-nvrtc-api-or-reported-compute-capabilities-are-huge">Cannot compile using the nvrtc API or reported compute capabilities are huge<a class="headerlink" href="#cannot-compile-using-the-nvrtc-api-or-reported-compute-capabilities-are-huge" title="Permanent link">#</a></h2>
@@ -3167,7 +3170,7 @@ found. In the case of reported huge compute capabilities, it's because the
 <p>The solution is to make sure to use the <code>lib</code> subdirectories for one of the
 targets, rather than the <code>lib</code> directory of the SCALE installation directory.
 For example, <code>/opt/scale/targets/gfx1030/lib</code> rather than <code>/opt/scale/lib</code>. The
-<code>gfxany</code> target is suitable for using the nvrtc API, but it does not contain a
+<code>amdgpu</code> target is suitable for using the nvrtc API, but it does not contain a
 compute capability map so it will not report small compute capabilities.</p>
 <p>As with being <a href="#cannot-find-shared-object">unable to find the shared object</a> at
 all, this can be solved either by setting <code>LD_LIBRARY_PATH</code> or by setting the
@@ -3179,7 +3182,7 @@ terminate called after throwing an instance of 'redscale::RtcException'
 Aborted (core dumped)
 </code></pre></div>
 <h2 id="nvcc-cannot-find-libdevice-for-sm_52-and-cannot-find-cuda-installation">nvcc: cannot find libdevice for sm_52 and cannot find CUDA installation<a class="headerlink" href="#nvcc-cannot-find-libdevice-for-sm_52-and-cannot-find-cuda-installation" title="Permanent link">#</a></h2>
-<p>If <code>targets/gfxany</code> rather than a specific target like <code>targets/gfx1030</code> is used, then there is no default GPU to
+<p>If <code>targets/amdgpu</code> rather than a specific target like <code>targets/gfx1030</code> is used, then there is no default GPU to
 target. This leads to an error like the example below. The solution is to either use a target-specific directory like
 <code>targets/gfx1030</code>, or to specify a specific target such as with <code>-arch gfx1030</code>.</p>
 <h4 id="example-error_1">Example error<a class="headerlink" href="#example-error_1" title="Permanent link">#</a></h4>
@@ -3273,6 +3276,9 @@ section.</p>
 
 
 
+
+  
+  
 
 
 

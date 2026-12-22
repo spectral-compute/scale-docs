@@ -2623,12 +2623,12 @@ but has two obvious flaws:
 <li>For a given compute capability, which GPU should we compile for?</li>
 <li>Given a device binary, which compute capability should we say it has?</li>
 </ul>
-<p>Each line consists of a GPU architecture, a space, and a compute capbility
+<p>Each line consists of a GPU architecture, a space, and a compute capability
 number. Entries are tried in order, and the first applicable one is used,
 so it's possible to unambiguously map more than one ISA and compute
 capability to each other.</p>
 <p>A line consisting of just a GPU architecture name is a wildcard which
-maps all remaining compute capilibite sto that GPU architecture.</p>
+maps all remaining compute capabilities to that GPU architecture.</p>
 <p>Lines starting with <code>#</code> are comments.</p>
 <h3 id="example">Example<a class="headerlink" href="#example" title="Permanent link">#</a></h3>
 <div class="highlight"><pre><span></span><code># The library will report compute capability 6.1 for gfx900 devices. The compiler will use gfx900 for `sm_61` or
@@ -2646,7 +2646,7 @@ gfx1100
 <h2 id="search-locations-for-the-library">Search locations for the library<a class="headerlink" href="#search-locations-for-the-library" title="Permanent link">#</a></h2>
 <p>The library searches for a compute capability map in the following order:</p>
 <ul>
-<li>The file pointed the <code>SCALE_CCMAP</code> environment variable.</li>
+<li>The file pointed to by the <code>SCALE_CCMAP</code> environment variable.</li>
 <li><code>../share/scale/ccmap.conf</code> relative to the directory containing <code>libredscale.so</code>.</li>
 <li><code>${HOME}/.scale/ccmap.conf</code></li>
 <li><code>/etc/scale/ccmap.conf</code></li>
@@ -2655,7 +2655,7 @@ gfx1100
 <p>The compiler searches for a compute capability map in the following order:</p>
 <ul>
 <li>The file pointed to by the <code>--cuda-ccmap</code> flag.</li>
-<li>The file pointed the <code>SCALE_CCMAP</code> environment variable.</li>
+<li>The file pointed to by the <code>SCALE_CCMAP</code> environment variable.</li>
 <li><code>../share/scale/ccmap.conf</code> relative to the directory containing the
   compiler executable.</li>
 </ul>

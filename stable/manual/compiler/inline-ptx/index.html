@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation for SCALE, a compiler toolkit that builds CUDA and HIP code for NVIDIA and AMD GPUs.">
+        <meta name="description" content="SCALE compiles inline PTX asm blocks in CUDA code for AMD GPUs, with compiler diagnostics and warp size support.">
       
       
       
@@ -2910,7 +2910,7 @@ to produce useful diagnostics. When building for non-NVIDIA targets, the
 <code>asm</code> is then converted to LLVM IR and compiled with the rest of the
 program.</p>
 <p>The practical effect is that inline PTX is now a first-class part of
-the language, with porability and compiler diagnostics.</p>
+the language, with portability and compiler diagnostics.</p>
 <h2 id="wave64-considerations">Wave64 considerations<a class="headerlink" href="#wave64-considerations" title="Permanent link">#</a></h2>
 <p>Some PTX instructions depend on the warp size of the target GPU.
 Since most GPUs have a warp size of 32, many programs assume the warp
@@ -3617,6 +3617,9 @@ currently supported in SCALE, they are also not supported here.</p>
 
 
 
+
+  
+  
 
 
 

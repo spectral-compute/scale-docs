@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation for SCALE, a compiler toolkit that builds CUDA and HIP code for NVIDIA and AMD GPUs.">
+        <meta name="description" content="How SCALE differs from HIP and ZLUDA: it compiles CUDA source directly for AMD GPUs, with no rewrite and no PTX translation at startup.">
       
       
       
@@ -2644,7 +2644,7 @@ An automatic <code>hipify</code> tool exists to partially automate the process o
 rewriting your code from CUDA to HIP.</p>
 <p>We believe HIP does not solve the "CUDA compatibility problem" because:</p>
 <ul>
-<li>HIP does not address the  CUDA <a href="../compiler/dialects/">dialect problem</a>.
+<li>HIP does not address the CUDA <a href="../compiler/dialects/">dialect problem</a>.
   HIP's language is almost identical to LLVM-dialect CUDA, which is
   quite different from the dialect
   of CUDA accepted by NVIDIA <code>nvcc</code>. Consequently, many CUDA programs fail in
@@ -2663,7 +2663,7 @@ rewriting your code from CUDA to HIP.</p>
   NVIDIA's CUDA APIs.</li>
 </ul>
 <p>Most projects that use HIP mitigate these issues by maintaining separate
-HIP and  CUDA codebases, or one codebase that converts to HIP or CUDA via
+HIP and CUDA codebases, or one codebase that converts to HIP or CUDA via
 complex preprocessor macros. This significantly increases maintenance costs.</p>
 <p>We relatively often encounter projects with a significant performance or
 correctness discrepancy between their CUDA and HIP editions, because one
@@ -2689,7 +2689,7 @@ program (or even access to the source code!).</p>
   offer greater opportunities for optimisation than working backwards from
   PTX that has already been optimised for a specific NVIDIA target. ZLUDA
   has to deal with many of the same problems that a decompiler does, which
-  are intractible in general.</li>
+  are intractable in general.</li>
 <li>ZLUDA does not support AMD GPUs with a wave size of 64, which includes
   many exciting datacenter devices such as the MI300.</li>
 </ul>
@@ -2703,6 +2703,9 @@ by NVIDIA.</p>
 
 
 
+
+  
+  
 
 
 

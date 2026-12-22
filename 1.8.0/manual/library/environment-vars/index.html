@@ -2753,14 +2753,14 @@ of the SCALE runtime library.</p>
 <p>Errors from the CUDA API can be hard to debug, since they simply return an
 error code that the host program has to do something with.</p>
 <p>SCALE provides an environment variable to make any error from the CUDA API
-produce a observable result.</p>
+produce an observable result.</p>
 <p>Setting <code>SCALE_EXCEPTIONS=1</code> will cause all CUDA APIs to throw descriptive
 exceptions instead of returning C-style error codes.</p>
 <p>Setting <code>SCALE_EXCEPTIONS=2</code> will print the error messages to stderr, but not
 throw them. This is helpful for programs that deliberately create CUDA errors
 as part of their processing.</p>
 <p>In cases where CUDA APIs are expected to return a value other than
-<code>cudaSuccess</code> during normal operation (such as <code>cudaStreamQuery()</code>, an
+<code>cudaSuccess</code> during normal operation (such as <code>cudaStreamQuery()</code>), an
 exception will not be thrown except if an exceptional case arises.</p>
 <h2 id="scale_cuda_version"><code>SCALE_CUDA_VERSION</code><a class="headerlink" href="#scale_cuda_version" title="Permanent link">#</a></h2>
 <p>Allows selecting a specific version of the CUDA API.</p>
@@ -2785,7 +2785,7 @@ a count of leaked resources.</p>
 <li>Your program forgot to delete some CUDA resource. For example: a
   <code>cudaGraphExec_t</code> was not passed to <code>cudaGraphExecDestroy()</code> and leaked.</li>
 <li>Some of your program's CUDA resources are destroyed during static
-  deinitialisation and - due to to chance - the SCALE library's static
+  deinitialisation and - due to chance - the SCALE library's static
   destructors ran before yours. This scenario may lead to undefined behaviour
   when running with either SCALE or NVIDIA CUDA, since it may end up deleting
   a resource after the CUDA library has been de-initialised.</li>
@@ -2802,7 +2802,7 @@ work in the GPU work queues. Most APIs that "do GPU stuff" result in the
 creation/use of one or more of these resources. The leak checker does not provide
 any way to map a particular leaked object back to the API call that created it.</p>
 <p>The leak detector does not detect memory leaks, file descriptor leaks, or any other
-kind of leak. It finds only leaks of resouces that the SCALE runtime handles using
+kind of leak. It finds only leaks of resources that the SCALE runtime handles using
 object pools.</p>
 <h2 id="cuda_visible_devices-and-rocr_visible_devices"><code>CUDA_VISIBLE_DEVICES</code> and <code>ROCR_VISIBLE_DEVICES</code><a class="headerlink" href="#cuda_visible_devices-and-rocr_visible_devices" title="Permanent link">#</a></h2>
 <p><code>CUDA_VISIBLE_DEVICES</code> works as it does on NVIDIA: it selects which devices

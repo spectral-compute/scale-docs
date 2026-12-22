@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation for SCALE, a compiler toolkit that builds CUDA and HIP code for NVIDIA and AMD GPUs.">
+        <meta name="description" content="SCALE's Docker images and tags, with a complete example that builds and runs whisper.cpp on an AMD GPU.">
       
       
       
@@ -2669,11 +2669,11 @@
 <span class="c1"># - Is based on Ubuntu 24.04</span>
 docker<span class="w"> </span>pull<span class="w"> </span>docker.io/spectralcompute/scale:13.0.2-devel-ubuntu24.04
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1"># Downloads SCALE 1.5.1 from Quay.io that:</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># Downloads SCALE 1.8.0 from Quay.io that:</span>
 <span class="c1"># - Imitates CUDA 12.1.0</span>
 <span class="c1"># - Includes the SCALE runtime, but not the compiler nor other development tools</span>
 <span class="c1"># - Is based on Ubuntu 22.04</span>
-docker<span class="w"> </span>pull<span class="w"> </span>quay.io/spectral-compute/scale:12.1.0-runtime-ubuntu22.04-1.5.1
+docker<span class="w"> </span>pull<span class="w"> </span>quay.io/spectral-compute/scale:12.1.0-runtime-ubuntu22.04-1.8.0
 </code></pre></div>
 <h2 id="using-scale-with-docker">Using SCALE with Docker<a class="headerlink" href="#using-scale-with-docker" title="Permanent link">#</a></h2>
 <p>To use the container, you need to accept the SCALE License.
@@ -2733,6 +2733,9 @@ sh<span class="w"> </span>./models/download-ggml-model.sh<span class="w"> </span
 
 
 
+
+  
+  
 
 
 

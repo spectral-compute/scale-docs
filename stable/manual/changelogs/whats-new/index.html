@@ -5863,7 +5863,7 @@ jitify and nixl.</p>
 </ul>
 <h4 id="nvcc-compatibility_1">nvcc Compatibility<a class="headerlink" href="#nvcc-compatibility_1" title="Permanent link">#</a></h4>
 <ul>
-<li>Added host-compiler emulation: we now determinee which host compiler NVCC would use, then
+<li>Added host-compiler emulation: we now determine which host compiler NVCC would use, then
   pretend to be that when handling the host side of CUDA files. Support (GCC, clang, MSVC, and PGI).</li>
 <li>Newly-supported nvcc flags.<ul>
 <li><code>--resource-usage</code></li>
@@ -6627,7 +6627,7 @@ runtime library.</p>
 and introducing many previously-missing APIs.</p>
 <h3 id="platform_4">Platform<a class="headerlink" href="#platform_4" title="Permanent link">#</a></h3>
 <ul>
-<li>Updated bundled rocm math libraries to vesion 7.2.3</li>
+<li>Updated bundled rocm math libraries to version 7.2.3</li>
 <li>Updated bundled cccl version to 2.8.2</li>
 </ul>
 <h3 id="library_1">Library<a class="headerlink" href="#library_1" title="Permanent link">#</a></h3>
@@ -6671,7 +6671,7 @@ and introducing many previously-missing APIs.</p>
 <li>Improvements to performance of device-side memory operations, particularly atomics.</li>
 <li>Fix occasional miscompilation of kernels that have <code>__launch_bounds__</code>.</li>
 <li>Fix issues with subtle symbol emissions rules which led to missing device symbols in some projects.</li>
-<li>Enable the <code>shfl</code> optimiser for NVIDIA mode, too (pattern-matching shufle sequences onto <code>redux</code>, etc.)</li>
+<li>Enable the <code>shfl</code> optimiser for NVIDIA mode, too (pattern-matching shuffle sequences onto <code>redux</code>, etc.)</li>
 <li><code>-fdeclspec</code> is no longer implicitly enabled in NVIDIA mode.</li>
 <li>Newly-supported NVCC flag: <code>--keep-device-functions</code></li>
 </ul>
@@ -6722,7 +6722,7 @@ and introducing many previously-missing APIs.</p>
 <li>PTX diagnostics now prettily underline the offending element.</li>
 <li>Slightly improved compile times for all CUDA translation units.</li>
 <li><code>elect</code> instruction no longer crashes the compiler.</li>
-<li>PTX parser no longer rejects labels immediatley followed by <code>}</code>.</li>
+<li>PTX parser no longer rejects labels immediately followed by <code>}</code>.</li>
 <li>Newly-supported NVCC flags:<ul>
 <li><code>--gpu-architecture</code></li>
 <li><code>--gpu-code</code></li>
@@ -6731,9 +6731,9 @@ and introducing many previously-missing APIs.</p>
 </ul>
 <h3 id="library-amd">Library (AMD)<a class="headerlink" href="#library-amd" title="Permanent link">#</a></h3>
 <ul>
-<li>Managed memory is now approximatley 50x faster.</li>
+<li>Managed memory is now approximately 50x faster.</li>
 <li><code>cudaDeviceSynchronize()</code> is now much faster.</li>
-<li><code>XNACK</code> may be used to accelerate certain workloads on supportd hardware now.</li>
+<li><code>XNACK</code> may be used to accelerate certain workloads on supported hardware now.</li>
 <li>C++03 is now supported.</li>
 <li><code>scaleenv</code> no longer explodes when users set non-default bash flags.</li>
 <li>Various header compatibility fixes/tweaks.</li>
@@ -6762,7 +6762,7 @@ and introducing many previously-missing APIs.</p>
 <li>Add minifloat types (fp8/6/4) to the PTX type system, pending implementation of the corresponding tensor core ops.</li>
 <li>Fix subtle miscompiles surrounding edgecases for <code>.relu</code> PTX operations. Seems the semantics of the <code>.relu</code> operator differ between different opcodes...</li>
 <li>Fix miscompile when both <code>.satf</code> and <code>.relu</code> are provided on the same instruction.</li>
-<li>Implement <code>__nv_is_extended_device_lambda_with_preserved_return_type</code>. Although it is largely meaningless given our proper lambda suppport, user code relies on it.</li>
+<li>Implement <code>__nv_is_extended_device_lambda_with_preserved_return_type</code>. Although it is largely meaningless given our proper lambda support, user code relies on it.</li>
 <li>Treat <code>.mmio</code> as an alias of <code>.volatile</code>, at least until we support some devices with actual IO devices stuck to the GPU.</li>
 <li>Fix a compiler crash when passing a pointer to a struct directly into a PTX asm block.</li>
 <li>Fix a compiler crash when compiling certain SIMD PTX instructions, such as <code>fma.sat.f32x2</code>.</li>
@@ -6808,7 +6808,7 @@ and introducing many previously-missing APIs.</p>
 <h3 id="platform_5">Platform<a class="headerlink" href="#platform_5" title="Permanent link">#</a></h3>
 <ul>
 <li>Compiler is now based on llvm 20.1.8</li>
-<li>Using rocm 7.1 versios of rocBLAS etc.</li>
+<li>Using rocm 7.1 versions of rocBLAS etc.</li>
 </ul>
 <h3 id="supported-architectures_1">Supported architectures<a class="headerlink" href="#supported-architectures_1" title="Permanent link">#</a></h3>
 <ul>
@@ -6856,7 +6856,7 @@ and introducing many previously-missing APIs.</p>
 <h3 id="compiler-misc">Compiler (misc.)<a class="headerlink" href="#compiler-misc" title="Permanent link">#</a></h3>
 <ul>
 <li>Introduce builtins for conversion between arbitrary types (fp8 here we come)</li>
-<li>Further improvements to deferred diagnostics, especialy surrounding typo'd identifiers</li>
+<li>Further improvements to deferred diagnostics, especially surrounding typo'd identifiers</li>
 <li>Add <code>[[clang::getter]]</code></li>
 <li>Fix kernel argument buffer alignment sometimes being wrong</li>
 <li>Microsoft extensions are no longer enabled in CUDA mode.</li>
@@ -6910,7 +6910,7 @@ and introducing many previously-missing APIs.</p>
 <li>Proper errors for integer width mismatch in PTX address space conversions. Implicitly truncating pointers is <em>bad</em>.</li>
 <li>Disallow overloads that differ only in return type and sideness in clang-dialect mode.</li>
 <li>Implement a fancier-than-nvcc edition of <code>-Wdefault-stream-launch</code>, warning about implicit use of the legacy default stream via any launch mechanism, with opt-in support for warning about any use of the default stream (ptds or not).</li>
-<li>PTX diagnositcs now correctly point at the offending operand, where applicable.</li>
+<li>PTX diagnostics now correctly point at the offending operand, where applicable.</li>
 <li>Correctly report source locations for diagnostics in PTX blocks that use <code>C</code> constraints.</li>
 </ul>
 <h3 id="compiler-optimisation">Compiler Optimisation<a class="headerlink" href="#compiler-optimisation" title="Permanent link">#</a></h3>
@@ -6980,7 +6980,7 @@ and introducing many previously-missing APIs.</p>
 <ul>
 <li>Fixed compiler crash when doing <code>decltype(lambda)</code> in certain conditions.</li>
 <li><code>__syncthreads_and()</code> and friends no longer use any shared memory.</li>
-<li>Improvements to compile speed, espeically in the presence of inline PTX. Extremely so in the presence of <code>mma/wmma</code>.</li>
+<li>Improvements to compile speed, especially in the presence of inline PTX. Extremely so in the presence of <code>mma/wmma</code>.</li>
 </ul>
 <h3 id="library-new-apis">Library: New APIs<a class="headerlink" href="#library-new-apis" title="Permanent link">#</a></h3>
 <p>See the <a href="https://docs.scale-lang.com/stable/manual/apis/">API diffs</a> for precise information.</p>
@@ -7001,7 +7001,7 @@ and introducing many previously-missing APIs.</p>
 <li>Removed some macro leaks.</li>
 <li><code>__sad()</code> now behaves correctly in the presence of integer overload.</li>
 <li>Fix bugs in FFT plan creation.</li>
-<li>Fix some edgecases relating to delting the active CUcontext before popping it.</li>
+<li>Fix some edgecases relating to deleting the active CUcontext before popping it.</li>
 <li>Fixed use of <code>cuCtxSetCurrent</code> when stack is empty</li>
 <li>Don't crash when unloading a module at the same time as launching one of its kernels.</li>
 <li><code>scaleenv</code> now works with zsh, and does not pollute the shell environment.</li>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation for SCALE, a compiler toolkit that builds CUDA and HIP code for NVIDIA and AMD GPUs.">
+        <meta name="description" content="How SCALE compiles CUDA written for nvcc that clang and HIP reject, and the C++ and PTX features it adds.">
       
       
       
@@ -2766,7 +2766,7 @@ semantics.</p>
 bugs except when strictly necessary. In many cases, we can improve on the behaviour
 of the NVIDIA compiler without breaking existing programs.</p>
 <h3 id="modern-c">Modern C++<a class="headerlink" href="#modern-c" title="Permanent link">#</a></h3>
-<p>SCALE accepts all C++ features supported by the version of Clang is is based on
+<p>SCALE accepts all C++ features supported by the version of Clang it is based on
 (currently 23.1.4). Clang maintains an exhaustive list of which
 versions support which C++ features <a href="https://clang.llvm.org/cxx_status.html">here</a>.</p>
 <p>As of SCALE 1.6.1, all of C++23 and much of C++26 is supported.</p>
@@ -2774,7 +2774,7 @@ versions support which C++ features <a href="https://clang.llvm.org/cxx_status.h
 <p>NVIDIA CUDA has a concept of <a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#extended-lambda">Extended Lambdas</a>, which have quite convoluted rules.</p>
 <p>In NVIDIA CUDA, a lambda is an extended lambda only if it is annotated with <code>__device__</code> and the enclosing function is annotated with <code>__host__</code>.
 There is a lot of complexity associated with extended lambdas, including <a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#extended-lambda-type-traits">a set of type traits for metaprogramming</a>.</p>
-<p>SCALE makes all lambda <code>__host__ __device__</code> unless that's impossible or explicitly specified otherwise.
+<p>SCALE makes all lambdas <code>__host__ __device__</code> unless that's impossible or explicitly specified otherwise.
 When lambda sidedness is not specified, it looks at all the functions it calls, and all the variables it captures, and works out what its sidedness can be.
 This behaviour is compatible with NVIDIA's <code>nvcc</code>, makes lambdas more intuitive, and allows for better compiler diagnostics.
 It also renders the metaprogramming using NVIDIA CUDA's Extended Lambda Type Traits redundant.</p>
@@ -2889,6 +2889,9 @@ It works as a shortcut for declaring all of the member functions with the same a
 
 
 
+
+  
+  
 
 
 

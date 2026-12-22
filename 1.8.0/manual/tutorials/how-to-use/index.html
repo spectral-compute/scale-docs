@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Documentation for SCALE, a compiler toolkit that builds CUDA and HIP code for NVIDIA and AMD GPUs.">
+        <meta name="description" content="Build a CUDA or HIP project for AMD or NVIDIA GPUs with SCALE: activate scaleenv, then run your usual build commands.">
       
       
       
@@ -2800,11 +2800,11 @@ nvidia-smi
 </div>
 <h2 id="possible-compilations">Possible Compilations<a class="headerlink" href="#possible-compilations" title="Permanent link">#</a></h2>
 <p>SCALE treats all input languages equally, matching vendor-toolchain semantics and API
-behviour and mapping them appropriately to the target device.</p>
+behaviour and mapping them appropriately to the target device.</p>
 <p>When building for AMD targets, SCALE's <a href="../../library/overview/">runtime library</a> is used.</p>
 <p>When building for NVIDIA targets, NVIDIA's libraries (from the CUDA toolkit) are used,
 appropriately wrapped to match API behaviours from the source language.</p>
-<p>In all cases, SCALE's compiles your code, offering unique compiler optimisations and
+<p>In all cases, SCALE compiles your code, offering unique compiler optimisations and
 diagnostics.</p>
 <div class="compilation-paths">
 <svg xmlns="http://www.w3.org/2000/svg" class="cp" viewBox="0 286.5 778 271" role="img" aria-labelledby="cp-t cp-d">
@@ -2939,7 +2939,7 @@ architecture to the one provided to <code>scaleenv</code>.</p>
    mode, so your existing scripts can be extended directly.</li>
 </ol>
 <h2 id="moving-beyond-scaleenv">Moving beyond <code>scaleenv</code><a class="headerlink" href="#moving-beyond-scaleenv" title="Permanent link">#</a></h2>
-<p>One you're specifying your target architectures directly (see previous section), you
+<p>Once you're specifying your target architectures directly (see previous section), you
 have the option to move away from <code>scaleenv</code> entirely. Your build system needs to
 be made to do the following things:</p>
 <ul>
@@ -2960,6 +2960,9 @@ be made to do the following things:</p>
 
 
 
+
+  
+  
 
 
 
