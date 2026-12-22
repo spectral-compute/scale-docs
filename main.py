@@ -12,19 +12,13 @@ print("Current branch: " + current_branch)
 
 def define_env(env):
     env.variables["branch"] = current_branch
-    env.variables["customer_specific_repo"] = "nonfree" in current_branch
 
     scale_pkgname = "scale"
-
-    repo_subdomain = "pkgs"
-    if "nonfree" in current_branch:
-        repo_subdomain = "nonfree-" + repo_subdomain
 
     if "unstable" in current_branch:
         scale_pkgname += "-unstable"
 
     env.variables["scale_pkgname"] = scale_pkgname
-    env.variables["repo_subdomain"] = repo_subdomain
     env.variables["current_llvm_version"] = current_llvm_version
 
     @env.macro

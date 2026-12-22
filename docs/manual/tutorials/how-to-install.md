@@ -15,24 +15,8 @@ No root access? Use the tarball distribution.
         Set up the SCALE repository, if you haven't already:
 
         ```bash
-        {% if customer_specific_repo %}
-        # Replace with your credentials
-        export CUSTOMER_NAME="<customer-username>"
-        export CUSTOMER_PASSWORD="<customer-password>"
-
-        # Tell apt to authenticate to the repo
-        sudo tee /etc/apt/auth.conf.d/scale.conf <<EOF
-        machine {{repo_subdomain}}.scale-lang.com
-        login $CUSTOMER_NAME
-        password $CUSTOMER_PASSWORD
-        EOF
-        chmod 700 /etc/apt/auth.conf.d/scale.conf
         # Add the scale deb repos.
-        wget --http-user="$CUSTOMER_NAME" --http-password="$CUSTOMER_PASSWORD" https://{{repo_subdomain}}.scale-lang.com/$CUSTOMER_NAME/deb/dists/{{deb_os.codename}}/main/binary-all/scale-repos.deb
-        {% else %}
-        # Add the scale deb repos.
-        wget https://{{repo_subdomain}}.scale-lang.com/deb/dists/{{deb_os.codename}}/main/binary-all/scale-repos.deb
-        {% endif %}
+        wget https://pkgs.scale-lang.com/deb/dists/{{deb_os.codename}}/main/binary-all/scale-repos.deb
         sudo apt install ./scale-repos.deb
 
         # Update package list
@@ -55,25 +39,8 @@ No root access? Use the tarball distribution.
         Set up the SCALE repository, if you haven't already:
 
         ```bash
-        {% if customer_specific_repo %}
-        # Replace with your credentials
-        export CUSTOMER_NAME="<customer-username>"
-        export CUSTOMER_PASSWORD="<customer-password>"
-
         # Add the scale rpm repos.
-        wget --http-user="$CUSTOMER_NAME" --http-password="$CUSTOMER_PASSWORD" https://{{repo_subdomain}}.scale-lang.com/$CUSTOMER_NAME/rpm/el{{ rpm_os.version }}/main/scale-repos.rpm
-        sudo dnf install ./scale-repos.rpm
-
-        # Tell dnf to authenticate to the repo
-        sudo tee -a /etc/yum.repos.d/scale.repo <<EOF
-        username = $CUSTOMER_NAME
-        password = $CUSTOMER_PASSWORD
-        EOF
-        chmod 700 /etc/yum.repos.d/scale.repo
-        {% else %}
-        # Add the scale rpm repos.
-        sudo dnf install https://{{repo_subdomain}}.scale-lang.com/rpm/el{{ rpm_os.version }}/main/scale-repos.rpm
-        {% endif %}
+        sudo dnf install https://pkgs.scale-lang.com/rpm/el{{ rpm_os.version }}/main/scale-repos.rpm
         ```
 
         Then, install the SCALE package:
@@ -96,16 +63,8 @@ No root access? Use the tarball distribution.
     Download and extract the SCALE tarball:
 
     ```bash
-    {% if customer_specific_repo %}
-    # Replace with your credentials
-    export CUSTOMER_NAME="<customer-username>"
-    export CUSTOMER_PASSWORD="<customer-password>"
-
-    wget --http-user="$CUSTOMER_NAME" --http-password="$CUSTOMER_PASSWORD" https://{{repo_subdomain}}.scale-lang.com/$CUSTOMER_NAME/tar/{{scale_pkgname}}-latest-amd64.tar.xz
-    {% else %}
     # Download the tarball
-    wget https://{{ repo_subdomain }}.scale-lang.com/tar/{{scale_pkgname}}-latest-amd64.tar.xz
-    {% endif %}
+    wget https://pkgs.scale-lang.com/tar/{{scale_pkgname}}-latest-amd64.tar.xz
     # Extract it to the current directory
     tar xf {{scale_pkgname}}-latest-amd64.tar.xz
     ```
@@ -127,11 +86,6 @@ You may also need to restart for all changes to apply, especially if you have ju
 
   - To follow the installation instructions above, you will need to install `wget` and `tar`.
     This is installed by default on many systems, and usually available in your system package manager otherwise.
-{% if customer_specific_repo %}
-  - Double-check your credentials are correct, and that both `CUSTOMER_NAME` and `CUSTOMER_PASSWORD` are set.
-    If installing with `apt`, check that `/etc/apt/auth.conf.d/scale.conf` exists and has the correct credentials.
-    If installing with `dnf`, check that `/etc/yum.repos.d/scale.repo` exists and has the correct credentials.
-{% endif %}
   - If you're still unable to download the repository setup package (`scale-repos.deb` / `scale-repos.rpm`), check your internet connection.
   - If you're unable to install the repository setup package, you may have manually added the repository previously. If so, these files can be safely overwritten when prompted by your package manager.
 
